@@ -1,4 +1,8 @@
-import type { ModuleCause } from '../data/types';
+import type { Climate, ModuleCause } from '../data/types';
+import { DIET_CAUSE, PANEL_CAUSES, PANEL_MODULES } from '../levers/registry';
+import type { Options } from '../model/api';
+import { valueAt } from './summaryModel';
+import type { Horizon } from './url';
 import type { WorthId } from './worth';
 
 /** A lever group of the panel: its id, the cause it mainly acts on and its worth figure. */
@@ -9,6 +13,17 @@ export interface PanelGroup {
   /** A group it stays right after, whatever their figures. */
   follows?: string;
 }
+
+/** The diet, then each lever module, each under the cause of warming it mainly acts on. */
+export const PANEL_GROUPS: readonly PanelGroup[] = [
+  { id: 'diet', cause: DIET_CAUSE, worth: 'diet' },
+  ...PANEL_MODULES.map((m) => ({
+    id: m.id,
+    cause: m.cause ?? DIET_CAUSE,
+    worth: `family:${m.id}`,
+    follows: m.ui.follows,
+  })),
+];
 
 export interface CauseSection {
   cause: ModuleCause;
@@ -58,3 +73,14 @@ export const panelOrder = (
  */
 export const orderKey = (options: unknown, horizon: string, dataVersion: number): string =>
   JSON.stringify([options, horizon, dataVersion]);
+
+/** The warming each cause causes at the horizon, in the chosen scenario. */
+export const causeSizes = (climate: Climate, options: Options, horizon: Horizon) => {
+  const attribution = climate.attribution[options.ssp];
+  return Object.fromEntries(
+    PANEL_CAUSES.map((c) => {
+      const a = attribution[c];
+      return [c, (a && valueAt(a.years, a.median, Number(horizon))) ?? 0];
+    }),
+  ) as Record<ModuleCause, number>;
+};

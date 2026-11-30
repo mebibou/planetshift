@@ -1,6 +1,7 @@
 // Writes the fully drawn HTML of each entry page into dist/, after `vite build`, so search
-// engines and link previews read the page's text without running the app: Explore and the
-// Methodology, in English and in French. The app takes over when it starts (src/main.tsx).
+// engines and link previews read the page's text without running the app: Explore, the
+// Methodology and each lever group's page, in English and in French. The app takes over when it
+// starts (src/main.tsx).
 //
 //   node scripts/prerender.mjs [dist]
 
@@ -8,21 +9,15 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { preview } from 'vite';
+import { PAGES } from './pages.mjs';
 
 const dist = process.argv[2] ?? 'dist';
 
-/** Each entry page: its path under the site's root, the view and the language it shows. */
-const PAGES = [
-  { path: '', view: 'explore', lang: 'en' },
-  { path: 'methodology/', view: 'methodology', lang: 'en' },
-  { path: 'fr/', view: 'explore', lang: 'fr' },
-  { path: 'fr/methodology/', view: 'methodology', lang: 'fr' },
-];
-
-/** What shows the page is drawn: the summary's figure, or the Methodology's sections. */
+/** What shows the page is drawn: the summary's figure, the Methodology's sections, or every figure. */
 const READY = {
   explore: '.summary .stat-hero .stat-value',
   methodology: '.method-section',
+  levers: '.lever-page[data-complete]',
 };
 
 /** Every lever in full, so the share image shows the two futures apart. */
@@ -116,13 +111,15 @@ const imageOf = (site, page) => `${site}share-${page.lang}.png`;
 const rootOf = (path) => '../'.repeat(path.split('/').filter(Boolean).length);
 
 /** The same view in the other language. */
-const twin = (page, lang) => PAGES.find((p) => p.view === page.view && p.lang === lang);
+const twin = (page, lang) =>
+  PAGES.find((p) => p.view === page.view && p.topic === page.topic && p.lang === lang);
 
 /** The page's head made its own: its canonical URL, its languages and how to find the root. */
 const headOf = (site, page) => {
   // The root page names no language, so a reader's own choice comes first there.
   const entry = JSON.stringify({
     view: page.view,
+    ...(page.topic ? { topic: page.topic } : {}),
     ...(page.path ? { lang: page.lang } : {}),
     root: rootOf(page.path),
   });
@@ -145,14 +142,17 @@ const headOf = (site, page) => {
 const capture = async (browser, origin, site, page) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const tab = await context.newPage();
-  await tab.goto(`${origin}/?view=${page.view}&lang=${page.lang}&tour=0`);
-  await tab.locator(READY[page.view]).first().waitFor({ timeout: 60_000 });
+  const topic = page.topic ? `&topic=${page.topic}` : '';
+  await tab.goto(`${origin}/?view=${page.view}${topic}&lang=${page.lang}&tour=0`);
+  // A lever page waits for each lever's figure, computed one run after another.
+  await tab.locator(READY[page.view]).first().waitFor({ timeout: 180_000 });
   await tab.waitForLoadState('networkidle');
   const html = await tab.evaluate(() => {
     const root = document.documentElement;
     root.removeAttribute('style');
     // Set once the app has drawn its first result: the tests wait for it, not for the snapshot.
     document.querySelector('main')?.removeAttribute('data-ready');
+    document.querySelector('.lever-page')?.removeAttribute('data-complete');
     root.removeAttribute('data-theme');
     document
       .querySelectorAll('link[rel="canonical"], link[rel="alternate"]')

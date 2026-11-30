@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { Bar as SharedBar } from './Bar';
 import { milestones } from '../app/milestones';
 import {
   GAS_STAT,
@@ -60,11 +61,6 @@ const TOGGLE =
 /** A family's foods, inset under it as the animal foods are under the diet in the panel. */
 const FOODS =
   'breakdown-foods col-[1/-1] m-0 mt-1 grid list-none gap-1 border-0 border-l-2 border-solid border-rule py-0.5 pr-0 pl-3 text-[0.78rem]';
-const BAR = {
-  plain: 'bg-[var(--bar-colour,var(--muted))]',
-  added:
-    'is-added bg-[repeating-linear-gradient(45deg,var(--bar-colour,var(--muted))_0_3px,transparent_3px_6px)]',
-};
 
 const StatItem = ({ label, value, detail, className }: Stat) => {
   const s = STAT[className === 'stat-hero' ? 'hero' : 'plain'];
@@ -79,16 +75,8 @@ const StatItem = ({ label, value, detail, className }: Stat) => {
   );
 };
 
-const Bar = ({ width, added, faint }: { width: number; added: boolean; faint?: boolean }) => (
-  <span
-    className="breakdown-track col-[1/-1] h-1.5 overflow-hidden rounded-[3px] bg-surface-2"
-    aria-hidden="true"
-  >
-    <span
-      className={`breakdown-bar block h-full rounded-[3px] ${BAR[added ? 'added' : 'plain']} ${faint ? 'opacity-70' : ''}`}
-      style={{ width: `${(width * 100).toFixed(1)}%` }}
-    />
-  </span>
+const Bar = (p: { width: number; added: boolean; faint?: boolean }) => (
+  <SharedBar {...p} track="breakdown-track col-[1/-1] h-1.5 rounded-[3px]" bar="breakdown-bar" />
 );
 
 /** A family's row, and, behind a toggle on it, closed at first, its foods when it is split by food. */

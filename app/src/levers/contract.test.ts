@@ -17,7 +17,7 @@ import { FAMILIES, LEVERS, leverAvailable, MODULES } from './registry';
 
 const ROOT = join(__dirname, '../../..');
 const CORE_KEYS = ['shift', 'rum', 'pig', 'pou', 'dai', 'egg', 'sea', 'basis', 'with', 'where'];
-const UI_KEYS = ['ramp', 'view', 'layer', 'change', 'group', 'gas', 'chart', 'to', 'data'];
+const UI_KEYS = ['ramp', 'view', 'topic', 'layer', 'change', 'group', 'gas', 'chart', 'to', 'data'];
 const TOLERANCE = 1e-12;
 
 const warmings = (r: ScenarioResult) => [

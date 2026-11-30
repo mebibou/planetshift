@@ -34,7 +34,7 @@ import { useDrawn } from './useDrawn';
 import { useLatest } from './useLatest';
 import { columns } from './columns';
 import { useMenu } from './useMenu';
-import { useWorth, WorthContext } from './Worth';
+import { useViewWorth, WorthContext } from './Worth';
 
 /** A counter that goes up each time `data` changes: a deferred lever file arriving. */
 const useVersion = (data: unknown): number => {
@@ -340,15 +340,7 @@ const ChartCard = (props: ExploreProps) => {
 export const Explore = (props: ExploreProps) => {
   const { ctx, state, data } = props;
   const { t, locale } = ctx;
-  const { values, current: worthCurrent } = useWorth(
-    (scenario, options) => {
-      ctx.loadAll();
-      return ctx.model.avoided(scenario, options, ctx.currentYear);
-    },
-    state.scenario,
-    state.options,
-    data,
-  );
+  const { values, current: worthCurrent } = useViewWorth(ctx, state.scenario, state.options, data);
   const dataVersion = useVersion(data);
   const horizon = state.ui.horizon;
   const worth = useMemo(() => ({ values, horizon, t, locale }), [values, horizon, t, locale]);

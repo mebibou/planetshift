@@ -7,8 +7,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { PAGES as ALL_PAGES } from './pages.mjs';
 
-const PAGES = ['', 'methodology/', 'fr/', 'fr/methodology/'];
+const PAGES = ALL_PAGES.map((p) => p.path);
 const SHELL = /^(assets\/.+\.(js|css|woff2)|manifest\.webmanifest|icons\/.+\.png)$/;
 const DATA = /^(data|fixtures)\/[^/]+\.json$/;
 // Explore fetches breakdown.json once its first result shows, before the worker can keep a copy.

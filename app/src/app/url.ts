@@ -1,4 +1,5 @@
 import { GROUP_CHOICES } from './groups';
+import { LEVER_PAGE_IDS, type LeverPageId } from './leverPages';
 import { CAUSE_GASES, type CauseGas } from '../chart/series';
 import {
   CHANGE_OF,
@@ -16,7 +17,7 @@ import {
   type WasteOf,
 } from '../map/layers';
 
-export const VIEWS = ['explore', 'methodology', 'deeptime'] as const;
+export const VIEWS = ['explore', 'methodology', 'deeptime', 'levers'] as const;
 export type View = (typeof VIEWS)[number];
 /** The views the header lists by default; the deep-time prototype only once opened by its URL. */
 export const NAV_VIEWS: readonly View[] = ['explore', 'methodology'];
@@ -40,6 +41,8 @@ export type AvoidedView = (typeof AVOIDED_VIEWS)[number];
 
 export interface UiState {
   view: View;
+  /** The lever group the Levers view shows. */
+  topic: LeverPageId;
   layer: Layer;
   changeOf: ChangeOf;
   group: GroupChoice;
@@ -58,6 +61,7 @@ export interface UiState {
 
 export const DEFAULT_UI: UiState = {
   view: 'explore',
+  topic: 'farming',
   layer: 'emissions',
   changeOf: 'emissions',
   group: 'all',
@@ -77,6 +81,7 @@ export const DEFAULT_UI: UiState = {
 /** Query parameters the interface owns; everything else belongs to the model's state. */
 const UI_KEYS = {
   view: 'view',
+  topic: 'topic',
   layer: 'layer',
   changeOf: 'change',
   group: 'group',
@@ -106,6 +111,7 @@ export const parseUi = (query: string): UiState => {
   const oldLink = p.get(UI_KEYS.view) === OLD_LINK_VIEW;
   return {
     view: oneOf(VIEWS, p.get(UI_KEYS.view), DEFAULT_UI.view),
+    topic: oneOf(LEVER_PAGE_IDS, p.get(UI_KEYS.topic), DEFAULT_UI.topic),
     layer: oneOf(LAYERS, p.get(UI_KEYS.layer), DEFAULT_UI.layer),
     changeOf: oneOf(CHANGE_OF, p.get(UI_KEYS.changeOf), DEFAULT_UI.changeOf),
     group: oneOf(GROUP_CHOICES, p.get(UI_KEYS.group), DEFAULT_UI.group),
