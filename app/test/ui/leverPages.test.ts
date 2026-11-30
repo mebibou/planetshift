@@ -27,8 +27,15 @@ describe("a lever group's page", () => {
     expect(ids.some((id) => id.startsWith('group:'))).toBe(false);
   });
 
+  it('shows the deforestation and farmland carbon levers under land use, without the diet', () => {
+    expect(pageGroups('land-use')).toEqual(['deforestation', 'removals']);
+    const ids = pageJobs('land-use', BASE_SCENARIO).map((j) => j.id);
+    expect(ids).not.toContain('diet');
+    expect(ids).toContain('lever:peatRewetting');
+  });
+
   it("comes in the order of the panel's causes", () => {
-    expect(LEVER_PAGE_IDS).toEqual(['fossil-fuels', 'farming']);
+    expect(LEVER_PAGE_IDS).toEqual(['fossil-fuels', 'farming', 'land-use']);
   });
 
   it('lives at its path in each language', () => {

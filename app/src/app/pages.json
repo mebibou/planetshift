@@ -10,6 +10,7 @@
   },
   "levers": {
     "fossil-fuels": "fossilIndustry",
-    "farming": "agriculture"
+    "farming": "agriculture",
+    "land-use": "landUse"
   }
 }
