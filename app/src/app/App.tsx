@@ -11,6 +11,7 @@ import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import type { LeverPageId } from './leverPages';
+import { PRERENDERED_SEED } from './leverSeed';
 import { useLatest } from '../ui/useLatest';
 import { queryOf, stateFromQuery } from './shell';
 import { applyTheme, readStoredTheme, storeTheme, toggled } from './theme';
@@ -183,7 +184,14 @@ const CurrentView = ({ state, ctx, data, result, failures, t, go }: CurrentViewP
   if (view === 'levers') {
     return (
       <Suspense fallback={loading}>
-        <LeverPage key={state.lang} ctx={ctx} state={state} data={data} topic={state.ui.topic} />
+        <LeverPage
+          key={state.lang}
+          ctx={ctx}
+          state={state}
+          data={data}
+          topic={state.ui.topic}
+          seed={PRERENDERED_SEED}
+        />
       </Suspense>
     );
   }

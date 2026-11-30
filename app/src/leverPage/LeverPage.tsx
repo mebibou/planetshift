@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 
 import type { AppState, ViewContext } from '../app/context';
 import { SITE_ROOT } from '../app/entry';
 import { inAppLink } from '../app/inAppLink';
+import { SEED_ID, seedJson, seedKey, withSeed, type LeverSeed } from '../app/leverSeed';
 import {
   ALL_JOB,
   causeOfPage,
@@ -231,18 +232,32 @@ export interface LeverPageProps {
   /** The data as loaded so far, a deferred lever file included once it has arrived. */
   data: ModelData;
   topic: LeverPageId;
+  /** The figures the pre-rendered page was drawn with, shown until the app's own arrive. */
+  seed: LeverSeed | null;
 }
 
 /** The page's figures: computed in the background, the bars scaled to the largest shown. */
-const useFigures = ({ ctx, state, data, topic }: LeverPageProps, groups: readonly Group[]) => {
+const useFigures = (
+  { ctx, state, data, topic, seed }: LeverPageProps,
+  groups: readonly Group[],
+) => {
   const jobs = (s: Scenario) => pageJobs(topic, s);
-  const { values, current } = useViewWorth(ctx, state.scenario, state.options, data, jobs);
+  const { values: computed, current } = useViewWorth(
+    ctx,
+    state.scenario,
+    state.options,
+    data,
+    jobs,
+  );
+  const key = seedKey(state.scenario, state.options);
+  const values = withSeed(computed, seed, topic, key);
   const horizon = state.ui.horizon;
   const rows = [...rankingRows(groups), ...groups.flatMap((g) => g.rows)];
   const largest = Math.max(0, ...rows.map((r) => Math.abs(values.get(r.worth)?.[horizon] ?? 0)));
   return {
     f: { values, horizon, largest, ctx, colour: `var(--cause-${causeOfPage(topic)})` },
-    complete: current && jobs(state.scenario).every((j) => values.has(j.id)),
+    complete: current && jobs(state.scenario).every((j) => computed.has(j.id)),
+    own: { topic, key, values: [...computed] },
   };
 };
 
@@ -258,7 +273,7 @@ const LeverPage = (props: LeverPageProps) => {
   const cause = causeOfPage(topic);
   const ids = pageGroups(topic);
   const groups = ids.map((id) => groupOf(t, id));
-  const { f, complete } = useFigures(props, groups);
+  const { f, complete, own } = useFigures(props, groups);
   const byHorizon = (r: Row) => f.values.get(r.worth)?.[horizon] ?? -Infinity;
   const ranked = [...rankingRows(groups)].sort((a, b) => byHorizon(b) - byHorizon(a));
   const all = withGroupsAt({ ...BASE_SCENARIO, rampEnd: state.scenario.rampEnd }, ids, 1);
@@ -376,6 +391,13 @@ const LeverPage = (props: LeverPageProps) => {
           {t('leverPages.methodology')}
         </a>
       </footer>
+      {complete && (
+        <script
+          type="application/json"
+          id={SEED_ID}
+          dangerouslySetInnerHTML={{ __html: seedJson(own) }}
+        />
+      )}
     </article>
   );
 };
