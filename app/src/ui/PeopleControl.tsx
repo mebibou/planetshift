@@ -159,7 +159,7 @@ export const PeopleControl = ({
               <button
                 key={m.variant}
                 type="button"
-                className="cursor-pointer rounded-full border border-rule bg-transparent px-2 py-0.5 text-[0.78rem] text-muted aria-pressed:border-accent aria-pressed:text-ink"
+                className="cursor-pointer rounded-md border border-rule bg-transparent px-2 py-0.5 text-[0.78rem] text-muted aria-pressed:border-accent aria-pressed:text-ink"
                 aria-pressed={Math.abs(m.value - value) < 1e-9}
                 onClick={() => setOptions((o) => ({ ...o, people: m.value }))}
               >

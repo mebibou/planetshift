@@ -70,7 +70,7 @@ export const Header = ({ t, lang, view, theme, go, setLang, toggleTheme }: Heade
             href={`?view=${v}`}
             data-view={v}
             aria-current={v === view ? 'page' : undefined}
-            className="rounded-full px-3 py-1.5 font-bold text-ink no-underline hover:bg-surface-2 aria-[current=page]:bg-ink aria-[current=page]:text-surface"
+            className="rounded-md px-3 py-1.5 font-bold text-ink no-underline hover:bg-surface-2 aria-[current=page]:bg-ink aria-[current=page]:text-surface"
             onClick={follow(() => go(v))}
           >
             {t(`nav.${v}`)}
@@ -79,7 +79,7 @@ export const Header = ({ t, lang, view, theme, go, setLang, toggleTheme }: Heade
       </nav>
       <div className="header-tools flex items-center gap-2">
         <div
-          className="lang inline-flex overflow-hidden rounded-full border border-rule"
+          className="lang inline-flex overflow-hidden rounded-md border border-rule"
           role="group"
           aria-label={t('header.language')}
         >
