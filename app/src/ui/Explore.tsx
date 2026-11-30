@@ -17,6 +17,7 @@ import { RANGE_START, temperatureChart, type Range } from '../chart/temperature'
 import { wasteChart } from '../chart/waste';
 import { dataFolder, dataUrl } from '../data/load';
 import { SITE_ROOT } from '../app/entry';
+import { causePageLink } from '../app/leverPageLink';
 import type { ModelData } from '../data/types';
 import { leverAvailable } from '../levers/registry';
 import type { Options } from '../model/api';
@@ -375,6 +376,7 @@ export const Explore = (props: ExploreProps) => {
           population={data.population}
           open={panelOpen}
           setOpen={setPanelOpen}
+          causePage={causePageLink(ctx.lang, ctx.setUi)}
         />
         <ChartCard {...props} />
         <Summary

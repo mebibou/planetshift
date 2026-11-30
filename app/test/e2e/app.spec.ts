@@ -1816,6 +1816,25 @@ test('the farming page shows what each lever is worth and opens Explore with the
   await expect(page).toHaveTitle(/^Planetshift · /);
 });
 
+test("a cause's heading in the panel opens its lever page", async ({ page }) => {
+  await open(page);
+  const link = page.locator('.cause-section[data-cause="landUse"] a.cause-page');
+  await expect(link).toHaveAttribute('href', /\/levers\/land-use\/$/);
+  await link.click();
+  await expect(page.locator('.lever-page[data-topic="land-use"]')).toBeVisible();
+  await expect(page).toHaveTitle(/^Land use: /);
+});
+
+test('the Methodology links to each lever page', async ({ page }) => {
+  await page.goto(`${START}&view=methodology`);
+  const link = page.locator('#method-levers a[data-topic="waste"]');
+  await expect(link).toHaveAttribute('href', /\/levers\/waste\/$/);
+  await expect(page.locator('#method-levers a[data-topic]')).toHaveCount(5);
+  await link.click();
+  await expect(page.locator('.lever-page[data-topic="waste"]')).toBeVisible();
+  await expect.poll(() => new URL(page.url()).searchParams.get('topic')).toBe('waste');
+});
+
 test('the pre-rendered pages hold their text, and the app takes over at the root URL', async ({
   page,
 }) => {
@@ -1840,6 +1859,8 @@ test('the pre-rendered pages hold their text, and the app takes over at the root
     expect(html, path).toContain('name="planetshift:entry"');
     expect(html, path).toMatch(/property="og:image" content="[^"]+share-(en|fr)\.png"/);
   }
+  const methodology = await (await page.request.get('/fr/methodology/')).text();
+  expect(methodology).toContain('href="./../../fr/levers/farming/" data-topic="farming"');
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
   expect(sitemap.match(/<url>/g)).toHaveLength(14);
   expect(sitemap).toContain('<loc>https://planetshift.org/fr/levers/fossil-fuels/</loc>');

@@ -1,7 +1,18 @@
 import 'katex/dist/katex.min.css';
-import { use, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import type { Lang, T } from '../i18n/i18n';
 import { withHeadingIds, type Heading } from './headings';
+import { leverPageClicked, withLeverPageLinks } from './leverLinks';
+import { leverPageHref } from '../app/leverPageLink';
+import type { LeverPageId } from '../app/leverPages';
 import { renderMarkdown } from './markdown';
 import { SECTIONS, sectionTitleKey } from './sections';
 import { indexFiles, pickSections } from './select';
@@ -43,7 +54,10 @@ const sectionsFor = (t: T, lang: Lang, files: Map<string, string>): Section[] =>
     id: s.id,
     title: s.title,
     lang: s.lang,
-    ...withHeadingIds(renderMarkdown(s.markdown), anchor(s.id)),
+    ...withHeadingIds(
+      withLeverPageLinks(renderMarkdown(s.markdown), (topic) => leverPageHref(topic, lang)),
+      anchor(s.id),
+    ),
   }));
 
 /** Starts loading the pages in `lang` early, so the page shows as soon as it can. */
@@ -244,18 +258,32 @@ const Toc = ({ t, sections, open, setOpen }: TocProps) => {
   );
 };
 
+interface MethodologyProps {
+  t: T;
+  lang: Lang;
+  /** Opens a lever page in the app, for the text's links to them. */
+  openPage: (topic: LeverPageId) => void;
+}
+
 /** The Methodology page: the markdown sections in order, with a table of contents beside them. */
-const Methodology = ({ t, lang }: { t: T; lang: Lang }) => {
+const Methodology = ({ t, lang, openPage }: MethodologyProps) => {
   const files = use(filesFor(lang));
   const sections = useMemo(() => sectionsFor(t, lang, files), [t, lang, files]);
   const [open, setOpen] = useMenu('toc', false);
   useEffect(() => scrollToSection(location.hash), []);
+  const onClick = (e: MouseEvent) => {
+    const topic = leverPageClicked(e.target);
+    if (topic) {
+      e.preventDefault();
+      openPage(topic);
+    }
+  };
   return (
     <div
       className={`methodology mx-auto grid max-w-[1400px] items-start gap-12 max-md:block ${open ? 'grid-cols-[260px_minmax(0,1fr)]' : 'grid-cols-[auto_minmax(0,1fr)]'}`}
     >
       <Toc t={t} sections={sections} open={open} setOpen={setOpen} />
-      <article className="method-body">
+      <article className="method-body" onClick={onClick}>
         <h1>{t('methodology.title')}</h1>
         {sections.length ? (
           sections.map((s) => (

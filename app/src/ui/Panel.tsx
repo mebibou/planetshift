@@ -26,6 +26,7 @@ import { MenuHead } from './MenuHead';
 import { Steady } from './Steady';
 import { changedOptions } from '../controls/panelModel';
 import type { T } from '../i18n/i18n';
+import type { InAppLink } from '../app/inAppLink';
 
 interface Ordered {
   order: CauseSection[];
@@ -101,6 +102,8 @@ export interface SidePanelProps extends PanelProps {
   setHorizon: (horizon: Horizon) => void;
   open: boolean;
   setOpen: (open: boolean) => void;
+  /** The link to a cause's lever page, if it has one. */
+  causePage?: (cause: ModuleCause) => InAppLink | undefined;
 }
 
 /**
@@ -144,12 +147,23 @@ const Cause = ({
 }) => {
   const { t, locale, horizon, scenario, setScenario } = props;
   const name = t(`link.causes.${cause}`);
+  const page = props.causePage?.(cause);
   return (
     <section className="cause-section mt-2.5" data-cause={cause} aria-label={name}>
       <div className="cause-head flex items-start justify-between gap-2">
         <h3 className="cause-heading m-0 mb-0.5 flex min-w-0 flex-auto flex-wrap items-center gap-x-2 gap-y-1 text-[0.85rem] font-bold">
           <span className={`key key-cause-${cause}`} aria-hidden="true" />
-          <span className="min-w-0 flex-[1_1_0]">{name}</span>
+          {page ? (
+            <a
+              {...page}
+              className="cause-page min-w-0 flex-[1_1_0] text-ink no-underline hover:text-accent hover:underline"
+              title={t('levers.causePage', { name })}
+            >
+              {name}
+            </a>
+          ) : (
+            <span className="min-w-0 flex-[1_1_0]">{name}</span>
+          )}
           <span className="cause-meta basis-full text-[0.78rem] font-normal text-muted">
             {t('levers.causeWarming', { value: formatTemperature(locale, size, 2), year: horizon })}
           </span>

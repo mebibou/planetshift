@@ -1,13 +1,7 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type MouseEvent,
-  type RefObject,
-} from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { AppState, ViewContext } from '../app/context';
 import { SITE_ROOT } from '../app/entry';
+import { inAppLink } from '../app/inAppLink';
 import {
   ALL_JOB,
   causeOfPage,
@@ -78,20 +72,19 @@ const rankingRows = (groups: readonly Group[]): Row[] =>
   groups.flatMap((g) => (g.id === DIET_GROUP ? [g] : g.rows));
 
 /** A link to another view at its own address, followed in the app without a reload. */
-const viewLink = (ctx: ViewContext, state: AppState, view: View, path: string, s?: Scenario) => ({
-  href: new URL(
-    `${path || './'}${s ? queryOf({ ...state, scenario: s, ui: { ...state.ui, view } }, '') : ''}`,
-    SITE_ROOT,
-  ).href,
-  onClick: (e: MouseEvent) => {
-    e.preventDefault();
-    if (s) {
-      ctx.setScenario(() => s);
-    }
-    ctx.setUi((u) => ({ ...u, view }));
-    window.scrollTo({ top: 0 });
-  },
-});
+const viewLink = (ctx: ViewContext, state: AppState, view: View, path: string, s?: Scenario) =>
+  inAppLink(
+    new URL(
+      `${path || './'}${s ? queryOf({ ...state, scenario: s, ui: { ...state.ui, view } }, '') : ''}`,
+      SITE_ROOT,
+    ).href,
+    () => {
+      if (s) {
+        ctx.setScenario(() => s);
+      }
+      ctx.setUi((u) => ({ ...u, view }));
+    },
+  );
 
 interface Figures {
   values: ReadonlyMap<WorthId, Worth>;

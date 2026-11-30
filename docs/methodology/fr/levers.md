@@ -10,13 +10,13 @@ Chaque levier est un curseur de 0 à 100 %, qui fixe la part adoptée. Le curseu
 
 ## Comment le panneau les regroupe
 
-La section **Leviers** d'Explorer range les leviers sous la cause du réchauffement sur laquelle chacun agit surtout (voir [Causes du réchauffement climatique](#method-link)) :
+La section **Leviers** d'Explorer range les leviers sous la cause du réchauffement sur laquelle chacun agit surtout (voir [Causes du réchauffement climatique](#method-link)). Chaque cause a aussi sa propre page. Elle montre le réchauffement qu'éviterait à lui seul chacun de ses leviers. Dans le panneau, le nom d'une cause renvoie à sa page.
 
-- combustibles fossiles et industrie : énergie et transport, bâtiments et industrie, fuites de méthane, captage direct dans l'air ;
-- agriculture : alimentation, pratiques agricoles, gaspillage alimentaire ;
-- usage des terres : déforestation, carbone dans les terres agricoles ;
-- déchets : décharges et eaux usées ;
-- autres émissions humaines : la réduction des HFC.
+- [combustibles fossiles et industrie](#levers-fossil-fuels) : énergie et transport, bâtiments et industrie, fuites de méthane ;
+- [agriculture](#levers-farming) : alimentation, pratiques agricoles, gaspillage alimentaire ;
+- [usage des terres](#levers-land-use) : déforestation, carbone dans les terres agricoles ;
+- [déchets](#levers-waste) : décharges et eaux usées ;
+- [autres émissions humaines](#levers-other-emissions) : la réduction des HFC, le captage direct dans l'air.
 
 Les causes sont classées selon le réchauffement que chacune cause à l'horizon du graphique dans le scénario choisi, si bien que les combustibles fossiles viennent en premier. Au sein d'une cause, les groupes sont classés selon le réchauffement que chacun éviterait seul et en entier : c'est le chiffre affiché à côté. Cet ordre est recalculé quand on change une option ou l'horizon, ou quand les données changent. Il n'est jamais recalculé pendant qu'on déplace un curseur, pour que les groupes restent en place pendant le glissement.
 

@@ -89,7 +89,8 @@
     "noneAdopted": "None of {total} adopted",
     "notAdopted": "Not adopted",
     "adoptedOne": "Adopted",
-    "causeWarming": "{value} of warming by {year}"
+    "causeWarming": "{value} of warming by {year}",
+    "causePage": "{name}: what each lever avoids, on its own page"
   },
   "quick": {
     "group": "Set {name} to {value}",
