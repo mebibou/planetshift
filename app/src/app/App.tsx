@@ -9,9 +9,8 @@ import type { AppState, ViewContext } from './context';
 import { Explore } from '../ui/Explore';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { Header } from './Header';
-import { SITE_ROOT } from './entry';
-import { LEVER_PAGE_IDS, leverPagePath, type LeverPageId } from './leverPages';
-import { CODE_LICENCE, DATA_LICENCES, REPOSITORY } from './links';
+import { Footer } from './Footer';
+import type { LeverPageId } from './leverPages';
 import { useLatest } from '../ui/useLatest';
 import { queryOf, stateFromQuery } from './shell';
 import { applyTheme, readStoredTheme, storeTheme, toggled } from './theme';
@@ -291,45 +290,14 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
           t={t}
         />
       </main>
-      <footer className="site-footer px-(--gutter) pt-4 pb-8 text-[0.85rem] text-muted">
-        {loaded && (
-          <p className="max-w-[110ch]">{t('footer.text', { year: loaded.data.meta.baseYear })}</p>
-        )}
-        <p className="footer-links flex max-w-[110ch] flex-wrap gap-x-4 gap-y-1 [&_a]:text-inherit">
-          <span>{t('footer.copyright', { year: currentYear })}</span>
-          <a href={CODE_LICENCE}>{t('footer.code')}</a>
-          <a href={DATA_LICENCES}>{t('footer.data')}</a>
-          <a href={REPOSITORY}>{t('footer.source')}</a>
-          {LEVER_PAGE_IDS.map((topic) => (
-            <a
-              key={topic}
-              href={new URL(leverPagePath(topic, state.lang), SITE_ROOT).href}
-              data-view="levers"
-              aria-current={
-                state.ui.view === 'levers' && state.ui.topic === topic ? 'page' : undefined
-              }
-              onClick={(e) => {
-                e.preventDefault();
-                go('levers', topic);
-              }}
-            >
-              {t(`leverPages.${topic}.link`)}
-            </a>
-          ))}
-          {/* The deep-time prototype is linked from here only, not from the navigation. */}
-          <a
-            href="?view=deeptime"
-            data-view="deeptime"
-            aria-current={state.ui.view === 'deeptime' ? 'page' : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              go('deeptime');
-            }}
-          >
-            {t('nav.deeptime')}
-          </a>
-        </p>
-      </footer>
+      <Footer
+        t={t}
+        lang={state.lang}
+        ui={state.ui}
+        go={go}
+        baseYear={loaded?.data.meta.baseYear ?? null}
+        currentYear={currentYear}
+      />
       <UpdatePrompt t={t} />
     </>
   );

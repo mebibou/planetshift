@@ -1762,15 +1762,29 @@ test('the model runs in a Worker', async ({ page }) => {
   await expect(page.locator('.run-error').first()).toBeHidden();
 });
 
-test('the footer links to the licences, the source, the lever pages and the deep-time page, and a link’s language wins', async ({
+test('the footer links to the sections, the lever pages and the project in columns, and a link’s language wins', async ({
   page,
 }) => {
   await open(page);
-  const links = page.locator('.footer-links a');
-  await expect(links).toHaveCount(5);
-  await expect(links.nth(2)).toHaveAttribute('href', /github\.com\/.+\/planetshift$/);
-  await expect(links.nth(3)).toHaveAttribute('href', /\/levers\/farming\/$/);
-  await expect(links.last()).toHaveAttribute('href', '?view=deeptime');
+  const columns = page.locator('.site-footer nav');
+  await expect(columns).toHaveCount(3);
+  await expect(columns.nth(0).locator('a')).toHaveCount(3);
+  await expect(columns.nth(0).locator('a[data-view="explore"]')).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await expect(columns.nth(1).locator('a[data-view="levers"]')).toHaveAttribute(
+    'href',
+    /\/levers\/farming\/$/,
+  );
+  await expect(columns.nth(2).locator('a').first()).toHaveAttribute(
+    'href',
+    /github\.com\/.+\/planetshift$/,
+  );
+  await expect(page.locator('.site-footer a[data-view="deeptime"]')).toHaveAttribute(
+    'href',
+    /\?view=deeptime$/,
+  );
   await page.evaluate(() => localStorage.setItem('planetshift.lang', 'en'));
   await open(page, `${START}&lang=fr`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
