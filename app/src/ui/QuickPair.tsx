@@ -37,7 +37,7 @@ export const QuickPair = (props: QuickPairProps) => {
           <button
             key={quick}
             type="button"
-            className="quick-button min-h-6 min-w-[30px] cursor-pointer border border-rule bg-surface px-1.5 text-[0.72rem] leading-none text-muted tabular-nums first:rounded-l-full hover:text-ink focus-visible:relative focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus aria-pressed:bg-surface-2 aria-pressed:font-bold aria-pressed:text-ink [&+&]:rounded-r-full [&+&]:border-l-0"
+            className="quick-button min-h-6 min-w-[30px] cursor-pointer border border-rule bg-surface px-1.5 text-[0.72rem] leading-none text-muted tabular-nums first:rounded-l-md hover:text-ink focus-visible:relative focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus aria-pressed:bg-surface-2 aria-pressed:font-bold aria-pressed:text-ink [&+&]:rounded-r-md [&+&]:border-l-0"
             data-quick={quick}
             aria-label={name(value)}
             aria-pressed={level === quick}

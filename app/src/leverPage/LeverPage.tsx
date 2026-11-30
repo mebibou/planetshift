@@ -229,7 +229,7 @@ const StickyFigures = (p: {
 );
 
 const CTA =
-  'inline-flex min-h-10 items-center rounded-full bg-accent px-4 py-2 font-bold text-accent-ink no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
+  'inline-flex min-h-10 items-center rounded-md bg-accent px-4 py-2 font-bold text-accent-ink no-underline hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const H2 = 'm-0 text-[1.25rem] font-bold';
 
 export interface LeverPageProps {
