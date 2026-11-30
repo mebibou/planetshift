@@ -886,6 +886,13 @@
       "lede": "Burning coal, oil and gas in power stations, vehicles, buildings and factories releases CO₂. Supplying these fuels leaks methane from wells, pipelines and coal mines. Some chemical plants also release nitrous oxide. The levers on this page cut all three. Burning less fuel also cuts air pollution, some of which cools the planet. The figures of the levers that burn less fuel include this lost cooling.",
       "tryAll": "Try every fossil fuel and industry lever together in Explore"
     },
+    "land-use": {
+      "link": "Land use",
+      "title": "Land use: the levers that cut the warming it causes",
+      "description": "The warming each land use lever would avoid on its own by 2050 and 2100: stopping deforestation, rewetting drained peat, and storing carbon in farmland with cover crops, trees on farms, biochar and rock dust.",
+      "lede": "Clearing forest for crops and pasture releases the carbon its trees and soils held as CO₂. Peat drained for farming also releases CO₂ as it dries out. The levers on this page stop part of the clearing, rewet drained peat and store carbon in farm soils and trees. Eating fewer animal foods also cuts clearing, because it needs less farmland. That lever is on the Farming page.",
+      "tryAll": "Try every land use lever together in Explore"
+    },
     "causes": "{cause}: warming by {year} without the levers",
     "together": "Change in warming by {year} with every lever on this page in full",
     "ranking": "Each lever on its own: change in warming by {year}",

@@ -890,6 +890,13 @@
       "lede": "Brûler du charbon, du pétrole et du gaz dans les centrales, les véhicules, les bâtiments et les usines rejette du CO₂. Du méthane fuit des puits, des gazoducs et des mines de charbon qui fournissent ces combustibles. Certaines usines chimiques rejettent aussi du protoxyde d'azote. Les leviers de cette page réduisent les trois. Brûler moins de combustible réduit aussi la pollution de l'air, dont une partie refroidit la planète. Les chiffres des leviers qui font brûler moins de combustible incluent ce refroidissement perdu.",
       "tryAll": "Essayer tous les leviers des combustibles fossiles et de l'industrie ensemble dans Explorer"
     },
+    "land-use": {
+      "link": "Usage des terres",
+      "title": "Usage des terres : les leviers qui réduisent le réchauffement qu'il cause",
+      "description": "Le réchauffement qu'éviterait à lui seul chaque levier de l'usage des terres d'ici 2050 et 2100 : arrêter la déforestation, remouiller les tourbières drainées et stocker du carbone dans les terres agricoles avec des couverts végétaux, des arbres dans les fermes, du biochar et de la poudre de roche.",
+      "lede": "Défricher la forêt pour les cultures et les prairies libère sous forme de CO₂ le carbone que ses arbres et ses sols retenaient. La tourbe drainée pour l'agriculture libère aussi du CO₂ en séchant. Les leviers de cette page arrêtent une partie du défrichement, remouillent les tourbières drainées et stockent du carbone dans les sols et les arbres des fermes. Manger moins d'aliments d'origine animale réduit aussi le défrichement, car il faut moins de terres agricoles. Ce levier est sur la page Agriculture.",
+      "tryAll": "Essayer tous les leviers de l'usage des terres ensemble dans Explorer"
+    },
     "causes": "{cause} : réchauffement en {year} sans les leviers",
     "together": "Variation du réchauffement en {year} avec tous les leviers de cette page en entier",
     "ranking": "Chaque levier seul : variation du réchauffement en {year}",
