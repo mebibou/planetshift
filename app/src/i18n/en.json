@@ -867,5 +867,23 @@
       "markers": "the markers",
       "rates": "how fast it warms"
     }
+  },
+  "leverPages": {
+    "farming": {
+      "link": "Farming",
+      "title": "Farming and food: the levers that cut the warming they cause",
+      "description": "The warming each farming lever would avoid on its own by 2050 and 2100: eating fewer animal foods, replacing rice and palm oil, wasting less food and changing farm practices.",
+      "lede": "Farming warms the planet through the methane of cattle and rice paddies and the nitrous oxide of fertiliser and manure. It also clears forest for crops and pasture, which this site counts under land use. The levers on this page change what people eat, how much food is wasted and how it is farmed. They cut both the emissions of farming and the forest cleared for it.",
+      "tryAll": "Try every farming lever together in Explore"
+    },
+    "causes": "{cause}: warming by {year} without the levers",
+    "together": "Change in warming by {year} with every lever on this page in full",
+    "ranking": "Each lever on its own: change in warming by {year}",
+    "levers": "The levers, by group",
+    "groupTotal": "The whole group, in full",
+    "barTogether": "All together",
+    "combined": "Used together, the figures do not simply add up, as several levers act on the same emissions.",
+    "worth": "Change in warming: {v2050} by 2050, {v2100} by 2100.",
+    "methodology": "Read how these figures are calculated in the Methodology"
   }
 }

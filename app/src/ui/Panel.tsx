@@ -1,18 +1,23 @@
 import { useState } from 'react';
-import { orderKey, panelOrder, type CauseSection, type PanelGroup } from '../app/panelOrder';
-import { valueAt } from '../app/summaryModel';
-import { HORIZONS, type Horizon } from '../app/url';
+import {
+  causeSizes,
+  PANEL_GROUPS,
+  orderKey,
+  panelOrder,
+  type CauseSection,
+} from '../app/panelOrder';
+import type { Horizon } from '../app/url';
 import type { Worth, WorthId } from '../app/worth';
 import type { Climate, ModuleCause } from '../data/types';
 import { formatTemperature } from '../i18n/format';
-import { DIET_CAUSE, PANEL_CAUSES, PANEL_MODULES, type LeverId } from '../levers/registry';
+import { PANEL_MODULES, type LeverId } from '../levers/registry';
 import type { Options } from '../model/api';
 import { DietGroup, type PanelProps } from './DietGroup';
+import { HorizonSwitch } from './HorizonSwitch';
 import { Info } from './Info';
 import { LeverGroup } from './LeverGroup';
 import { OptionsGroup } from './OptionsGroup';
 import { QuickPair } from './QuickPair';
-import { Segmented } from './Segmented';
 import { Slider } from './Slider';
 import { PeopleControl } from './PeopleControl';
 import type { PopulationData } from '../levers/population/data';
@@ -21,28 +26,6 @@ import { MenuHead } from './MenuHead';
 import { Steady } from './Steady';
 import { changedOptions } from '../controls/panelModel';
 import type { T } from '../i18n/i18n';
-
-/** The diet, then each lever module, each under the cause of warming it mainly acts on. */
-const GROUPS: readonly PanelGroup[] = [
-  { id: 'diet', cause: DIET_CAUSE, worth: 'diet' },
-  ...PANEL_MODULES.map((m) => ({
-    id: m.id,
-    cause: m.cause ?? DIET_CAUSE,
-    worth: `family:${m.id}`,
-    follows: m.ui.follows,
-  })),
-];
-
-/** The warming each cause causes at the horizon, in the chosen scenario. */
-const causeSizes = (climate: Climate, options: Options, horizon: Horizon) => {
-  const attribution = climate.attribution[options.ssp];
-  return Object.fromEntries(
-    PANEL_CAUSES.map((c) => {
-      const a = attribution[c];
-      return [c, (a && valueAt(a.years, a.median, Number(horizon))) ?? 0];
-    }),
-  ) as Record<ModuleCause, number>;
-};
 
 interface Ordered {
   order: CauseSection[];
@@ -54,7 +37,7 @@ interface Ordered {
 
 /** Whether every group's figure is known, computed with the current data. */
 const allKnown = (values: ReadonlyMap<WorthId, Worth>, current: boolean): boolean =>
-  current && GROUPS.every((g) => values.has(g.worth));
+  current && PANEL_GROUPS.every((g) => values.has(g.worth));
 
 /** The order once the figures or the key change: kept while settled for this key. */
 const nextOrder = (
@@ -70,7 +53,7 @@ const nextOrder = (
   return {
     order: settled
       ? ordered.order
-      : panelOrder(GROUPS, sizes, (w) => (known ? values.get(w)?.[horizon] : undefined)),
+      : panelOrder(PANEL_GROUPS, sizes, (w) => (known ? values.get(w)?.[horizon] : undefined)),
     settledFor: !settled && known ? key : ordered.settledFor,
     values,
     key,
@@ -89,7 +72,7 @@ const usePanelOrder = (
   current: boolean,
 ): CauseSection[] => {
   const [ordered, setOrdered] = useState<Ordered>(() => ({
-    order: panelOrder(GROUPS, sizes, () => undefined),
+    order: panelOrder(PANEL_GROUPS, sizes, () => undefined),
     settledFor: null,
     values,
     key,
@@ -275,20 +258,7 @@ export const SidePanel = (props: SidePanelProps) => {
         }
       />
       <div className={`panel-horizon ${props.open ? '' : 'lg:hidden'}`}>
-        <Segmented<Horizon>
-          compact
-          name="horizon"
-          legend={t('controls.horizon')}
-          options={HORIZONS.map((v) => ({ value: v, label: v }))}
-          value={horizon}
-          info={
-            <Info
-              label={t('controls.info', { name: t('controls.horizon') })}
-              text={t('controls.horizonHint')}
-            />
-          }
-          onChange={props.setHorizon}
-        />
+        <HorizonSwitch t={t} horizon={horizon} setHorizon={props.setHorizon} />
       </div>
       <div id="panel-content" className="grid gap-[18px]" hidden={!props.open}>
         <PanelTabs t={t} options={options} view={view} setView={setView} />
@@ -331,7 +301,7 @@ export const SidePanel = (props: SidePanelProps) => {
                   {t('quick.allLabel')}
                 </span>
                 <QuickPair
-                  ids={GROUPS.map((g) => g.id)}
+                  ids={PANEL_GROUPS.map((g) => g.id)}
                   scope="all"
                   locale={locale}
                   scenario={scenario}

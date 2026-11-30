@@ -9,6 +9,8 @@ import type { AppState, ViewContext } from './context';
 import { Explore } from '../ui/Explore';
 import { UpdatePrompt } from '../ui/UpdatePrompt';
 import { Header } from './Header';
+import { SITE_ROOT } from './entry';
+import { LEVER_PAGE_IDS, leverPagePath, type LeverPageId } from './leverPages';
 import { CODE_LICENCE, DATA_LICENCES, REPOSITORY } from './links';
 import { useLatest } from '../ui/useLatest';
 import { queryOf, stateFromQuery } from './shell';
@@ -17,6 +19,26 @@ import { parseUi, type UiState, type View } from './url';
 
 const Methodology = lazy(() => import('../methodology/Methodology'));
 const DeepTime = lazy(() => import('../deeptime/DeepTime'));
+const LeverPage = lazy(() => import('../leverPage/LeverPage'));
+
+const meta = (selector: string) =>
+  typeof document === 'undefined' ? null : document.querySelector<HTMLMetaElement>(selector);
+const DESCRIPTION = 'meta[name="description"]';
+const DESCRIPTIONS = [DESCRIPTION, 'meta[property="og:description"]'];
+/** The site's own description, which a lever page replaces with its own while it shows. */
+const SITE_DESCRIPTION = meta(DESCRIPTION)?.content ?? '';
+
+/** The page's title and description: a lever page's own, the site's otherwise. */
+const setHead = (t: (key: string) => string, ui: UiState) => {
+  const page = ui.view === 'levers' ? `leverPages.${ui.topic}` : null;
+  const title = page
+    ? `${t(`${page}.title`)} · Planetshift`
+    : `Planetshift · ${t('header.tagline')}`;
+  const description = page ? t(`${page}.description`) : SITE_DESCRIPTION;
+  document.title = title;
+  meta('meta[property="og:title"]')?.setAttribute('content', title);
+  DESCRIPTIONS.forEach((d) => meta(d)?.setAttribute('content', description));
+};
 
 /** Every lever in full: what loads every deferred file. */
 const ALL_LEVERS: Levers = Object.fromEntries(LEVER_IDS.map((id) => [id, 1]));
@@ -158,6 +180,13 @@ const CurrentView = ({ state, ctx, data, result, failures, t }: CurrentViewProps
   if (!ctx || !data) {
     return loading;
   }
+  if (view === 'levers') {
+    return (
+      <Suspense fallback={loading}>
+        <LeverPage key={state.lang} ctx={ctx} state={state} data={data} topic={state.ui.topic} />
+      </Suspense>
+    );
+  }
   return view === 'deeptime' ? (
     <Suspense fallback={loading}>
       <DeepTime key={state.lang} ctx={ctx} result={result} />
@@ -191,8 +220,8 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
   useEffect(() => {
     storeLang(state.lang);
     document.documentElement.lang = state.lang;
-    document.title = `Planetshift · ${t('header.tagline')}`;
-  }, [state.lang, t]);
+  }, [state.lang]);
+  useEffect(() => setHead(t, state.ui), [t, state.ui]);
   const ready = loaded !== null;
   const ctx = useMemo<ViewContext | null>(
     () =>
@@ -217,8 +246,8 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [t, ready],
   );
-  const go = (view: View) => {
-    setUi((u) => ({ ...u, view }));
+  const go = (view: View, topic?: LeverPageId) => {
+    setUi((u) => ({ ...u, view, ...(topic ? { topic } : {}) }));
     main.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   };
@@ -271,6 +300,22 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
           <a href={CODE_LICENCE}>{t('footer.code')}</a>
           <a href={DATA_LICENCES}>{t('footer.data')}</a>
           <a href={REPOSITORY}>{t('footer.source')}</a>
+          {LEVER_PAGE_IDS.map((topic) => (
+            <a
+              key={topic}
+              href={new URL(leverPagePath(topic, state.lang), SITE_ROOT).href}
+              data-view="levers"
+              aria-current={
+                state.ui.view === 'levers' && state.ui.topic === topic ? 'page' : undefined
+              }
+              onClick={(e) => {
+                e.preventDefault();
+                go('levers', topic);
+              }}
+            >
+              {t(`leverPages.${topic}.link`)}
+            </a>
+          ))}
           {/* The deep-time prototype is linked from here only, not from the navigation. */}
           <a
             href="?view=deeptime"

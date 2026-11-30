@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { worthText } from '../controls/panelModel';
+import type { ViewContext } from '../app/context';
 import type { T } from '../i18n/i18n';
 import type { Options, Scenario } from '../model/api';
 import type { Horizon } from '../app/url';
-import { worthCache, worthShown, type Worth, type WorthId } from '../app/worth';
+import { worthCache, worthShown, type Worth, type WorthId, type WorthJob } from '../app/worth';
 
 export interface WorthState {
   values: ReadonlyMap<WorthId, Worth>;
@@ -24,12 +25,13 @@ export const useWorth = (
   scenario: Scenario,
   options: Options,
   data: unknown,
+  jobs?: (s: Scenario) => WorthJob[],
 ): { values: ReadonlyMap<WorthId, Worth>; current: boolean } => {
   const [tagged, setTagged] = useState<{ data: unknown; values: ReadonlyMap<WorthId, Worth> }>(
     () => ({ data, values: new Map() }),
   );
   const cache = useMemo(
-    () => worthCache({ run, onChange: (values) => setTagged({ data, values }) }),
+    () => worthCache({ run, jobs, onChange: (values) => setTagged({ data, values }) }),
     // `run` reads the latest data itself; the cache starts anew only when the data changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [data],
@@ -38,6 +40,25 @@ export const useWorth = (
   useEffect(() => cache.request(scenario, options), [cache, scenario, options]);
   return { values: tagged.values, current: tagged.data === data };
 };
+
+/** What each lever is worth, run on the view's model, which first loads every deferred lever file. */
+export const useViewWorth = (
+  ctx: ViewContext,
+  scenario: Scenario,
+  options: Options,
+  data: unknown,
+  jobs?: (s: Scenario) => WorthJob[],
+) =>
+  useWorth(
+    (s, o) => {
+      ctx.loadAll();
+      return ctx.model.avoided(s, o, ctx.currentYear);
+    },
+    scenario,
+    options,
+    data,
+    jobs,
+  );
 
 interface Shown {
   text: string;

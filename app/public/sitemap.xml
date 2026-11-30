@@ -20,4 +20,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://planetshift.org/methodology/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://planetshift.org/fr/methodology/" />
   </url>
+  <url>
+    <loc>https://planetshift.org/levers/farming/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://planetshift.org/levers/farming/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://planetshift.org/fr/levers/farming/" />
+  </url>
+  <url>
+    <loc>https://planetshift.org/fr/levers/farming/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://planetshift.org/levers/farming/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://planetshift.org/fr/levers/farming/" />
+  </url>
 </urlset>

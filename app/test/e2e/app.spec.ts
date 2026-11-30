@@ -1762,17 +1762,43 @@ test('the model runs in a Worker', async ({ page }) => {
   await expect(page.locator('.run-error').first()).toBeHidden();
 });
 
-test('the footer links to the licences, the source and the deep-time page, and a link’s language wins', async ({
+test('the footer links to the licences, the source, the lever pages and the deep-time page, and a link’s language wins', async ({
   page,
 }) => {
   await open(page);
   const links = page.locator('.footer-links a');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(5);
   await expect(links.nth(2)).toHaveAttribute('href', /github\.com\/.+\/planetshift$/);
+  await expect(links.nth(3)).toHaveAttribute('href', /\/levers\/farming\/$/);
   await expect(links.last()).toHaveAttribute('href', '?view=deeptime');
   await page.evaluate(() => localStorage.setItem('planetshift.lang', 'en'));
   await open(page, `${START}&lang=fr`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+});
+
+test('the farming page shows what each lever is worth and opens Explore with them all', async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator('.site-footer a[data-view="levers"]').click();
+  await expect(page.locator('.lever-page[data-complete]')).toBeAttached({ timeout: 60_000 });
+  await expect(page).toHaveTitle(/^Farming and food/);
+  await expect(
+    page.locator('.lever-page-group[data-group="practices"] [data-worth]').first(),
+  ).toContainText('°C');
+  await expect(
+    page.locator('.lever-page-group[data-group="practices"] [data-lever="feedAdditives"]'),
+  ).toBeVisible();
+  await expect(page.locator('.lever-ranking [data-lever="feedAdditives"]')).toBeVisible();
+  await page.locator('label[for="horizon-2100"]').click();
+  await expect(page.locator('#lever-ranking')).toContainText('2100');
+  await page
+    .getByRole('link', { name: 'Try every farming lever together in Explore' })
+    .first()
+    .click();
+  await expect(page.locator('.summary .stat-hero .stat-value')).toBeVisible();
+  await expect.poll(() => new URL(page.url()).searchParams.get('fa')).toBe('100');
+  await expect(page).toHaveTitle(/^Planetshift · /);
 });
 
 test('the pre-rendered pages hold their text, and the app takes over at the root URL', async ({
@@ -1783,6 +1809,8 @@ test('the pre-rendered pages hold their text, and the app takes over at the root
     ['/methodology/', 'method-section'],
     ['/fr/', 'lang="fr"'],
     ['/fr/methodology/', 'method-section'],
+    ['/levers/farming/', 'lever-page'],
+    ['/fr/levers/farming/', 'lever-page'],
   ] as const) {
     const html = await (await page.request.get(path)).text();
     expect(html, path).toContain(text);
@@ -2107,7 +2135,7 @@ test('the Methodology contents open on a desktop, closed on a phone, and stay as
 
 test('the deep-time markers and rates collapse, and stay as left', async ({ page, isMobile }) => {
   await open(page);
-  await page.locator('.footer-links a[data-view="deeptime"]').click();
+  await page.locator('.site-footer a[data-view="deeptime"]').click();
   await expect(page.locator('.deeptime-rates')).toBeVisible();
   const reload = async () => {
     await page.reload();

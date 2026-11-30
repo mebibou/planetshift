@@ -66,6 +66,7 @@ const NEEDS_DATA: Record<View, boolean> = {
   explore: true,
   methodology: false,
   deeptime: true,
+  levers: true,
 };
 
 /** What must be loaded before the view can show: the data, or the Methodology's pages. */

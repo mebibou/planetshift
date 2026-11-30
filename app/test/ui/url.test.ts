@@ -12,6 +12,7 @@ describe('url', () => {
       ),
     ).toEqual({
       view: 'methodology',
+      topic: 'farming',
       layer: 'change',
       changeOf: 'production',
       group: 'dairy',
@@ -36,6 +37,15 @@ describe('url', () => {
     });
     expect(parseUi('?layer=land&change=land')).toMatchObject({ layer: 'land', changeOf: 'land' });
     expect(parseUi('?chart=avoided&avoidedview=food')).toMatchObject({ avoidedView: 'food' });
+  });
+
+  it("opens a lever group's page, its topic written only when not the default", () => {
+    expect(parseUi('?view=levers&topic=farming')).toMatchObject({
+      view: 'levers',
+      topic: 'farming',
+    });
+    expect(parseUi('?view=levers&topic=nope').topic).toBe('farming');
+    expect(buildQuery('', { ...DEFAULT_UI, view: 'levers' }, '')).toBe('?view=levers');
   });
 
   it('opens the sea-level tab from its link', () => {

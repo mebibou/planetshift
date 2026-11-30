@@ -871,5 +871,23 @@
       "markers": "les repères",
       "rates": "la vitesse du réchauffement"
     }
+  },
+  "leverPages": {
+    "farming": {
+      "link": "Agriculture",
+      "title": "Agriculture et alimentation : les leviers qui réduisent le réchauffement qu'elles causent",
+      "description": "Le réchauffement qu'éviterait chaque levier agricole seul d'ici 2050 et 2100 : manger moins d'aliments d'origine animale, remplacer le riz et l'huile de palme, gaspiller moins de nourriture et changer les pratiques agricoles.",
+      "lede": "L'agriculture réchauffe la planète par le méthane des bovins et des rizières et par le protoxyde d'azote des engrais et du fumier. Elle défriche aussi des forêts pour les cultures et les pâturages, ce que ce site compte dans l'usage des terres. Les leviers de cette page changent ce que nous mangeons, la nourriture gaspillée et la façon de produire. Ils réduisent à la fois les émissions de l'agriculture et les forêts défrichées pour elle.",
+      "tryAll": "Essayer tous les leviers agricoles ensemble dans Explorer"
+    },
+    "causes": "{cause} : réchauffement en {year} sans les leviers",
+    "together": "Variation du réchauffement en {year} avec tous les leviers de cette page en entier",
+    "ranking": "Chaque levier seul : variation du réchauffement en {year}",
+    "levers": "Les leviers, par groupe",
+    "groupTotal": "Tout le groupe, appliqué en entier",
+    "barTogether": "Ensemble",
+    "combined": "Ensemble, les chiffres ne s'additionnent pas simplement : plusieurs leviers agissent sur les mêmes émissions.",
+    "worth": "Variation du réchauffement : {v2050} en 2050, {v2100} en 2100.",
+    "methodology": "Lire comment ces chiffres sont calculés dans la Méthodologie"
   }
 }

@@ -1,0 +1,5 @@
+{
+  "languages": { "en": "", "fr": "fr/" },
+  "views": { "explore": "", "methodology": "methodology/", "levers": "levers/{topic}/" },
+  "levers": { "farming": "agriculture" }
+}
