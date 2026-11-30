@@ -900,6 +900,13 @@
       "lede": "Food, paper and garden waste rotting in landfills and dumps gives off methane. So does sewage in latrines, septic tanks and lagoons. Methane warms strongly but stays in the air for only about twelve years, so cutting its emissions slows warming within a few decades. The levers on this page capture landfill gas, compost or digest organic waste instead of burying it, and treat sewage. Waste already buried keeps rotting for decades. Wasting less food also leaves less to rot. That lever is on the Farming page.",
       "tryAll": "Try every landfill and wastewater lever together in Explore"
     },
+    "other-emissions": {
+      "link": "Other human emissions",
+      "title": "Other human emissions: phasing down HFCs and capturing CO₂ from the air",
+      "description": "The warming each of these levers would avoid on its own by 2050 and 2100: replacing the HFCs of fridges, air conditioners and heat pumps, and taking CO₂ out of the air with machines that store it underground.",
+      "lede": "This cause covers the human emissions that the other causes do not name. Among them are the HFCs of fridges, air conditioners and heat pumps, which leak while the appliances are used and when they are thrown away. A tonne of the most common HFC warms about 1,500 times as much as a tonne of CO₂. The Kigali Amendment already phases HFCs down. The HFC phase-down lever goes further and replaces them with gases that warm far less. Direct air capture works differently. Machines take CO₂ out of the air and store it underground, whatever cause emitted it. The lever's figures include the electricity the machines use.",
+      "tryAll": "Try the HFC phase-down and direct air capture together in Explore"
+    },
     "causes": "{cause}: warming by {year} without the levers",
     "together": "Change in warming by {year} with every lever on this page in full",
     "ranking": "Each lever on its own: change in warming by {year}",

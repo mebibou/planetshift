@@ -12,6 +12,7 @@
     "fossil-fuels": "fossilIndustry",
     "farming": "agriculture",
     "land-use": "landUse",
-    "waste": "waste"
+    "waste": "waste",
+    "other-emissions": "other"
   }
 }

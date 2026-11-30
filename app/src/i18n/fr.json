@@ -904,6 +904,13 @@
       "lede": "Les déchets alimentaires, le papier et les déchets verts qui pourrissent dans les décharges dégagent du méthane. Les eaux usées des latrines, des fosses septiques et des lagunes aussi. Le méthane réchauffe fortement mais ne reste qu'une douzaine d'années dans l'air. Réduire ses émissions freine donc le réchauffement en quelques décennies. Les leviers de cette page captent le gaz des décharges, compostent ou méthanisent les déchets organiques au lieu de les enfouir, et traitent les eaux usées. Les déchets déjà enfouis continuent de pourrir pendant des décennies. Gaspiller moins de nourriture laisse aussi moins de déchets à pourrir. Ce levier est sur la page Agriculture.",
       "tryAll": "Essayer tous les leviers des décharges et des eaux usées ensemble dans Explorer"
     },
+    "other-emissions": {
+      "link": "Autres émissions humaines",
+      "title": "Autres émissions humaines : réduire les HFC et capter le CO₂ dans l'air",
+      "description": "Le réchauffement qu'éviterait à lui seul chacun de ces leviers d'ici 2050 et 2100 : remplacer les HFC des réfrigérateurs, des climatiseurs et des pompes à chaleur, et retirer du CO₂ de l'air avec des machines qui le stockent sous terre.",
+      "lede": "Cette cause regroupe les émissions humaines que les autres causes ne nomment pas. Parmi elles, les HFC des réfrigérateurs, des climatiseurs et des pompes à chaleur, qui fuient pendant l'usage de ces appareils et quand on les jette. Une tonne du HFC le plus courant réchauffe environ 1 500 fois plus qu'une tonne de CO₂. L'amendement de Kigali réduit déjà les HFC. Le levier de réduction des HFC va plus loin et les remplace par des gaz qui réchauffent bien moins. Le captage direct dans l'air fonctionne autrement. Des machines retirent du CO₂ de l'air et le stockent sous terre, quelle que soit la cause qui l'a émis. Les chiffres de ce levier comptent l'électricité que consomment les machines.",
+      "tryAll": "Essayer ensemble la réduction des HFC et le captage direct dans l'air dans Explorer"
+    },
     "causes": "{cause} : réchauffement en {year} sans les leviers",
     "together": "Variation du réchauffement en {year} avec tous les leviers de cette page en entier",
     "ranking": "Chaque levier seul : variation du réchauffement en {year}",
