@@ -27,6 +27,10 @@ export const pagePath = (view: PageView, lang: Lang, topic = ''): string =>
 
 export const causeOfPage = (id: LeverPageId): ModuleCause => CAUSES[id] ?? DIET_CAUSE;
 
+/** The page of a cause's levers, if it has one. */
+export const pageOfCause = (cause: ModuleCause): LeverPageId | undefined =>
+  LEVER_PAGE_IDS.find((id) => CAUSES[id] === cause);
+
 /** The panel's groups under the page's cause, in the panel's order. */
 export const pageGroups = (id: LeverPageId): string[] =>
   PANEL_GROUPS.filter((g) => g.cause === causeOfPage(id)).map((g) => g.id);

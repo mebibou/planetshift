@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { LEVER_PAGE_IDS, leverPagePath, pageGroups, pageJobs } from '../../src/app/leverPages';
+import {
+  LEVER_PAGE_IDS,
+  leverPagePath,
+  pageGroups,
+  pageJobs,
+  pageOfCause,
+} from '../../src/app/leverPages';
+import { withLeverPageLinks } from '../../src/methodology/leverLinks';
 import { BASE_SCENARIO } from '../../src/model/scenarios';
-import { PANEL_MODULES } from '../../src/levers/registry';
+import { PANEL_CAUSES, PANEL_MODULES } from '../../src/levers/registry';
 
 describe("a lever group's page", () => {
   it('shows the diet and every panel module under farming', () => {
@@ -56,6 +63,20 @@ describe("a lever group's page", () => {
       'waste',
       'other-emissions',
     ]);
+  });
+
+  it("is the page of its cause's levers, one for each cause of the panel", () => {
+    expect(pageOfCause('agriculture')).toBe('farming');
+    expect(pageOfCause('other')).toBe('other-emissions');
+    expect(PANEL_CAUSES.filter((c) => pageOfCause(c) === undefined)).toEqual([]);
+  });
+
+  it("is linked from the Methodology's #levers- links, others left as they are", () => {
+    const html =
+      '<a href="#levers-waste">w</a> <a href="#levers-nope">n</a> <a href="#method-x">m</a>';
+    expect(withLeverPageLinks(html, (topic) => `/x/${topic}/`)).toBe(
+      '<a href="/x/waste/" data-topic="waste">w</a> <a href="#levers-nope">n</a> <a href="#method-x">m</a>',
+    );
   });
 
   it('lives at its path in each language', () => {

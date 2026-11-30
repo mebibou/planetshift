@@ -163,16 +163,17 @@ interface CurrentViewProps {
   result: RunResult | null | undefined;
   failures: number;
   t: (key: string) => string;
+  go: (view: View, topic?: LeverPageId) => void;
 }
 
 /** The view the state names: Methodology needs no data, the others wait for it. */
-const CurrentView = ({ state, ctx, data, result, failures, t }: CurrentViewProps) => {
+const CurrentView = ({ state, ctx, data, result, failures, t, go }: CurrentViewProps) => {
   const loading = <Loading t={t} />;
   const view = state.ui.view;
   if (view === 'methodology') {
     return (
       <Suspense fallback={loading}>
-        <Methodology t={t} lang={state.lang} />
+        <Methodology t={t} lang={state.lang} openPage={(topic) => go('levers', topic)} />
       </Suspense>
     );
   }
@@ -288,6 +289,7 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
           result={result}
           failures={failures}
           t={t}
+          go={go}
         />
       </main>
       <Footer

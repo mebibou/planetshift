@@ -89,7 +89,8 @@
     "noneAdopted": "Aucun des {total} en place",
     "notAdopted": "Pas en place",
     "adoptedOne": "En place",
-    "causeWarming": "{value} de réchauffement en {year}"
+    "causeWarming": "{value} de réchauffement en {year}",
+    "causePage": "{name} : ce qu'évite chaque levier, sur une page à part"
   },
   "quick": {
     "group": "Mettre {name} à {value}",

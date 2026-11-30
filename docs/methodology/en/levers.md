@@ -10,13 +10,13 @@ Each lever is a slider from 0 to 100%, which sets the share adopted. The diet's 
 
 ## How the panel groups them
 
-The **Levers** section of Explore groups the levers under the cause of warming each mainly acts on (see [Causes of global warming](#method-link)):
+The **Levers** section of Explore groups the levers under the cause of warming each mainly acts on (see [Causes of global warming](#method-link)). Each cause also has its own page. It shows how much warming each of its levers would avoid by itself. In the panel, the name of a cause links to its page.
 
-- fossil fuels and industry: energy and transport, buildings and industry, methane leaks, direct air capture;
-- farming: diet, farm practices, food waste;
-- land use: deforestation, carbon in farmland;
-- waste: landfills and wastewater;
-- other human emissions: the HFC phase-down.
+- [fossil fuels and industry](#levers-fossil-fuels): energy and transport, buildings and industry, methane leaks;
+- [farming](#levers-farming): diet, farm practices, food waste;
+- [land use](#levers-land-use): deforestation, carbon in farmland;
+- [waste](#levers-waste): landfills and wastewater;
+- [other human emissions](#levers-other-emissions): the HFC phase-down, direct air capture.
 
 The causes are ordered by how much warming each one causes by the chart's horizon, under the chosen scenario, so fossil fuels come first. Within a cause, the groups are ordered by the warming each would avoid alone and in full, which is the figure shown beside it. That order is worked out again when you change an option or the horizon, or when the data change. It is never worked out while you move a slider, so the groups stay in place while you drag.
 
