@@ -34,8 +34,15 @@ describe("a lever group's page", () => {
     expect(ids).toContain('lever:peatRewetting');
   });
 
+  it('shows the landfill and wastewater levers under waste, without the food waste lever', () => {
+    expect(pageGroups('waste')).toEqual(['wasteMethane']);
+    const ids = pageJobs('waste', BASE_SCENARIO).map((j) => j.id);
+    expect(ids).toContain('lever:landfills');
+    expect(ids).not.toContain('family:waste');
+  });
+
   it("comes in the order of the panel's causes", () => {
-    expect(LEVER_PAGE_IDS).toEqual(['fossil-fuels', 'farming', 'land-use']);
+    expect(LEVER_PAGE_IDS).toEqual(['fossil-fuels', 'farming', 'land-use', 'waste']);
   });
 
   it('lives at its path in each language', () => {

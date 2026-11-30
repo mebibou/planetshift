@@ -11,6 +11,7 @@
   "levers": {
     "fossil-fuels": "fossilIndustry",
     "farming": "agriculture",
-    "land-use": "landUse"
+    "land-use": "landUse",
+    "waste": "waste"
   }
 }
