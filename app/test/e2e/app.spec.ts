@@ -1775,9 +1775,9 @@ test('the footer links to the sections, the lever pages and the project in colum
     'page',
   );
   const levers = columns.nth(1).locator('a[data-view="levers"]');
-  await expect(levers).toHaveCount(3);
+  await expect(levers).toHaveCount(4);
   await expect(levers.first()).toHaveAttribute('href', /\/levers\/fossil-fuels\/$/);
-  await expect(levers.last()).toHaveAttribute('href', /\/levers\/land-use\/$/);
+  await expect(levers.last()).toHaveAttribute('href', /\/levers\/waste\/$/);
   await expect(columns.nth(2).locator('a').first()).toHaveAttribute(
     'href',
     /github\.com\/.+\/planetshift$/,
@@ -1830,6 +1830,8 @@ test('the pre-rendered pages hold their text, and the app takes over at the root
     ['/fr/levers/fossil-fuels/', 'lever-page'],
     ['/levers/land-use/', 'lever-page'],
     ['/fr/levers/land-use/', 'lever-page'],
+    ['/levers/waste/', 'lever-page'],
+    ['/fr/levers/waste/', 'lever-page'],
   ] as const) {
     const html = await (await page.request.get(path)).text();
     expect(html, path).toContain(text);
@@ -1837,7 +1839,7 @@ test('the pre-rendered pages hold their text, and the app takes over at the root
     expect(html, path).toMatch(/property="og:image" content="[^"]+share-(en|fr)\.png"/);
   }
   const sitemap = await (await page.request.get('/sitemap.xml')).text();
-  expect(sitemap.match(/<url>/g)).toHaveLength(10);
+  expect(sitemap.match(/<url>/g)).toHaveLength(12);
   expect(sitemap).toContain('<loc>https://planetshift.org/fr/levers/fossil-fuels/</loc>');
   for (const lang of ['en', 'fr']) {
     const image = await page.request.get(`/share-${lang}.png`);

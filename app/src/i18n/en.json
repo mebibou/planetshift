@@ -893,6 +893,13 @@
       "lede": "Clearing forest for crops and pasture releases the carbon its trees and soils held as CO₂. Peat drained for farming also releases CO₂ as it dries out. The levers on this page stop part of the clearing, rewet drained peat and store carbon in farm soils and trees. Eating fewer animal foods also cuts clearing, because it needs less farmland. That lever is on the Farming page.",
       "tryAll": "Try every land use lever together in Explore"
     },
+    "waste": {
+      "link": "Landfills and wastewater",
+      "title": "Landfills and wastewater: the levers that cut the warming they cause",
+      "description": "The warming each landfill and wastewater lever would avoid on its own by 2050 and 2100: capturing landfill gas, composting or digesting food and garden waste, and treating sewage.",
+      "lede": "Food, paper and garden waste rotting in landfills and dumps gives off methane. So does sewage in latrines, septic tanks and lagoons. Methane warms strongly but stays in the air for only about twelve years, so cutting its emissions slows warming within a few decades. The levers on this page capture landfill gas, compost or digest organic waste instead of burying it, and treat sewage. Waste already buried keeps rotting for decades. Wasting less food also leaves less to rot. That lever is on the Farming page.",
+      "tryAll": "Try every landfill and wastewater lever together in Explore"
+    },
     "causes": "{cause}: warming by {year} without the levers",
     "together": "Change in warming by {year} with every lever on this page in full",
     "ranking": "Each lever on its own: change in warming by {year}",
