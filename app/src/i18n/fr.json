@@ -879,9 +879,16 @@
     "farming": {
       "link": "Agriculture",
       "title": "Agriculture et alimentation : les leviers qui réduisent le réchauffement qu'elles causent",
-      "description": "Le réchauffement qu'éviterait chaque levier agricole seul d'ici 2050 et 2100 : manger moins d'aliments d'origine animale, remplacer le riz et l'huile de palme, gaspiller moins de nourriture et changer les pratiques agricoles.",
+      "description": "Le réchauffement qu'éviterait à lui seul chaque levier agricole d'ici 2050 et 2100 : manger moins d'aliments d'origine animale, remplacer le riz et l'huile de palme, gaspiller moins de nourriture et changer les pratiques agricoles.",
       "lede": "L'agriculture réchauffe la planète par le méthane des bovins et des rizières et par le protoxyde d'azote des engrais et du fumier. Elle défriche aussi des forêts pour les cultures et les pâturages, ce que ce site compte dans l'usage des terres. Les leviers de cette page changent ce que nous mangeons, la nourriture gaspillée et la façon de produire. Ils réduisent à la fois les émissions de l'agriculture et les forêts défrichées pour elle.",
       "tryAll": "Essayer tous les leviers agricoles ensemble dans Explorer"
+    },
+    "fossil-fuels": {
+      "link": "Combustibles fossiles et industrie",
+      "title": "Combustibles fossiles et industrie : les leviers qui réduisent le réchauffement qu'ils causent",
+      "description": "Le réchauffement qu'éviterait à lui seul chaque levier des combustibles fossiles et de l'industrie d'ici 2050 et 2100 : véhicules électriques, électricité renouvelable, moins d'avion, transport maritime propre, bâtiments efficaces, chauffage propre, industrie propre et fuites de méthane colmatées.",
+      "lede": "Brûler du charbon, du pétrole et du gaz dans les centrales, les véhicules, les bâtiments et les usines rejette du CO₂. Du méthane fuit des puits, des gazoducs et des mines de charbon qui fournissent ces combustibles. Certaines usines chimiques rejettent aussi du protoxyde d'azote. Les leviers de cette page réduisent les trois. Brûler moins de combustible réduit aussi la pollution de l'air, dont une partie refroidit la planète. Les chiffres des leviers qui font brûler moins de combustible incluent ce refroidissement perdu.",
+      "tryAll": "Essayer tous les leviers des combustibles fossiles et de l'industrie ensemble dans Explorer"
     },
     "causes": "{cause} : réchauffement en {year} sans les leviers",
     "together": "Variation du réchauffement en {year} avec tous les leviers de cette page en entier",

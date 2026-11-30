@@ -98,6 +98,8 @@ interface Figures {
   horizon: Horizon;
   /** The largest |change| of the rows at the horizon, the bars' full length. */
   largest: number;
+  /** The bars' colour: the page's cause's. */
+  colour: string;
   ctx: ViewContext;
 }
 
@@ -118,9 +120,7 @@ const Figure = ({ f, row }: { f: Figures; row: Row }) => {
       className="lever-figure grid grid-cols-[minmax(0,1fr)_8ch] items-center gap-3"
       data-worth=""
       title={f.ctx.t('worth.title', { value: worthText(f.ctx.locale, change), year: f.horizon })}
-      style={
-        { '--bar-colour': added ? 'var(--danger)' : 'var(--cause-agriculture)' } as CSSProperties
-      }
+      style={{ '--bar-colour': added ? 'var(--danger)' : f.colour } as CSSProperties}
     >
       <Bar width={width} added={added} track="h-2.5 rounded-[4px]" />
       <span
@@ -248,7 +248,7 @@ const useFigures = ({ ctx, state, data, topic }: LeverPageProps, groups: readonl
   const rows = [...rankingRows(groups), ...groups.flatMap((g) => g.rows)];
   const largest = Math.max(0, ...rows.map((r) => Math.abs(values.get(r.worth)?.[horizon] ?? 0)));
   return {
-    f: { values, horizon, largest, ctx },
+    f: { values, horizon, largest, ctx, colour: `var(--cause-${causeOfPage(topic)})` },
     complete: current && jobs(state.scenario).every((j) => values.has(j.id)),
   };
 };
@@ -271,6 +271,7 @@ const LeverPage = (props: LeverPageProps) => {
   const all = withGroupsAt({ ...BASE_SCENARIO, rampEnd: state.scenario.rampEnd }, ids, 1);
   const together = f.values.get(ALL_JOB);
   const causeName = t(`link.causes.${cause}`);
+  const colour = f.colour;
   const setHorizon = (h: Horizon) => ctx.setUi((u) => ({ ...u, horizon: h }));
   const figuresRef = useRef<HTMLDivElement>(null);
   const scrolledPast = useScrolledPast(figuresRef);
@@ -281,7 +282,7 @@ const LeverPage = (props: LeverPageProps) => {
   );
   const togetherValue = together ? worthText(locale, -together[horizon]) : '…';
   const barFigures: HeadFigure[] = [
-    { label: causeName, value: causeValue, accent: 'var(--cause-agriculture)' },
+    { label: causeName, value: causeValue, accent: colour },
     { label: t('leverPages.barTogether'), value: togetherValue, accent: 'var(--accent)' },
   ];
   const tryAll = (
@@ -316,7 +317,7 @@ const LeverPage = (props: LeverPageProps) => {
             <Stat
               label={t('leverPages.causes', { cause: causeName, year: horizon })}
               value={causeValue}
-              accent="var(--cause-agriculture)"
+              accent={colour}
             />
             <Stat
               label={t('leverPages.together', { year: horizon })}
@@ -359,7 +360,10 @@ const LeverPage = (props: LeverPageProps) => {
               {g.description && (
                 <p className="m-0 mt-1.5 text-[0.9rem] text-muted">{g.description}</p>
               )}
-              <div className="mt-3 rounded-md bg-accent-soft px-3 py-2">
+              <div
+                className="mt-3 rounded-md px-3 py-2"
+                style={{ background: `color-mix(in srgb, ${colour} 14%, var(--surface))` }}
+              >
                 <p className="m-0 mb-1 text-[0.8rem] font-bold">{t('leverPages.groupTotal')}</p>
                 <Figure f={f} row={g} />
               </div>

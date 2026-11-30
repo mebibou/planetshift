@@ -1773,10 +1773,10 @@ test('the footer links to the sections, the lever pages and the project in colum
     'aria-current',
     'page',
   );
-  await expect(columns.nth(1).locator('a[data-view="levers"]')).toHaveAttribute(
-    'href',
-    /\/levers\/farming\/$/,
-  );
+  const levers = columns.nth(1).locator('a[data-view="levers"]');
+  await expect(levers).toHaveCount(2);
+  await expect(levers.first()).toHaveAttribute('href', /\/levers\/fossil-fuels\/$/);
+  await expect(levers.last()).toHaveAttribute('href', /\/levers\/farming\/$/);
   await expect(columns.nth(2).locator('a').first()).toHaveAttribute(
     'href',
     /github\.com\/.+\/planetshift$/,
@@ -1794,7 +1794,7 @@ test('the farming page shows what each lever is worth and opens Explore with the
   page,
 }) => {
   await open(page);
-  await page.locator('.site-footer a[data-view="levers"]').click();
+  await page.locator('.site-footer a[href$="/levers/farming/"]').click();
   await expect(page.locator('.lever-page[data-complete]')).toBeAttached({ timeout: 60_000 });
   await expect(page).toHaveTitle(/^Farming and food/);
   await expect(
@@ -1825,12 +1825,17 @@ test('the pre-rendered pages hold their text, and the app takes over at the root
     ['/fr/methodology/', 'method-section'],
     ['/levers/farming/', 'lever-page'],
     ['/fr/levers/farming/', 'lever-page'],
+    ['/levers/fossil-fuels/', 'lever-page'],
+    ['/fr/levers/fossil-fuels/', 'lever-page'],
   ] as const) {
     const html = await (await page.request.get(path)).text();
     expect(html, path).toContain(text);
     expect(html, path).toContain('name="planetshift:entry"');
     expect(html, path).toMatch(/property="og:image" content="[^"]+share-(en|fr)\.png"/);
   }
+  const sitemap = await (await page.request.get('/sitemap.xml')).text();
+  expect(sitemap.match(/<url>/g)).toHaveLength(8);
+  expect(sitemap).toContain('<loc>https://planetshift.org/fr/levers/fossil-fuels/</loc>');
   for (const lang of ['en', 'fr']) {
     const image = await page.request.get(`/share-${lang}.png`);
     expect(image.headers()['content-type']).toBe('image/png');

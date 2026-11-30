@@ -1,6 +1,6 @@
 import type { Lang } from '../i18n/i18n';
 import type { ModuleCause } from '../data/types';
-import { DIET_CAUSE, PANEL_MODULES } from '../levers/registry';
+import { DIET_CAUSE, PANEL_CAUSES, PANEL_MODULES } from '../levers/registry';
 import type { Scenario } from '../model/api';
 import { DIET_GROUP, withGroupsAt } from '../controls/adoption';
 import PAGES from './pages.json';
@@ -13,7 +13,10 @@ const CAUSES: Readonly<Record<LeverPageId, ModuleCause>> = PAGES.levers as Recor
   LeverPageId,
   ModuleCause
 >;
-export const LEVER_PAGE_IDS: readonly LeverPageId[] = Object.keys(CAUSES);
+/** The pages in the order of the panel's causes. */
+export const LEVER_PAGE_IDS: readonly LeverPageId[] = Object.keys(CAUSES).sort(
+  (a, b) => PANEL_CAUSES.indexOf(CAUSES[a]!) - PANEL_CAUSES.indexOf(CAUSES[b]!),
+);
 
 /** The views with a pre-rendered page of their own. */
 type PageView = keyof typeof PAGES.views;

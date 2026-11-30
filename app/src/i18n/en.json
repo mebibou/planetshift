@@ -879,6 +879,13 @@
       "lede": "Farming warms the planet through the methane of cattle and rice paddies and the nitrous oxide of fertiliser and manure. It also clears forest for crops and pasture, which this site counts under land use. The levers on this page change what people eat, how much food is wasted and how it is farmed. They cut both the emissions of farming and the forest cleared for it.",
       "tryAll": "Try every farming lever together in Explore"
     },
+    "fossil-fuels": {
+      "link": "Fossil fuels and industry",
+      "title": "Fossil fuels and industry: the levers that cut the warming they cause",
+      "description": "The warming each fossil fuel and industry lever would avoid on its own by 2050 and 2100: electric vehicles, renewable electricity, less flying, clean shipping, efficient buildings, clean heating, clean industry and fixing methane leaks.",
+      "lede": "Burning coal, oil and gas in power stations, vehicles, buildings and factories releases CO₂. Supplying these fuels leaks methane from wells, pipelines and coal mines. Some chemical plants also release nitrous oxide. The levers on this page cut all three. Burning less fuel also cuts air pollution, some of which cools the planet. The figures of the levers that burn less fuel include this lost cooling.",
+      "tryAll": "Try every fossil fuel and industry lever together in Explore"
+    },
     "causes": "{cause}: warming by {year} without the levers",
     "together": "Change in warming by {year} with every lever on this page in full",
     "ranking": "Each lever on its own: change in warming by {year}",

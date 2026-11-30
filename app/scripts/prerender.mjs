@@ -114,6 +114,24 @@ const rootOf = (path) => '../'.repeat(path.split('/').filter(Boolean).length);
 const twin = (page, lang) =>
   PAGES.find((p) => p.view === page.view && p.topic === page.topic && p.lang === lang);
 
+/** The sitemap: every page, each with its twin in each language. */
+const sitemap = (site) =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...PAGES.flatMap((page) => [
+      '  <url>',
+      `    <loc>${site}${page.path}</loc>`,
+      ...['en', 'fr'].map(
+        (l) =>
+          `    <xhtml:link rel="alternate" hreflang="${l}" href="${site}${twin(page, l).path}" />`,
+      ),
+      '  </url>',
+    ]),
+    '</urlset>',
+    '',
+  ].join('\n');
+
 /** The page's head made its own: its canonical URL, its languages and how to find the root. */
 const headOf = (site, page) => {
   // The root page names no language, so a reader's own choice comes first there.
@@ -202,6 +220,8 @@ try {
     const withAlt = { ...page, alt: escape((await texts(page.lang)).share.alt) };
     pages.push({ page, html: await capture(browser, origin, site, withAlt) });
   }
+  await writeFile(join(dist, 'sitemap.xml'), sitemap(site));
+  console.log(`sitemap.xml (${PAGES.length} pages)`);
   for (const { page, html } of pages) {
     const file = join(dist, page.path, 'index.html');
     await mkdir(dirname(file), { recursive: true });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { leverPagePath, pageGroups, pageJobs } from '../../src/app/leverPages';
+import { LEVER_PAGE_IDS, leverPagePath, pageGroups, pageJobs } from '../../src/app/leverPages';
 import { BASE_SCENARIO } from '../../src/model/scenarios';
 import { PANEL_MODULES } from '../../src/levers/registry';
 
@@ -20,8 +20,20 @@ describe("a lever group's page", () => {
     expect(ids).not.toContain('family:energy');
   });
 
+  it('shows the energy, industry and methane leak levers under fossil fuels, without the diet', () => {
+    expect(pageGroups('fossil-fuels')).toEqual(['energy', 'industry', 'fossilMethane']);
+    const ids = pageJobs('fossil-fuels', BASE_SCENARIO).map((j) => j.id);
+    expect(ids).not.toContain('diet');
+    expect(ids.some((id) => id.startsWith('group:'))).toBe(false);
+  });
+
+  it("comes in the order of the panel's causes", () => {
+    expect(LEVER_PAGE_IDS).toEqual(['fossil-fuels', 'farming']);
+  });
+
   it('lives at its path in each language', () => {
     expect(leverPagePath('farming', 'en')).toBe('levers/farming/');
     expect(leverPagePath('farming', 'fr')).toBe('fr/levers/farming/');
+    expect(leverPagePath('fossil-fuels', 'en')).toBe('levers/fossil-fuels/');
   });
 });
