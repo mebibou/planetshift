@@ -1816,6 +1816,28 @@ test('the farming page shows what each lever is worth and opens Explore with the
   await expect(page).toHaveTitle(/^Planetshift · /);
 });
 
+test('a pre-rendered lever page keeps its figures while the app computes them again', async ({
+  page,
+}) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/assets/worker-*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/levers/land-use/');
+  const ranking = page.locator('#lever-ranking');
+  // The app has taken over once the year switch redraws the page.
+  await expect(async () => {
+    await page.locator('label[for="horizon-2100"]').click();
+    await expect(ranking).toContainText('2100', { timeout: 500 });
+  }).toPass();
+  await expect(page.locator('.lever-ranking [data-worth]').first()).toContainText('°C');
+  await expect(page.locator('.lever-page[data-complete]')).toHaveCount(0);
+  release();
+  await expect(page.locator('.lever-page[data-complete]')).toBeAttached({ timeout: 60_000 });
+});
+
 test("a cause's heading in the panel opens its lever page", async ({ page }) => {
   await open(page);
   const link = page.locator('.cause-section[data-cause="landUse"] a.cause-page');
