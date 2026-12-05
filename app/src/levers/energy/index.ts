@@ -6,6 +6,7 @@ import { anyAdopted, lever } from '../define';
 import type { LeverModule } from '../types';
 import { energySpec } from './spec';
 import { leaksOf } from '../fossilMethane/model';
+import { gasesBySector } from './bySector';
 import type { Options } from '../../model/api';
 import type { Prepared } from '../../model/prepare';
 import type { Band } from '../../model/climate';
@@ -70,9 +71,11 @@ const dataCentreWarming = (
     band,
     tYears,
   );
+  const fossil = sumOfGases(byGas);
   return {
+    bySector: { energySupply: fossil },
     byCause: {
-      fossilIndustry: sumOfGases(byGas),
+      fossilIndustry: fossil,
       airPollution: airPollutionWarming(
         airPollutionPaths(
           coemissions,
@@ -133,10 +136,14 @@ export const energy: LeverModule = {
         ),
       );
       const acting = anyAdopted(adoption, LEVERS);
+      const gases = bandRecord((band) =>
+        coGases(paths[band].co2, paths[band].co, departs(prepared.data, 'fossilMethaneCo2')),
+      );
       return {
-        extraEmissions: bandRecord((band) =>
-          coGases(paths[band].co2, paths[band].co, departs(prepared.data, 'fossilMethaneCo2')),
-        ),
+        extraEmissions: gases,
+        bySector: () =>
+          gasesBySector(coemissions, options.ssp, years, paths.median.co, gases.median),
+        extraWarmingSector: 'transport',
         extraWarming: acting
           ? bandRecord((band) =>
               convolve(paths[band].forcing, currentYear, forcingResponseOf(sectors, band), tYears),

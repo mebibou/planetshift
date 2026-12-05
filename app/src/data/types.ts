@@ -228,8 +228,13 @@ export type GasLeverCause = LeverCause | 'waste' | 'other';
  */
 export type CountedCause = LeverCause | 'landAlbedo' | 'waste' | 'airPollution' | 'other';
 
+/** The sectors the fossil fuels and industry cause splits into. */
+export const FOSSIL_SECTORS = ['transport', 'energySupply', 'buildings', 'industry'] as const;
+export type FossilSector = (typeof FOSSIL_SECTORS)[number];
+
 export type Cause =
   | 'fossilIndustry'
+  | FossilSector
   | 'agriculture'
   | 'landUse'
   | 'landAlbedo'
@@ -247,6 +252,8 @@ export type GasCause = LeverCause | 'waste' | 'burning' | 'permafrost' | 'other'
 export interface CauseWarming {
   byCause: Partial<Record<Cause, number[]>>;
   byGas: Partial<Record<Gas, Partial<Record<GasCause, number[]>>>>;
+  /** What of `byCause.fossilIndustry` a module can place in a sector. */
+  bySector?: Partial<Record<FossilSector, number[]>>;
 }
 
 /**
@@ -284,6 +291,8 @@ export interface Climate {
    * gas's other sources and the causes' interactions. A build without it hides the gas switch.
    */
   attributionByGas?: Record<Ssp, Record<Gas, Partial<Record<GasCause, BandSeries>>>>;
+  /** `attribution` with fossil fuels and industry split by sector; absent, the view is hidden. */
+  attributionBySector?: Record<Ssp, Partial<Record<Cause, BandSeries>>>;
   /**
    * Temperature vs 1850–1900 with natural forcing only (solar and volcanic, every human
    * emission held at its 1750 level), from FaIR, 1850–2100. Optional until the pipeline builds it.

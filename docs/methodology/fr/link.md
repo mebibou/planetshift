@@ -16,7 +16,7 @@ L'agriculture a causé environ 18 % du réchauffement sur 2015–2024. Avec l'us
 
 Après aujourd'hui, la bande de chaque cause montre ce qu'il en reste une fois que les leviers qu'on a choisis ont agi sur elle. La bande sans les leviers est tracée en pointillés. Les causes du réchauffement passé sont celles qui continuent de le causer, et chaque levier réduit une cause ou plusieurs (voir [Leviers](#method-levers)).
 
-Un sélecteur au-dessus du graphique, *Tous les gaz*, *CO₂*, *Méthane*, *N₂O* et *HFC*, montre un gaz à effet de serre à la fois. Pour ce gaz, il montre quelle part du réchauffement vient de chaque cause, avec et sans les leviers (voir « Chaque gaz par cause » plus bas). La pollution de l'air et les facteurs naturels ne sont pas des gaz à effet de serre : ils n'apparaissent que sous *Tous les gaz*.
+Un sélecteur au-dessus du graphique, *Vue*, montre toutes les causes avec les combustibles fossiles et l'industrie répartis entre transports, production d'énergie, bâtiments et industrie (*Par secteur*, voir « Combustibles fossiles et industrie par secteur » plus bas). Ses autres choix, *CO₂*, *Méthane*, *N₂O* et *HFC*, montrent un gaz à effet de serre à la fois. Pour ce gaz, il montre quelle part du réchauffement vient de chaque cause, avec et sans les leviers (voir « Chaque gaz par cause » plus bas). La pollution de l'air et les facteurs naturels ne sont pas des gaz à effet de serre : ils n'apparaissent que sous *Tous les gaz*.
 
 ## Attribution, et non corrélation
 
@@ -140,6 +140,21 @@ Après aujourd'hui, la bande de chaque cause dans un gaz est ce qui reste une fo
 
 Une partie de ce que changent les leviers de l'énergie n'est pas un gaz à effet de serre : le forçage non-CO₂ de l'aviation (ses traînées et ses NOx) et la pollution de l'air des combustibles qu'ils ne brûlent plus, y compris le méthane que les NOx laissent dans l'air. Ils ne comptent que sous *Tous les gaz*, dans les combustibles fossiles et dans la pollution de l'air : les gaz d'une cause ne s'additionnent donc pas tout à fait à sa bande sous *Tous les gaz*.
 
+### Combustibles fossiles et industrie par secteur
+
+*Par secteur* répartit les combustibles fossiles et l'industrie en quatre secteurs :
+
+- **Transports** : la route, le rail, les navires et les avions.
+- **Production d'énergie** : les centrales électriques, les centrales de chaleur et les raffineries, et le méthane qui fuit lors de la production de pétrole, de gaz et de charbon.
+- **Bâtiments** : le combustible brûlé pour le chauffage et la cuisson, ainsi que dans les fermes et sur les bateaux de pêche.
+- **Industrie** : le combustible brûlé dans les usines, et le CO₂ et le N₂O de la fabrication du ciment, de l'acier et des produits chimiques.
+
+L'historique de chaque secteur est celui de PRIMAP-hist. Son combustible brûlé (catégorie 1.A) est réparti selon la part de chaque secteur dans le combustible brûlé de CEDS cette année-là. CEDS donne le CO₂ depuis 1750, le méthane et le N₂O depuis 1970 : les parts de 1970 sont gardées avant. Les émissions fugitives et le transport et le stockage du CO₂ (1.B, 1.C) vont à la production d'énergie. Les procédés industriels (2) vont à l'industrie. Après 2023, chaque secteur suit les sous-secteurs RCMIP du scénario, mis à l'échelle pour rejoindre son historique en 2023. RCMIP ne répartit pas le N₂O : ses parts sont gardées depuis 2023. Les émissions des secteurs sont ensuite ajustées pour s'additionner à celles de la cause chaque année : ce qui leur manque va à chacun selon sa taille.
+
+FaIR est lancé quatre fois de plus sur chaque scénario, sans les émissions d'un secteur à chaque fois. Le réchauffement d'un secteur est la température avec tout moins la température sans lui. Membre par membre, ce qui manque aux quatre du réchauffement de la cause va à chacun selon sa taille, pour qu'ils s'additionnent à la cause. Sur SSP2-4.5, sur 2015–2024, la production d'énergie cause 0,35 °C, l'industrie 0,20 °C, les transports 0,14 °C et les bâtiments 0,09 °C. En 2100, ils causent 0,75, 0,49, 0,41 et 0,17 °C.
+
+Après aujourd'hui, le réchauffement évité par chaque levier va aux secteurs sur lesquels il agit. Le CO₂ de chaque type de combustible et le N₂O de sa combustion vont au secteur qui le brûle. Le CO₂ et le méthane de son approvisionnement vont à la production d'énergie, comme dans l'historique. Une voiture électrique retire du CO₂ aux transports et ajoute l'électricité qu'elle consomme à la production d'énergie. Le forçage non-CO₂ de l'aviation est celui des transports. Les leviers sur les fuites de méthane agissent sur la production d'énergie, et celui sur les acides nitrique et adipique sur l'industrie. Le reste du changement de la cause, surtout les chaînes d'approvisionnement de l'alimentation, est réparti comme le réchauffement du scénario cette année-là. Les secteurs sont ensuite mis à l'échelle du réchauffement évité de la cause. Ce que les centres de données et le nombre d'habitants ajoutent à la référence est réparti de la même façon.
+
 ## Comparaison avec d'autres études
 
 - **Élevage, 2010.** Une étude de 2018 a trouvé que le CH₄ et le N₂O directs de l'élevage causaient environ 19 % du réchauffement modélisé en 2010. Ici, toute l'agriculture cause environ 19 % du réchauffement de 2010–2019.
@@ -174,6 +189,7 @@ Une partie de ce que changent les leviers de l'énergie n'est pas un gaz à effe
 - PRIMAP-hist v2.8, émissions historiques nationales 1750–2025 : [doi:10.5281/zenodo.22876287](https://doi.org/10.5281/zenodo.22876287), méthode dans [doi:10.5194/essd-8-571-2016](https://doi.org/10.5194/essd-8-571-2016). Licence : CC BY-NC-SA 4.0, non commerciale et partage dans les mêmes conditions.
 - Protocole RCMIP v5.1.0, émissions des SSP après 2022 : [rcmip.org](https://www.rcmip.org), [doi:10.5281/zenodo.4589756](https://doi.org/10.5281/zenodo.4589756). Licence : CC BY-SA 4.0.
 - RCMIP v5.1.0, forçage radiatif effectif du changement d'albédo de l'usage des terres par SSP (*Effective Radiative Forcing|Anthropogenic|Albedo Change*), imposé à FaIR : [doi:10.5281/zenodo.4589756](https://doi.org/10.5281/zenodo.4589756). Licence : CC BY-SA 4.0.
+- CEDS v_2024_07_08, émissions mondiales par secteur, pour les parts des secteurs dans le combustible brûlé : [doi:10.5281/zenodo.12803197](https://doi.org/10.5281/zenodo.12803197). Licence : CC BY 4.0.
 - Historique des émissions de la calibration 1.4.1 de FaIR, 1750–2022, tel que FaIR v2.2.5 le publie avec ses scénarios d'exemple : [github.com/OMS-NetZero/FAIR](https://github.com/OMS-NetZero/FAIR/tree/v2.2.5/examples/data/calibrated_constrained_ensemble). Licence : CC BY 4.0.
 - FaIR v2.2.5 et fair-calibrate v1.4.1 : voir la [page sur la température](#method-climate).
 - *How much do direct livestock emissions actually contribute to global warming?*, Global Change Biology 24 (2018) : [doi:10.1111/gcb.13975](https://doi.org/10.1111/gcb.13975).

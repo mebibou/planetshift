@@ -1,11 +1,13 @@
 import type { SeaLevelBand } from '../model/seaLevel';
 import {
+  FOSSIL_SECTORS,
   GASES,
   type BandSeries,
   type Climate,
   type Meta,
   type ModelData,
   type Series,
+  type Ssp,
 } from '../data/types';
 import { oceanPlasticTotal, wasteBars } from '../chart/wasteBars';
 import { populationPath } from '../chart/populationArea';
@@ -330,10 +332,25 @@ const attributionColumns = (attribution: Attribution, prefix: string) => {
   };
 };
 
+/** The sectors of fossil fuels and industry as the chart shows them, when the build splits them. */
+const sectorColumns = (
+  climate: Climate,
+  ssp: Ssp,
+  temperature: ScenarioResult['temperature'] | undefined,
+) => {
+  const split = attributionFor(climate, ssp, 'sectors', temperature);
+  return attributionColumns(
+    causeGasesOf(climate).includes('sectors')
+      ? (Object.fromEntries(FOSSIL_SECTORS.map((s) => [s, split[s]])) as Attribution)
+      : {},
+    '',
+  );
+};
+
 /**
  * Warming by cause (5–95%) and observed temperature under the chosen SSP, with what the run's
- * baseline adds to each cause as on the chart, then each greenhouse gas's warming by cause when
- * the build has it.
+ * baseline adds to each cause as on the chart, fossil fuels and industry's by sector and each
+ * greenhouse gas's warming by cause when the build has them.
  */
 export const causeRows = (
   climate: Climate,
@@ -345,13 +362,21 @@ export const causeRows = (
   const gases = GASES.filter((g) => causeGasesOf(climate).includes(g)).map((g) =>
     attributionColumns(attributionFor(climate, options.ssp, g, temperature), `${g}_`),
   );
+  const sectors = sectorColumns(climate, options.ssp, temperature);
   const observed = seriesAt(climate.observed[options.temperature]);
   return {
-    header: ['year', ...causes.header, 'observed_degC', ...gases.flatMap((g) => g.header)],
+    header: [
+      'year',
+      ...causes.header,
+      'observed_degC',
+      ...sectors.header,
+      ...gases.flatMap((g) => g.header),
+    ],
     rows: (attribution.agriculture?.years ?? []).map((year) => [
       year,
       ...causes.at(year),
       observed(year),
+      ...sectors.at(year),
       ...gases.flatMap((g) => g.at(year)),
     ]),
   };

@@ -1,4 +1,5 @@
 import {
+  FOSSIL_SECTORS,
   GASES,
   type BandSeries,
   type Cause,
@@ -6,10 +7,11 @@ import {
   type Climate,
   type Enso,
   type EnsoPhase,
-  type Gas,
+  type FossilSector,
   type LeverCause,
   type Ssp,
 } from '../data/types';
+import { sectorShares, splitBySector } from '../model/fossilSectors';
 
 export interface Point {
   year: number;
@@ -71,6 +73,7 @@ export const ensoMarks = (enso: Enso | undefined, observed: readonly Point[]): E
  * a colour always sits beside the same neighbours.
  */
 export const CAUSES: readonly Cause[] = [
+  ...FOSSIL_SECTORS,
   'fossilIndustry',
   'agriculture',
   'landUse',
@@ -86,24 +89,50 @@ export const CAUSES: readonly Cause[] = [
 /** The warming by cause of every emission, or of one gas, which has fewer causes. */
 export type Attribution = Partial<Record<Cause, BandSeries>>;
 
-/** What the causes chart shows: every cause of warming, or one greenhouse gas's by cause. */
-export const CAUSE_GASES = ['all', ...GASES] as const;
+/**
+ * What the causes chart shows: every cause of warming, the same with fossil fuels and industry
+ * split by sector, or one greenhouse gas's by cause.
+ */
+export const CAUSE_GASES = ['all', 'sectors', ...GASES] as const;
 export type CauseGas = (typeof CAUSE_GASES)[number];
 
-/** The gas choices a build has a split for: all gases alone without one, and HFCs only from builds that run them. */
+/** Whether a choice shows every cause of warming, fossil fuels whole or by sector. */
+export const everyCause = (gas: CauseGas): gas is 'all' | 'sectors' =>
+  gas === 'all' || gas === 'sectors';
+
+/**
+ * The choices a build has a split for: all gases alone without one, sectors from builds that
+ * split fossil fuels, and HFCs only from builds that run them.
+ */
 export const causeGasesOf = (climate: Climate): CauseGas[] =>
-  CAUSE_GASES.filter(
-    (g) =>
-      g === 'all' ||
-      (climate.attributionByGas !== undefined &&
-        Object.values(climate.attributionByGas).every((bySsp) => bySsp[g] !== undefined)),
+  CAUSE_GASES.filter((g) =>
+    g === 'all'
+      ? true
+      : g === 'sectors'
+        ? climate.attributionBySector !== undefined
+        : climate.attributionByGas !== undefined &&
+          Object.values(climate.attributionByGas).every((bySsp) => bySsp[g] !== undefined),
   );
 
-/** The attribution of a gas choice; all gases' when the build has no split by gas. */
+const splitOf = (
+  climate: Climate,
+  ssp: Ssp,
+  gas: Exclude<CauseGas, 'all'>,
+): Attribution | undefined =>
+  gas === 'sectors' ? climate.attributionBySector?.[ssp] : climate.attributionByGas?.[ssp][gas];
+
+/** The attribution of a choice; all gases' when the build has no split for it. */
 export const attributionOf = (climate: Climate, ssp: Ssp, gas: CauseGas): Attribution =>
-  gas === 'all'
-    ? climate.attribution[ssp]
-    : (climate.attributionByGas?.[ssp][gas] ?? climate.attribution[ssp]);
+  (gas === 'all' ? undefined : splitOf(climate, ssp, gas)) ?? climate.attribution[ssp];
+
+/** Causes with fossil fuels and industry replaced by its sectors. */
+export const withSectors = <V>(
+  byCause: Readonly<Partial<Record<Cause, V>>>,
+  bySector: Readonly<Partial<Record<FossilSector, V>>>,
+): Partial<Record<Cause, V>> => ({
+  ...Object.fromEntries(Object.entries(byCause).filter(([c]) => c !== 'fossilIndustry')),
+  ...bySector,
+});
 
 /** A change by cause on `years`, the warming the baseline adds to or takes from each. */
 export interface CauseChange {
@@ -147,8 +176,41 @@ export const shiftedBy = (attribution: Attribution, change: CauseChange | null):
     : attribution;
 };
 
-/** The baseline's change in a gas choice's causes, from a run; none without one. */
+/** The baseline's change in fossil fuels and industry by sector: the modules' own, the rest like the scenario's. */
+const sectorChange = (
+  climate: Climate,
+  ssp: Ssp,
+  years: readonly number[],
+  change: CauseWarming,
+): Partial<Record<Cause, readonly number[]>> =>
+  withSectors(
+    change.byCause,
+    change.byCause.fossilIndustry
+      ? splitBySector(
+          change.byCause.fossilIndustry,
+          change.bySector ?? {},
+          sectorShares(climate, ssp, years),
+        )
+      : {},
+  );
+
+const changeIn = (
+  climate: Climate,
+  ssp: Ssp,
+  years: readonly number[],
+  change: CauseWarming,
+  gas: CauseGas,
+): CauseChange['byCause'] =>
+  gas === 'all'
+    ? change.byCause
+    : gas === 'sectors'
+      ? sectorChange(climate, ssp, years, change)
+      : (change.byGas[gas] ?? {});
+
+/** The baseline's change in a choice's causes, from a run; none without one. */
 export const changeOf = (
+  climate: Climate,
+  ssp: Ssp,
   temperature: { years: number[]; baselineChange?: CauseWarming } | undefined,
   gas: CauseGas,
 ): CauseChange | null => {
@@ -156,18 +218,19 @@ export const changeOf = (
   return temperature && change
     ? {
         years: temperature.years,
-        byCause: gas === 'all' ? change.byCause : (change.byGas[gas as Gas] ?? {}),
+        byCause: changeIn(climate, ssp, temperature.years, change, gas),
       }
     : null;
 };
 
-/** A gas choice's attribution with what the baseline adds to each cause, from a run. */
+/** A choice's attribution with what the baseline adds to each cause, from a run. */
 export const attributionFor = (
   climate: Climate,
   ssp: Ssp,
   gas: CauseGas,
   temperature: { years: number[]; baselineChange?: CauseWarming } | undefined,
-): Attribution => shiftedBy(attributionOf(climate, ssp, gas), changeOf(temperature, gas));
+): Attribution =>
+  shiftedBy(attributionOf(climate, ssp, gas), changeOf(climate, ssp, temperature, gas));
 
 /** The causes a build has: one made before air pollution and the natural factors were split has neither. */
 export const causesIn = (attribution: Attribution): Cause[] =>
@@ -185,11 +248,11 @@ const medianAt = (s: BandSeries, i: number, year: number): number =>
 
 /** What the levers avoid of a cause at index `k` of their years; nothing for another cause. */
 const avoidedAt = (avoided: AvoidedSeries | undefined, c: Cause, k: number | undefined): number =>
-  avoided && k !== undefined ? (avoided.byCause[c as LeverCause]?.[k] ?? 0) : 0;
+  avoided && k !== undefined ? (avoided.byCause[c]?.[k] ?? 0) : 0;
 
 interface AvoidedSeries {
   years: readonly number[];
-  byCause: Readonly<Partial<Record<LeverCause, readonly number[]>>>;
+  byCause: Readonly<Partial<Record<Cause, readonly number[]>>>;
 }
 
 export const attributionRows = (attribution: Attribution, avoided?: AvoidedSeries): CauseRow[] => {

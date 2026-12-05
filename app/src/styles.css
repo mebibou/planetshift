@@ -22,6 +22,10 @@
   --series-population: #7b5ea7;
   --series-scenario: #2a78d6;
   --cause-fossilIndustry: #2a78d6;
+  --cause-transport: #2a78d6;
+  --cause-energySupply: #1b3f73;
+  --cause-buildings: #8fb5ea;
+  --cause-industry: #56657a;
   --cause-agriculture: #1baf7a;
   --cause-landUse: #eb6834;
   --cause-other: #6250d6;
@@ -155,6 +159,10 @@
     --series-population: #b49ae0;
     --series-scenario: #3987e5;
     --cause-fossilIndustry: #3987e5;
+    --cause-transport: #3987e5;
+    --cause-energySupply: #7ea6e6;
+    --cause-buildings: #b9d2f4;
+    --cause-industry: #8d9bb0;
     --cause-agriculture: #199e70;
     --cause-landUse: #d95926;
     --cause-other: #9085e9;
@@ -279,6 +287,10 @@
   --series-population: #b49ae0;
   --series-scenario: #3987e5;
   --cause-fossilIndustry: #3987e5;
+  --cause-transport: #3987e5;
+  --cause-energySupply: #7ea6e6;
+  --cause-buildings: #b9d2f4;
+  --cause-industry: #8d9bb0;
   --cause-agriculture: #199e70;
   --cause-landUse: #d95926;
   --cause-other: #9085e9;
@@ -691,6 +703,18 @@
 .key-cause-permafrost {
   background: var(--cause-permafrost);
 }
+.key-cause-transport {
+  background: var(--cause-transport);
+}
+.key-cause-energySupply {
+  background: var(--cause-energySupply);
+}
+.key-cause-buildings {
+  background: var(--cause-buildings);
+}
+.key-cause-industry {
+  background: var(--cause-industry);
+}
 .key-cause-waste {
   background: var(--cause-waste);
 }
@@ -824,6 +848,18 @@
 }
 .cause-airPollution {
   fill: var(--cause-airPollution);
+}
+.cause-transport {
+  fill: var(--cause-transport);
+}
+.cause-energySupply {
+  fill: var(--cause-energySupply);
+}
+.cause-buildings {
+  fill: var(--cause-buildings);
+}
+.cause-industry {
+  fill: var(--cause-industry);
 }
 .cause-waste {
   fill: var(--cause-waste);

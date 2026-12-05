@@ -535,10 +535,15 @@
     "intro": "Most warming comes from burning fossil fuels. Farming adds to it in a different way, mostly through methane from cattle and rice paddies, and nitrous oxide from fertiliser and manure. These gases trap far more heat than CO₂ while they last.",
     "attributionText": "Each band is the warming from one cause, or, below zero, the cooling. After today, each band is what is left once the levers chosen act on its cause.",
     "attributionCaption": "Medians of FaIR runs on historical emissions by sector, then the chosen scenario after today. Each cause is the warming its emissions add. Air pollution cools: its particles reflect sunlight and brighten clouds. Land use's albedo change also cools: cleared land reflects more sunlight than forest. The energy, heating and industry levers also cut the air pollution of the fuel they no longer burn, so its cooling shrinks when they act. What the baseline adds to the scenario goes into the cause it belongs to: farm emissions that follow the population, the data centres' growth, ships' cleaner fuel, permafrost and the people on Earth. The gap between the scenario's temperature and the sum of the causes also goes into Other human emissions, so the stack meets the line without the levers.",
+    "sectorCaption": "Fossil fuels and industry are split by sector. Transport is road, rail, ships and planes. Energy supply is power stations, heat plants and refineries, and the methane leaked producing oil, gas and coal. Buildings is the fuel burnt for heating and cooking, and on farms and fishing boats. Industry is the fuel burnt in factories and the CO₂ and N₂O of making cement, steel and chemicals. Each sector's warming is a FaIR run without its emissions: PRIMAP-hist's history, its fuel burnt divided by CEDS's sectors, then RCMIP's sectors of the scenario. The sectors add up to the cause. Each lever's avoided warming goes to the sectors it acts on: an electric car takes CO₂ off transport and adds the power it draws to energy supply. The rest of the cause, mostly the supply chains of food, is split like the scenario's warming.",
     "attributionLabel": "Stacked chart of warming by cause from {from} to {year}, with observed temperature",
     "projection": "Projection",
     "causes": {
       "fossilIndustry": "Fossil fuels and industry",
+      "transport": "Transport (fossil fuels)",
+      "energySupply": "Energy supply (power, heat, fuel production)",
+      "buildings": "Buildings (heating, cooking)",
+      "industry": "Industry (fuel and processes)",
       "agriculture": "Farming",
       "landUse": "Land use",
       "landAlbedo": "Land use: albedo (cooling)",
@@ -549,9 +554,10 @@
       "natural": "Natural factors (sun and volcanoes)",
       "permafrost": "Permafrost thawing"
     },
-    "gas": "Gas",
+    "gas": "View",
     "gasChoices": {
       "all": "All gases",
+      "sectors": "By sector",
       "co2": "CO₂",
       "ch4": "Methane",
       "n2o": "N₂O",

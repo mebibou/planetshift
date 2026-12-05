@@ -9,7 +9,7 @@ import {
   type Series as Series$,
 } from 'd3';
 import { h } from '../app/dom';
-import type { Cause, LeverCause, Series } from '../data/types';
+import type { Cause, Series } from '../data/types';
 import type { T } from '../i18n/i18n';
 import { formatNumber, formatTemperature } from '../i18n/format';
 import {
@@ -32,6 +32,7 @@ import {
   attributionRows,
   causesBySize,
   causesIn,
+  everyCause,
   inRange,
   zipSeries,
   type Attribution,
@@ -44,7 +45,7 @@ const MARGIN: Margin = { top: 24, right: 16, bottom: 28, left: 48 };
 /** What the levers avoid by cause each year (`years` are the temperature years). */
 export interface AvoidedByCause {
   years: readonly number[];
-  byCause: Readonly<Partial<Record<LeverCause, readonly number[]>>>;
+  byCause: Readonly<Partial<Record<Cause, readonly number[]>>>;
 }
 
 /** What the chart draws: every cause with the temperature measured, or one gas's causes alone. */
@@ -78,9 +79,9 @@ interface Point {
 const causeLabel =
   (t: T, gas: CauseGas) =>
   (c: Cause): string =>
-    gas !== 'all' && c === 'other'
+    !everyCause(gas) && c === 'other'
       ? t('link.gasOther')
-      : gas === 'all' && c === 'landUse'
+      : everyCause(gas) && c === 'landUse'
         ? t('link.landUseCo2')
         : t(`link.causes.${c}`);
 
@@ -125,7 +126,7 @@ const observedPoints = ({ observed, from, end }: AttributionView): Point[] =>
   observed ? inRange(zipSeries(observed.years, observed.values), from, end) : [];
 
 const chartLabel = (t: T, { gas, from, end }: AttributionView): string =>
-  gas === 'all'
+  everyCause(gas)
     ? t('link.attributionLabel', { from, year: end })
     : t('link.gasAttributionLabel', { gas: t(`link.gasNames.${gas}`), from, year: end });
 
@@ -310,7 +311,12 @@ const hoverRows =
 const captionOf = (t: T, gas: CauseGas) =>
   gas === 'all'
     ? { lead: t('link.attributionText'), notes: t('link.attributionCaption') }
-    : { lead: t('link.gasText'), notes: t('link.gasCaption') };
+    : gas === 'sectors'
+      ? {
+          lead: t('link.attributionText'),
+          notes: `${t('link.attributionCaption')} ${t('link.sectorCaption')}`,
+        }
+      : { lead: t('link.gasText'), notes: t('link.gasCaption') };
 
 export const attributionChart = (t: T, locale: string, currentYear: number): AttributionChart => {
   const plotEl = h('div', {

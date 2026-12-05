@@ -5,6 +5,7 @@
 import type {
   CauseWarming,
   CountedCause,
+  FossilSector,
   Gas,
   GasVector,
   ModelData,
@@ -143,6 +144,10 @@ export interface WorldPart {
    * levers' air pollution), °C on the temperature years.
    */
   warmingByCause?: Partial<Record<CountedCause, Record<Band, number[]>>>;
+  /** The median `extraEmissions` by fossil sector, lazy as only the breakdown reads it. */
+  bySector?: () => Partial<Record<FossilSector, GasVector[]>>;
+  /** The fossil sector its `extraWarming` belongs to (aviation's non-CO₂ forcing: transport). */
+  extraWarmingSector?: FossilSector;
   summary?: Readonly<Record<string, unknown>>;
   /** Its own fields of the result, beside the summary (a series for a chart). */
   result?: Readonly<Record<string, unknown>>;

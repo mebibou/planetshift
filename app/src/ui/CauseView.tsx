@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { attributionChart } from '../chart/attribution';
 import { avoidedOf, scenarioText } from '../chart/cause';
-import { attributionFor, type CauseGas } from '../chart/series';
+import { attributionFor, everyCause, type CauseGas } from '../chart/series';
 import type { Climate, Ssp, TemperatureSource } from '../data/types';
 import type { T } from '../i18n/i18n';
 import type { ScenarioResult } from '../model/api';
@@ -35,7 +35,7 @@ export const CauseView = (props: CauseViewProps) => {
       stacked.update({
         attribution: attributionFor(climate, ssp, shown, result?.temperature),
         gas: shown,
-        observed: shown === 'all' ? climate.observed[temperature] : null,
+        observed: everyCause(shown) ? climate.observed[temperature] : null,
         from,
         end,
         avoided: result ? avoidedOf(result, shown) : null,

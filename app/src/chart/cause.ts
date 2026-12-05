@@ -4,13 +4,21 @@ import { formatTemperature } from '../i18n/format';
 import { COUNTED_CAUSES } from '../levers/registry';
 import type { ScenarioResult, Summary } from '../model/api';
 import type { AvoidedByCause } from './attribution';
-import type { CauseGas } from './series';
+import { withSectors, type CauseGas } from './series';
 
-/** What the levers avoid in the causes of a gas choice. */
-export const avoidedOf = (result: ScenarioResult, gas: CauseGas): AvoidedByCause => ({
-  years: result.temperature.years,
-  byCause: gas === 'all' ? result.temperature.avoidedByCause : result.temperature.avoidedByGas[gas],
-});
+/** What the levers avoid in the causes of a choice. */
+export const avoidedOf = (result: ScenarioResult, gas: CauseGas): AvoidedByCause => {
+  const { years, avoidedByCause, avoidedByGas, avoidedBySector } = result.temperature;
+  return {
+    years,
+    byCause:
+      gas === 'all'
+        ? avoidedByCause
+        : gas === 'sectors'
+          ? withSectors(avoidedByCause, avoidedBySector)
+          : avoidedByGas[gas],
+  };
+};
 
 interface Lines {
   t: T;

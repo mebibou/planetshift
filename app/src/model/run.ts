@@ -2,6 +2,7 @@ import { oceanFromCo2, oceanPaths } from './ocean';
 import { seaLevel2100, seaLevelPaths } from './seaLevel';
 import {
   ANIMAL_GROUPS,
+  FOSSIL_SECTORS,
   GASES,
   type AnimalGroup,
   type BandSeries,
@@ -13,6 +14,7 @@ import {
   type GasLeverCause,
   type GasVector,
   type CountedCause,
+  type FossilSector,
   type Item,
   type ModelData,
   type ModuleCause,
@@ -64,6 +66,7 @@ import {
   type Band,
 } from './climate';
 import { foodChange, perCapitaPerDay } from './diet';
+import { addBySector, sectorShares, splitBySector, type BySector } from './fossilSectors';
 import {
   cakeEmissions,
   cakeEmissionsChange,
@@ -1256,6 +1259,10 @@ const modulesByCause = (band: BaselineBand, tYears: readonly number[]): CauseWar
       ),
     ]),
   ),
+  bySector: addBySector(
+    band.byCause.map((w) => w.bySector ?? {}),
+    tYears,
+  ),
 });
 
 /** The SSP's attribution added up over its causes, median, on `tYears`. */
@@ -1295,6 +1302,7 @@ const baselineByCause = (
       ...(modules.byGas[g] ?? {}),
       agriculture: [...band.farm[g]],
     })),
+    bySector: modules.bySector ?? {},
   };
 };
 
@@ -1402,6 +1410,21 @@ const scaledBands = (
 ): Record<Band, number[]> =>
   bandRecord((b) => byBand[b].map((v, i) => v * people(years[i] as number)));
 
+/** A module's emissions by sector with fewer or more people, worked out when asked for. */
+const peopleBySector =
+  (
+    bySector: NonNullable<WorldPart['bySector']>,
+    people: (year: number) => number,
+    years: readonly number[],
+  ) =>
+  () =>
+    Object.fromEntries(
+      Object.entries(bySector()).map(([s, path]) => [
+        s,
+        path.map((v, i) => gasVector((g) => v[g] * people(years[i] as number))),
+      ]),
+    );
+
 /**
  * A world part outside farming with fewer or more people: its emissions scaled by the people
  * each year, its warming from forcing by the people that year (that forcing is short-lived).
@@ -1428,6 +1451,9 @@ const withPeople = (
           warmingByCause: Object.fromEntries(
             Object.entries(byCause).map(([c, v]) => [c, scaledBands(v, w.tYears, people)]),
           ),
+        }),
+        ...(part.bySector && {
+          bySector: peopleBySector(part.bySector, people, w.years),
         }),
       }
     : part;
@@ -2433,7 +2459,12 @@ export interface SplitRun {
 /** The breakdown's places in a result, held until it is filled, so a whole run's keys keep their order. */
 const PENDING: { [K in 'summary' | 'temperature']: Partial<Breakdown[K]> } = {
   summary: { byFamily: undefined, byFamilyCause: undefined, byCause: undefined, byFood: undefined },
-  temperature: { avoidedByCause: undefined, avoidedByGas: undefined, avoidedByFood: undefined },
+  temperature: {
+    avoidedByCause: undefined,
+    avoidedByGas: undefined,
+    avoidedBySector: undefined,
+    avoidedByFood: undefined,
+  },
 };
 
 /**
@@ -2496,7 +2527,64 @@ const causeSplit = (
     ]),
   ) as Record<Gas, Record<GasLeverCause, number[]>>;
 
-  return { avoidedByCause, avoidedByGas };
+  return {
+    avoidedByCause,
+    avoidedByGas,
+    avoidedBySector: sectorSplit(frame, world, causeChange.fossilIndustry, avoidedByCause),
+  };
+};
+
+/**
+ * The avoided warming of fossil fuels and industry by sector: what each module places in a sector
+ * (the pulse responses of its emissions there, and its own forcing), the rest of the cause's
+ * change split like the scenario's warming, scaled each year to the cause's avoided warming.
+ */
+const sectorSplit = (
+  frame: PassFrame,
+  world: readonly { module: LeverModule; part: WorldPart }[],
+  change: readonly number[],
+  avoidedByCause: ByCause<number[]>,
+): BySector =>
+  avoidedByCause.fossilIndustry.some((v) => v !== 0)
+    ? actingSectorSplit(frame, world, change, avoidedByCause)
+    : recordFrom(FOSSIL_SECTORS, () => zerosOn(frame.tYears));
+
+const emits = (path: readonly GasVector[]) => path.some((v) => GASES.some((g) => v[g] !== 0));
+
+const actingSectorSplit = (
+  frame: PassFrame,
+  world: readonly { module: LeverModule; part: WorldPart }[],
+  change: readonly number[],
+  avoidedByCause: ByCause<number[]>,
+): BySector => {
+  const { ctx, tYears } = frame;
+  const { climate } = ctx.prepared.data;
+  const warming = (path: readonly GasVector[]) =>
+    warmingFrom(path, ctx.currentYear, climate, ctx.options.climate, 'median', tYears);
+  const placed = world
+    .filter((w) => causeOfModule(w.module) === 'fossilIndustry' && w.part.bySector)
+    .map(({ part }) =>
+      Object.fromEntries(
+        (Object.entries(part.bySector?.() ?? {}) as [FossilSector, GasVector[]][])
+          .filter(([s, path]) => emits(path) || s === part.extraWarmingSector)
+          .map(([s, path]) => [
+            s,
+            s === part.extraWarmingSector && part.extraWarming
+              ? addSeries(warming(path), part.extraWarming.median)
+              : warming(path),
+          ]),
+      ),
+    );
+  const linear = splitBySector(
+    change,
+    addBySector(placed, tYears),
+    sectorShares(climate, ctx.options.ssp, tYears),
+  );
+  const rows = byColumns(
+    FOSSIL_SECTORS.map((s) => linear[s]),
+    avoidedByCause.fossilIndustry.map((v) => 0 - v),
+  );
+  return recordFrom(FOSSIL_SECTORS, (_, i) => (rows[i] ?? []).map((v) => 0 - v));
 };
 
 /**

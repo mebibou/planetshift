@@ -497,6 +497,31 @@ const natural = (y) =>
     (s, e) => s + (y >= e ? 0.25 * Math.exp(-(y - e) / 1.5) : 0),
     0,
   );
+// Fossil fuels and industry's sectors, shares of its warming.
+const sectorShare = { transport: 0.18, energySupply: 0.45, buildings: 0.11, industry: 0.26 };
+const attributionOf = (s) =>
+  Object.fromEntries([
+    ...Object.entries(causeShare).map(([cause, k]) => [
+      cause,
+      cause === 'agriculture'
+        ? bandSeries(
+            (y) =>
+              y <= 2024
+                ? 0.3 * Math.max(0, (y - 1850) / 174) ** 1.8
+                : 0.3 + ((agWarming[s] - 0.3) * (y - 2024)) / 26,
+            1850,
+            2100,
+            (y) => 0.02 + 0.1 * Math.max(0, (y - 1950) / 100),
+          )
+        : bandSeries(
+            (y) => k * projected(s, y),
+            1850,
+            2100,
+            (y) => Math.abs(k) * spreadT(y),
+          ),
+    ]),
+    ['natural', bandSeries(natural, 1850, 2100, () => 0.04)],
+  ]);
 write('climate.json', {
   observed: { hadcrut5: observed(1850, 2024, 0), berkeley: observed(1850, 2025, 0.03) },
   agtp: {
@@ -525,32 +550,31 @@ write('climate.json', {
       ),
     ]),
   ),
-  attribution: Object.fromEntries(
-    ssps.map((s) => [
-      s,
-      Object.fromEntries([
-        ...Object.entries(causeShare).map(([cause, k]) => [
-          cause,
-          cause === 'agriculture'
-            ? bandSeries(
-                (y) =>
-                  y <= 2024
-                    ? 0.3 * Math.max(0, (y - 1850) / 174) ** 1.8
-                    : 0.3 + ((agWarming[s] - 0.3) * (y - 2024)) / 26,
+  attribution: Object.fromEntries(ssps.map((s) => [s, attributionOf(s)])),
+  attributionBySector: Object.fromEntries(
+    ssps.map((s) => {
+      const rest = Object.fromEntries(
+        Object.entries(attributionOf(s)).filter(([c]) => c !== 'fossilIndustry'),
+      );
+      const fossil = causeShare.fossilIndustry;
+      return [
+        s,
+        {
+          ...Object.fromEntries(
+            Object.entries(sectorShare).map(([sector, k]) => [
+              sector,
+              bandSeries(
+                (y) => k * fossil * projected(s, y),
                 1850,
                 2100,
-                (y) => 0.02 + 0.1 * Math.max(0, (y - 1950) / 100),
-              )
-            : bandSeries(
-                (y) => k * projected(s, y),
-                1850,
-                2100,
-                (y) => Math.abs(k) * spreadT(y),
+                (y) => k * fossil * spreadT(y),
               ),
-        ]),
-        ['natural', bandSeries(natural, 1850, 2100, () => 0.04)],
-      ]),
-    ]),
+            ]),
+          ),
+          ...rest,
+        },
+      ];
+    }),
   ),
   attributionByGas: Object.fromEntries(
     ssps.map((s) => [
