@@ -86,6 +86,12 @@ export const CAUSES: readonly Cause[] = [
   'airPollution',
 ];
 
+/** Natural factors next to zero: they swing either side of it, and a band further out jumps. */
+export const stackKeys = (causes: readonly Cause[]): Cause[] => [
+  ...causes.filter((c) => c === 'natural'),
+  ...causes.filter((c) => c !== 'natural'),
+];
+
 /** The warming by cause of every emission, or of one gas, which has fewer causes. */
 export type Attribution = Partial<Record<Cause, BandSeries>>;
 
