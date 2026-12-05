@@ -16,7 +16,7 @@ Farming has caused about 18% of the warming over 2015–2024. Together with land
 
 After today, each cause's band shows what is left of it once the levers you chose act on it. The band without the levers is drawn as a dashed outline. The causes of past warming are the ones that keep causing it, and each lever reduces one cause or more (see [Levers](#method-levers)).
 
-A switch above the chart, *All gases*, *CO₂*, *Methane*, *N₂O* and *HFCs*, shows one greenhouse gas at a time. For that gas, it shows how much warming each cause makes, with and without the levers (see "Each gas by cause" below). Air pollution and the natural factors are not greenhouse gases, so they appear under *All gases* only.
+A switch above the chart, *View*, shows every cause with fossil fuels and industry split into transport, energy supply, buildings and industry (*By sector*, see "Fossil fuels and industry by sector" below). Its other choices, *CO₂*, *Methane*, *N₂O* and *HFCs*, show one greenhouse gas at a time. For that gas, it shows how much warming each cause makes, with and without the levers (see "Each gas by cause" below). Air pollution and the natural factors are not greenhouse gases, so they appear under *All gases* only.
 
 ## Attribution, not correlation
 
@@ -140,6 +140,21 @@ After today, each cause's band in a gas is what is left once the levers have cut
 
 Some of what the energy levers change is not a greenhouse gas: aviation's non-CO₂ forcing (its contrails and NOx) and the air pollution of the fuel they no longer burn, including the methane NOx leaves in the air. These count under *All gases* only, in fossil fuels and in air pollution, so a cause's gases do not quite add up to its band under *All gases*.
 
+### Fossil fuels and industry by sector
+
+*By sector* splits fossil fuels and industry into four sectors:
+
+- **Transport**: road, rail, ships and planes.
+- **Energy supply**: power stations, heat plants and refineries, and the methane leaked producing oil, gas and coal.
+- **Buildings**: the fuel burnt for heating and cooking, and on farms and fishing boats.
+- **Industry**: the fuel burnt in factories, and the CO₂ and N₂O of making cement, steel and chemicals.
+
+Each sector's history is PRIMAP-hist's. Its fuel burnt (category 1.A) is divided by each sector's share of CEDS's fuel burnt that year. CEDS gives CO₂ from 1750 and methane and N₂O from 1970, so the 1970 shares are held before that. Fugitive emissions and CO₂ transport and storage (1.B, 1.C) go to energy supply. Industrial processes (2) go to industry. After 2023, each sector follows the scenario's RCMIP sub-sectors, scaled to meet its history in 2023. RCMIP does not split N₂O, so its shares are held from 2023. The sectors' emissions are then made to add up to the cause's each year: what they miss goes to each by its size.
+
+FaIR is run four more times on each scenario, each sector's emissions taken out. A sector's warming is the temperature with everything minus the temperature without it. Member by member, what the four miss of the cause's warming goes to each by its size, so they add up to the cause. On SSP2-4.5, over 2015–2024, energy supply causes 0.35 °C, industry 0.20 °C, transport 0.14 °C and buildings 0.09 °C. In 2100 they cause 0.75, 0.49, 0.41 and 0.17 °C.
+
+After today, each lever's avoided warming goes to the sectors it acts on. Each kind of fuel's CO₂ and the N₂O of burning it go to the sector that burns it. The CO₂ and methane of supplying it go to energy supply, as in the history. An electric car takes CO₂ off transport and adds the electricity it draws to energy supply. Aviation's non-CO₂ forcing is transport's. The methane leak levers act on energy supply, and the nitric and adipic acid lever on industry. The rest of the cause's change, mostly the supply chains of food, is split like the scenario's warming that year. The sectors are then scaled to the cause's avoided warming. What the data centres and the number of people add to the baseline is split the same way.
+
 ## How the numbers compare with other studies
 
 - **Livestock, 2010.** A 2018 study found direct livestock CH₄ and N₂O caused about 19% of the modelled warming in 2010. Here all of agriculture causes about 19% of the 2010–2019 warming.
@@ -174,6 +189,7 @@ Some of what the energy levers change is not a greenhouse gas: aviation's non-CO
 - PRIMAP-hist v2.8, national historical emissions 1750–2025: [doi:10.5281/zenodo.22876287](https://doi.org/10.5281/zenodo.22876287), method in [doi:10.5194/essd-8-571-2016](https://doi.org/10.5194/essd-8-571-2016). Licence: CC BY-NC-SA 4.0, non-commercial and share-alike.
 - RCMIP protocol v5.1.0, SSP emissions after 2022: [rcmip.org](https://www.rcmip.org), [doi:10.5281/zenodo.4589756](https://doi.org/10.5281/zenodo.4589756). Licence: CC BY-SA 4.0.
 - RCMIP v5.1.0, effective radiative forcing of land use's albedo change by SSP (*Effective Radiative Forcing|Anthropogenic|Albedo Change*), prescribed to FaIR: [doi:10.5281/zenodo.4589756](https://doi.org/10.5281/zenodo.4589756). Licence: CC BY-SA 4.0.
+- CEDS v_2024_07_08, world emissions by sector, for the sectors' shares of fuel burnt: [doi:10.5281/zenodo.12803197](https://doi.org/10.5281/zenodo.12803197). Licence: CC BY 4.0.
 - FaIR calibration 1.4.1's emissions history, 1750–2022, as FaIR v2.2.5 publishes it with its example scenarios: [github.com/OMS-NetZero/FAIR](https://github.com/OMS-NetZero/FAIR/tree/v2.2.5/examples/data/calibrated_constrained_ensemble). Licence: CC BY 4.0.
 - FaIR v2.2.5 and fair-calibrate v1.4.1: see the [temperature page](#method-climate).
 - *How much do direct livestock emissions actually contribute to global warming?*, Global Change Biology 24 (2018): [doi:10.1111/gcb.13975](https://doi.org/10.1111/gcb.13975).

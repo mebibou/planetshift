@@ -10,6 +10,7 @@ import {
   changeOf,
   ensoMarks,
   type Attribution,
+  type CauseGas,
   gapAt,
   inRange,
   shiftedBy,
@@ -59,6 +60,10 @@ describe('series', () => {
   it('builds stack rows by year', () => {
     expect(attributionRows(attribution)[1]).toEqual({
       year: 2001,
+      transport: 0,
+      energySupply: 0,
+      buildings: 0,
+      industry: 0,
       fossilIndustry: 0.9,
       agriculture: 0.3,
       landUse: 0.1,
@@ -180,10 +185,42 @@ describe('the baseline’s change by cause', () => {
         byGas: { ch4: { agriculture: [-0.1] } },
       },
     };
-    expect(changeOf(temperature, 'all')?.byCause).toEqual({ fossilIndustry: [-0.2] });
-    expect(changeOf(temperature, 'ch4')?.byCause).toEqual({ agriculture: [-0.1] });
-    expect(changeOf(temperature, 'n2o')?.byCause).toEqual({});
-    expect(changeOf({ years: [2001] }, 'all')).toBeNull();
+    const climate = {} as Climate;
+    const changeIn = (t: typeof temperature | { years: number[] }, gas: CauseGas) =>
+      changeOf(climate, 'ssp245', t, gas);
+    expect(changeIn(temperature, 'all')?.byCause).toEqual({ fossilIndustry: [-0.2] });
+    expect(changeIn(temperature, 'ch4')?.byCause).toEqual({ agriculture: [-0.1] });
+    expect(changeIn(temperature, 'n2o')?.byCause).toEqual({});
+    expect(changeIn({ years: [2001] }, 'all')).toBeNull();
+  });
+
+  it('splits fossil fuels’ change by sector: a module’s own, the rest like the scenario', () => {
+    const band = (v: number) => ({ years: [2001], median: [v], p05: [v], p95: [v] });
+    const climate = {
+      attributionBySector: {
+        ssp245: {
+          transport: band(0.1),
+          energySupply: band(0.3),
+          buildings: band(0),
+          industry: band(0),
+        },
+      },
+    } as unknown as Climate;
+    const temperature = {
+      years: [2001],
+      baselineChange: {
+        byCause: { fossilIndustry: [0.6], agriculture: [0.1] },
+        byGas: {},
+        bySector: { energySupply: [0.2] },
+      },
+    };
+    expect(changeOf(climate, 'ssp245', temperature, 'sectors')?.byCause).toEqual({
+      agriculture: [0.1],
+      transport: [expect.closeTo(0.1)],
+      energySupply: [expect.closeTo(0.5)],
+      buildings: [0],
+      industry: [0],
+    });
   });
 });
 

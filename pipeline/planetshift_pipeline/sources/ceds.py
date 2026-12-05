@@ -60,3 +60,23 @@ def by_country_sector(archive: Path, species: str, year: int = LAST_YEAR) -> pd.
             "kg": frame[f"X{year}"].astype(float) * KG_PER_UNIT[units[0]],
         }
     )
+
+
+def global_by_sector(archive: Path, species: str) -> pd.DataFrame:
+    """World emissions of `species` by CEDS sector and year, kg: one row per sector, one column
+    per year (int), from the first year CEDS gives the species (1750 for CO₂, 1970 for CH₄ and
+    N₂O)."""
+    name = f"{species}_CEDS_global_emissions_by_sector_{FILE_VERSION}.csv"
+    with zipfile.ZipFile(archive) as z, z.open(name) as f:
+        frame = pd.read_csv(f)
+    units = frame["units"].unique()
+    if len(units) != 1 or units[0] not in KG_PER_UNIT:
+        raise ValueError(f"{species}: units {units}")
+    years = [c for c in frame.columns if c.startswith("X")]
+    return (
+        frame.set_index("sector")[years]
+        .astype(float)
+        .fillna(0.0)
+        .rename(columns=lambda c: int(c[1:]))
+        * KG_PER_UNIT[units[0]]
+    )

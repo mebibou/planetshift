@@ -10,12 +10,13 @@ from pathlib import Path
 
 import numpy as np
 
-from . import climate_ar6, climate_fair, sea_level
+from . import climate_ar6, climate_fair, fossil_sectors, sea_level
 from .cache import DEFAULT_CACHE
 from .climate_scenarios import (
     ATTRIBUTION_GASES,
     BURNING,
     CAUSES,
+    FAIR_GAS,
     GASES,
     GREENHOUSE,
     all_of_gas,
@@ -26,7 +27,8 @@ from .climate_scenarios import (
     removals,
     without,
 )
-from .sources import fair_history, ocean_ph, primap, rcmip, temperature
+from .fossil_sectors import FOSSIL_SECTORS, sector_removals, shared_out
+from .sources import ceds, fair_history, ocean_ph, primap, rcmip, temperature
 from .sources import sea_level as sea_level_obs
 
 SOURCES = [
@@ -322,11 +324,13 @@ def attribution_runs(
     diagnostics: bool = False,
     waste: dict[str, np.ndarray] | None = None,
     burning: np.ndarray | None = None,
+    sectors: dict[str, dict[str, np.ndarray]] | None = None,
 ) -> dict[str, np.ndarray]:
-    """Temperature (year, member) with all emissions, each cause removed, and for each gas, all of
-    it and each cause's part of it removed; with `diagnostics`, also the three greenhouse causes
-    removed together and agriculture and land use removed from FOOD_FUTURE_FROM on (for the
-    food-consumption study)."""
+    """Temperature (year, member) with all emissions, each cause removed, for each gas, all of
+    it and each cause's part of it removed, and with `sectors` (kg/yr by fossil sector and gas),
+    each sector's part of fossil fuels and industry removed; with `diagnostics`, also the three
+    greenhouse causes removed together and agriculture and land use removed from FOOD_FUTURE_FROM
+    on (for the food-consumption study)."""
     baseline = climate_fair.baseline_emissions(setup)
     nothing = {g: np.zeros(len(emissions["CH4"])) for g in GASES}
     taken = removals(emissions, agriculture, fossil, baseline, nothing if waste is None else waste)
@@ -336,9 +340,13 @@ def attribution_runs(
     by_gas, alone = gas_removals(taken, emissions, baseline, burning)
     land = emissions.get(climate_fair.LAND_USE)
     flat = {} if land is None else {NO_LAND_FORCING: emissions | {climate_fair.LAND_USE: 0 * land}}
+    by_sector = (
+        {} if sectors is None else sector_removals(taken["fossilIndustry"], sectors, FAIR_GAS)
+    )
     scenarios = (
         {"full": emissions}
         | flat
+        | {sector_key(s): without(emissions, removed) for s, removed in by_sector.items()}
         | {cause: without(emissions, taken[cause]) for cause in CAUSES}
         | {name: without(emissions, removed) for name, removed in by_gas.items()}
         | (
@@ -353,6 +361,20 @@ def attribution_runs(
     result = climate_fair.run(setup, scenarios, end)
     runs = {name: result.temperature[:, i, :] for i, name in enumerate(result.scenarios)}
     return runs | {name: runs[cause] for name, cause in alone.items()}
+
+
+def sector_key(sector: str) -> str:
+    return f"fossilIndustry:{sector}"
+
+
+def sector_contributions(
+    years: np.ndarray, runs: dict[str, np.ndarray], by_cause: dict[str, np.ndarray]
+) -> dict[str, np.ndarray]:
+    """Per member, °C: the causes with fossil fuels and industry replaced by its sectors, each
+    full − without it, with what they miss of the cause's warming shared out by their size."""
+    parts = {s: anomaly(years, runs["full"] - runs[sector_key(s)]) for s in FOSSIL_SECTORS}
+    rest = {k: v for k, v in by_cause.items() if k != "fossilIndustry"}
+    return rest | shared_out(by_cause["fossilIndustry"], parts)
 
 
 def contributions(
@@ -545,12 +567,16 @@ def build(
             diagnostics,
             sector[ssp]["waste"],
             burning_kg(rcmip_df, ssp, years),
+            fossil_sectors.sector_emissions(
+                primap_df, rcmip_df, ceds.path(cache_dir), ssp, years, LAST_HISTORY
+            ),
         )
         for ssp in SSPS
     }
     natural = natural_only(setup, years)
     by_cause = {ssp: contributions(years, runs[ssp], natural) for ssp in SSPS}
     by_gas = {ssp: gas_contributions(years, runs[ssp]) for ssp in SSPS}
+    by_sector = {ssp: sector_contributions(years, runs[ssp], by_cause[ssp]) for ssp in SSPS}
 
     shown = years >= FIRST_YEAR
     to_end = shown & (years <= ATTRIBUTION_END)
@@ -570,6 +596,20 @@ def build(
                 years, to_end, by_cause[ssp], (*CAUSES, LAND_ALBEDO, "natural")
             )
             for ssp in SSPS
+        },
+        "attributionBySector": {
+            ssp: attribution_document(
+                years,
+                to_end,
+                parts,
+                (
+                    *FOSSIL_SECTORS,
+                    *(c for c in CAUSES if c != "fossilIndustry"),
+                    LAND_ALBEDO,
+                    "natural",
+                ),
+            )
+            for ssp, parts in by_sector.items()
         },
         "attributionByGas": {
             ssp: {gas: attribution_document(years, to_end, parts) for gas, parts in gases.items()}
@@ -597,6 +637,7 @@ def build(
         "years": years,
         "by_cause": by_cause,
         "by_gas": by_gas,
+        "by_sector": by_sector,
         "pulses": pulses,
         **(
             {
@@ -652,6 +693,10 @@ def ssp_lines(diagnostics: dict, ssp: str) -> list[str]:
         *(
             f"  {cause}: {horizons(years, by_cause[cause])}"
             for cause in (*CAUSES, "natural", "other")
+        ),
+        *(
+            f"  fossilIndustry:{sector}: {horizons(years, diagnostics['by_sector'][ssp][sector])}"
+            for sector in FOSSIL_SECTORS
         ),
         *(
             f"  {gas}: "

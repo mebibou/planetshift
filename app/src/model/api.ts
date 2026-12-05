@@ -7,6 +7,7 @@ import type {
   CauseWarming,
   ClimateMethod,
   FeedMethod,
+  FossilSector,
   FireCountry,
   Gas,
   GasVector,
@@ -169,6 +170,8 @@ export interface ScenarioResult {
      * gases can fall short of its `avoidedByCause`.
      */
     avoidedByGas: Record<Gas, Record<GasLeverCause, number[]>>;
+    /** `avoidedByCause.fossilIndustry` by sector, adding up to it. */
+    avoidedBySector: Record<FossilSector, number[]>;
     /**
      * The median warming avoided each year by each food of the families split by food, °C, all
      * causes together: the same split as `summary.byFood`, year by year, zero before now.
@@ -255,7 +258,10 @@ export interface Breakdown {
   footprints: Record<string, Pick<CountryResult, 'footprint' | 'footprintChange'>>;
   foods: PackedFoods;
   summary: Pick<Summary, 'byFamily' | 'byFamilyCause' | 'byCause' | 'byFood'>;
-  temperature: Pick<Temperature, 'avoidedByCause' | 'avoidedByGas' | 'avoidedByFood'>;
+  temperature: Pick<
+    Temperature,
+    'avoidedByCause' | 'avoidedByGas' | 'avoidedBySector' | 'avoidedByFood'
+  >;
 }
 
 /** A run's result before its breakdown: what the sliders wait for. */

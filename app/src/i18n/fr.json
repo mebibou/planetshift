@@ -539,10 +539,15 @@
     "intro": "L'essentiel du réchauffement vient des combustibles fossiles. L'agriculture y contribue autrement, surtout par le méthane des bovins et des rizières, et le protoxyde d'azote des engrais et des effluents. Ces gaz retiennent bien plus de chaleur que le CO₂ tant qu'ils durent.",
     "attributionText": "Chaque bande est le réchauffement dû à une cause ou, sous zéro, le refroidissement. Après aujourd'hui, chaque bande est ce qui reste une fois que les leviers choisis agissent sur sa cause.",
     "attributionCaption": "Médianes de simulations FaIR sur les émissions historiques par secteur, puis le scénario choisi après aujourd'hui. Chaque cause est le réchauffement qu'ajoutent ses émissions. La pollution de l'air refroidit : ses particules renvoient la lumière du soleil et éclaircissent les nuages. Le changement d'albédo de l'usage des terres refroidit aussi : les terres défrichées renvoient plus de lumière que la forêt. Les leviers de l'énergie, du chauffage et de l'industrie réduisent aussi la pollution de l'air des combustibles qu'ils ne brûlent plus : son refroidissement diminue quand ils agissent. Ce que la référence ajoute au scénario va dans la cause dont il relève : les émissions agricoles qui suivent la population, la croissance des centres de données, le carburant plus propre des navires, le pergélisol et le nombre d'humains. L'écart entre la température du scénario et la somme des causes va aussi dans Autres émissions humaines, pour que l'empilement rejoigne la courbe sans les leviers.",
+    "sectorCaption": "Les combustibles fossiles et l'industrie sont répartis par secteur. Les transports sont la route, le rail, les navires et les avions. La production d'énergie regroupe les centrales électriques, les centrales de chaleur et les raffineries, et le méthane qui fuit lors de la production de pétrole, de gaz et de charbon. Les bâtiments sont le combustible brûlé pour le chauffage et la cuisson, ainsi que dans les fermes et sur les bateaux de pêche. L'industrie est le combustible brûlé dans les usines et le CO₂ et le N₂O de la fabrication du ciment, de l'acier et des produits chimiques. Le réchauffement de chaque secteur vient d'une simulation FaIR sans ses émissions : l'historique de PRIMAP-hist, son combustible brûlé réparti selon les secteurs de CEDS, puis les secteurs du scénario dans RCMIP. Les secteurs s'additionnent pour donner la cause. Le réchauffement évité par chaque levier va aux secteurs sur lesquels il agit : une voiture électrique retire du CO₂ aux transports et ajoute l'électricité qu'elle consomme à la production d'énergie. Le reste de la cause, surtout les chaînes d'approvisionnement de l'alimentation, est réparti comme le réchauffement du scénario.",
     "attributionLabel": "Graphique empilé du réchauffement par cause de {from} à {year}, avec la température observée",
     "projection": "Projection",
     "causes": {
       "fossilIndustry": "Combustibles fossiles et industrie",
+      "transport": "Transports (combustibles fossiles)",
+      "energySupply": "Production d'énergie (électricité, chaleur, combustibles)",
+      "buildings": "Bâtiments (chauffage, cuisson)",
+      "industry": "Industrie (combustibles et procédés)",
       "agriculture": "Agriculture",
       "landUse": "Usage des terres",
       "landAlbedo": "Usage des terres : albédo (refroidit)",
@@ -553,9 +558,10 @@
       "natural": "Facteurs naturels (soleil et volcans)",
       "permafrost": "Dégel du pergélisol"
     },
-    "gas": "Gaz",
+    "gas": "Vue",
     "gasChoices": {
       "all": "Tous les gaz",
+      "sectors": "Par secteur",
       "co2": "CO₂",
       "ch4": "Méthane",
       "n2o": "N₂O",

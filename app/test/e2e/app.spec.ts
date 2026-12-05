@@ -231,6 +231,17 @@ test('the gas switch stacks one gas by cause, kept in the URL and moved by the k
   await expect(page.locator('.attribution-chart path.stack')).toHaveCount(5);
 });
 
+test('the sector view splits fossil fuels and industry into four sectors', async ({ page }) => {
+  await open(page, `${START}&chart=cause&causegas=sectors`);
+  const legend = page.locator('.attribution-chart .chart-legend');
+  await expect(page.locator('#causegas-sectors')).toBeChecked();
+  await expect(legend).toContainText('Transport (fossil fuels)');
+  await expect(legend).toContainText('Energy supply');
+  await expect(legend).not.toContainText('Fossil fuels and industry');
+  await expect(page.locator('.attribution-chart .observed-line')).toHaveCount(1);
+  await noHorizontalScroll(page);
+});
+
 test('a lever shrinks its cause in the gas it cuts, with and without in the hover', async ({
   page,
 }) => {

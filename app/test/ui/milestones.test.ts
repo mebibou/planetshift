@@ -38,6 +38,7 @@ const temperature = (
     n2o: { fossilIndustry: [], agriculture: [], landUse: [], waste: [], other: [] },
     hfc: { fossilIndustry: [], agriculture: [], landUse: [], waste: [], other: [] },
   },
+  avoidedBySector: { transport: [], energySupply: [], buildings: [], industry: [] },
 });
 
 describe('milestones', () => {

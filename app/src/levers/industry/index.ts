@@ -8,6 +8,7 @@ import {
   coGases,
 } from '../energy/coemissions';
 import { forcingResponseOf } from '../energy/model';
+import { gasesBySector } from '../energy/bySector';
 import { anyAdopted, lever } from '../define';
 import type { LeverModule } from '../types';
 import { industrySpec } from './spec';
@@ -55,13 +56,16 @@ export const industry: LeverModule = {
         years,
         shareAt,
       );
+      const gases = bandRecord((band) =>
+        coGases(paths[band].co2, paths[band].co, departs(prepared.data, 'fossilMethaneCo2')),
+      );
+      const bySector = () => {
+        const split = gasesBySector(coemissions, options.ssp, years, paths.median.co, gases.median);
+        return { ...split, industry: withAcidN2o(split.industry, acid) };
+      };
       return {
-        extraEmissions: bandRecord((band) =>
-          withAcidN2o(
-            coGases(paths[band].co2, paths[band].co, departs(prepared.data, 'fossilMethaneCo2')),
-            acid,
-          ),
-        ),
+        extraEmissions: bandRecord((band) => withAcidN2o(gases[band], acid)),
+        bySector,
         warmingByCause:
           anyAdopted(adoption, LEVERS) && hasCoEmissions(coemissions)
             ? {

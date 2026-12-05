@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pytest
 
-from planetshift_pipeline import climate, climate_fair, sea_level
+from planetshift_pipeline import climate, climate_fair, fossil_sectors, sea_level
 from planetshift_pipeline.cache import DEFAULT_CACHE
 from planetshift_pipeline.sources import primap, rcmip, temperature
 
@@ -42,6 +42,7 @@ def test_document_matches_the_contract(built):
         "agricultureEmissions",
         "attribution",
         "attributionByGas",
+        "attributionBySector",
         "naturalOnly",
         "permafrost",
         "shippingSulphur2020",
@@ -309,3 +310,16 @@ def test_the_co2_in_the_air_and_its_response_to_a_kg_are_plausible(built):
     per_gt = [v * 1e12 for v in document["co2PpmPerKg"]["median"]]
     assert 0.09 < per_gt[1] < 0.13
     assert 0.4 < per_gt[100] / per_gt[1] < 0.7
+
+
+def test_fossil_sectors_add_up_to_the_cause_and_energy_supply_leads(built):
+    _, diagnostics = built
+    years = diagnostics["years"]
+    now = (years >= 2015) & (years <= 2024)
+    for ssp in climate.SSPS:
+        sectors = diagnostics["by_sector"][ssp]
+        total = sum(sectors[s] for s in fossil_sectors.FOSSIL_SECTORS)
+        assert total == pytest.approx(diagnostics["by_cause"][ssp]["fossilIndustry"], abs=1e-9)
+        means = {s: np.median(sectors[s][now].mean(axis=0)) for s in fossil_sectors.FOSSIL_SECTORS}
+        assert max(means, key=means.get) == "energySupply"
+        assert all(v > 0 for v in means.values())

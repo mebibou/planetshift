@@ -21,7 +21,7 @@ export const fossilMethane: LeverModule = {
         shareAt,
         departs(prepared.data, 'fossilMethaneCo2'),
       );
-      return { extraEmissions: bandRecord(() => path) };
+      return { extraEmissions: bandRecord(() => path), bySector: () => ({ energySupply: path }) };
     },
     country: ({ prepared, adoption }) => {
       const fm = prepared.data.fossilmethane;

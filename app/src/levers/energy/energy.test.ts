@@ -289,6 +289,16 @@ describe('what comes with the fossil fuel the levers cut', () => {
     const i = r.temperature.years.indexOf(2050);
     expect(r.temperature.avoidedByCause.airPollution[i]).toBeLessThan(0);
   });
+
+  it('splits fossil fuels’ avoided warming by the sectors the levers act on, adding up to it', () => {
+    const t = run({ levers: { electricCars: 1, flyLess: 1, cleanHeating: 1 } }).temperature;
+    const i = t.years.indexOf(2050);
+    const sectors = Object.values(t.avoidedBySector).reduce((a, s) => a + (s[i] ?? 0), 0);
+    expect(sectors).toBeCloseTo(t.avoidedByCause.fossilIndustry[i] as number, 12);
+    expect(t.avoidedBySector.transport[i]).toBeGreaterThan(0);
+    expect(t.avoidedBySector.buildings[i]).toBeGreaterThan(0);
+    expect(t.avoidedBySector.transport[i]).toBeGreaterThan(t.avoidedBySector.industry[i] as number);
+  });
 });
 
 describe('the data-centre option', () => {
