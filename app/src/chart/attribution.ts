@@ -33,6 +33,7 @@ import {
   causesBySize,
   causesIn,
   everyCause,
+  stackKeys,
   inRange,
   zipSeries,
   type Attribution,
@@ -120,7 +121,10 @@ const rowsOf = (view: AttributionView, levers: boolean) => {
 };
 
 const stackOf = (causes: Cause[], data: CauseRow[]): Layer[] =>
-  stack<CauseRow, Cause>().keys(causes).order(stackOrderNone).offset(stackOffsetDiverging)(data);
+  stack<CauseRow, Cause>()
+    .keys(stackKeys(causes))
+    .order(stackOrderNone)
+    .offset(stackOffsetDiverging)(data);
 
 const observedPoints = ({ observed, from, end }: AttributionView): Point[] =>
   observed ? inRange(zipSeries(observed.years, observed.values), from, end) : [];

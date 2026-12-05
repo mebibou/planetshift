@@ -14,6 +14,7 @@ import {
   gapAt,
   inRange,
   shiftedBy,
+  stackKeys,
   zipBand,
   zipSeries,
 } from '../../src/chart/series';
@@ -221,6 +222,17 @@ describe('the baseline’s change by cause', () => {
       buildings: [0],
       industry: [0],
     });
+  });
+});
+
+describe('the stacking order', () => {
+  it('stacks the natural factors next to zero, so their changes of sign do not jump', () => {
+    expect(stackKeys(['fossilIndustry', 'agriculture', 'natural', 'airPollution'])).toEqual([
+      'natural',
+      'fossilIndustry',
+      'agriculture',
+      'airPollution',
+    ]);
   });
 });
 
