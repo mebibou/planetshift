@@ -12,13 +12,13 @@ import { fossilMethaneSpec } from './spec';
 export const fossilMethane: LeverModule = {
   ...fossilMethaneSpec,
   hooks: {
-    world: ({ prepared, options, adoption }, { years, shareAt }) => {
+    world: ({ prepared, options, adoption, shareOf }, { years }) => {
       const path = leakPaths(
         prepared.data.fossilmethane,
         adoption,
         options.ssp,
         years,
-        shareAt,
+        shareOf,
         departs(prepared.data, 'fossilMethaneCo2'),
       );
       return { extraEmissions: bandRecord(() => path), bySector: () => ({ energySupply: path }) };

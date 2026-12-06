@@ -83,7 +83,7 @@ describe('the leak model', () => {
         fm,
         () => 0,
         'ssp245',
-        () => 1,
+        () => () => 1,
       ),
     ).toBe(NO_LEAKS);
     expect(scenarioLeakChange(fm, 'ssp245', 2023, cut)).toBeCloseTo(

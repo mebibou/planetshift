@@ -36,6 +36,15 @@ export type Baseline = 'population' | 'ssp2';
 export type Location = 'fixedTrade' | 'domestic';
 export type Where = 'world' | 'highIncome';
 
+/** When a lever starts and when it is in full; `start` defaults to the current year. */
+export interface Timing {
+  start?: number;
+  end: number;
+}
+
+/** The diet shift's key in `Scenario.timing`; the levers use their ids. */
+export const SHIFT_TIMING = 'shift';
+
 /** What the reader chooses with the controls. */
 export interface Scenario {
   /** Share of animal food supply moved to plant food, 0..1, for every animal group. */
@@ -49,6 +58,8 @@ export interface Scenario {
   where: Where;
   /** Adoption of each mitigation lever, 0..1, ramping in like the shift; empty is none. */
   levers: Levers;
+  /** Each lever's and the shift's own ramp; one left out ramps from now to `rampEnd`. */
+  timing?: Partial<Record<string, Timing>>;
 }
 
 /**

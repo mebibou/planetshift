@@ -33,7 +33,7 @@ const LEVERS = INDUSTRY_LEVERS.map((id) => lever(ID, id, KEYS[id]));
 export const industry: LeverModule = {
   ...industrySpec,
   hooks: {
-    world: ({ prepared, options, adoption, currentYear }, { years, tYears, shareAt }) => {
+    world: ({ prepared, options, adoption, currentYear, shareOf }, { years, tYears }) => {
       const { industry, sectors, climate } = prepared.data;
       const coemissions = coemissionsOf(prepared.data);
       const paths = bandRecord((band) =>
@@ -45,8 +45,8 @@ export const industry: LeverModule = {
           options.ssp,
           band,
           years,
-          shareAt,
-          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareAt),
+          shareOf,
+          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareOf),
         ),
       );
       const acid = acidN2oPath(
@@ -54,7 +54,7 @@ export const industry: LeverModule = {
         adoption(ACID_N2O_LEVER),
         options.ssp,
         years,
-        shareAt,
+        shareOf(ACID_N2O_LEVER),
       );
       const gases = bandRecord((band) =>
         coGases(paths[band].co2, paths[band].co, departs(prepared.data, 'fossilMethaneCo2')),

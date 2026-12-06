@@ -47,7 +47,7 @@ export const wasteMethane: LeverModule = {
           }
         : null;
     },
-    world: ({ prepared, options, adoption }, { countries, years, shareAt, baselineScale }) => {
+    world: ({ prepared, options, adoption, shareOf }, { countries, years, baselineScale }) => {
       const file = prepared.data.wastemethane;
       const a = { landfills: adoption('landfills'), wastewater: adoption('wastewater') };
       const acts = hasWasteMethane(file) && (a.landfills > 0 || a.wastewater > 0);
@@ -60,7 +60,7 @@ export const wasteMethane: LeverModule = {
                 ssp: options.ssp,
                 band,
                 years,
-                shareAt,
+                shareOf,
                 adoption: a,
                 columns,
                 foodScale: (year) => baselineScale('ch4', year),

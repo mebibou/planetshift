@@ -1,5 +1,5 @@
 import { FARM_GASES, GASES, type Climate, type FarmGas, type Gas } from '../data/types';
-import type { Baseline } from './api';
+import type { Baseline, Scenario } from './api';
 import { clamp, valueAt } from './util';
 
 /** Share of the full shift reached in a year: 0 in the current year, 1 from rampEnd on. */
@@ -9,6 +9,17 @@ export const ramp = (year: number, currentYear: number, rampEnd: number): number
       ? 1
       : 0
     : clamp((year - currentYear) / (rampEnd - currentYear), 0, 1);
+
+/** A lever's (or the shift's) share: its own timing if set, else the scenario's ramp. */
+export const shareOf = (scenario: Scenario, id: string, currentYear: number) => {
+  const t = scenario.timing?.[id];
+  const start = Math.max(t?.start ?? currentYear, currentYear);
+  const end = t?.end ?? scenario.rampEnd;
+  return (year: number): number => (year < start ? 0 : ramp(year, start, end));
+};
+
+export const completeYearOf = (scenario: Scenario): number =>
+  Math.max(scenario.rampEnd, ...Object.values(scenario.timing ?? {}).map((t) => t?.end ?? 0));
 
 /** Ratio of the baseline in a year to the base year, per gas. */
 export type Scale = (gas: Gas, year: number) => number;

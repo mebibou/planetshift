@@ -10,6 +10,8 @@ import {
   type ByLeak,
   type FossilMethane,
 } from './data';
+import type { ShareOf } from '../types';
+import { adoptionIn } from '../define';
 
 /** The share of each group's leaked methane gone in a year. */
 export type LeakCut = ByLeak;
@@ -64,10 +66,11 @@ export const leaksOf = (
   fm: Partial<FossilMethane> | undefined,
   adoption: (id: string) => number,
   ssp: Ssp,
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
 ): LeaksOf =>
   hasFossilMethane(fm) && anyLeakCut(adoption)
-    ? (year, co2) => leaksLeft(fm, ssp, year, co2, leakCut(fm, adoption, shareAt(year)))
+    ? (year, co2) =>
+        leaksLeft(fm, ssp, year, co2, leakCut(fm, adoptionIn(adoption, shareOf, year), 1))
     : NO_LEAKS;
 
 /** A year's co-emissions with the methane the leak levers take back. */
@@ -92,13 +95,13 @@ export const leakPaths = (
   adoption: (id: string) => number,
   ssp: Ssp,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   oxidised: boolean,
 ): GasVector[] =>
   years.map((y) => {
     const ch4 =
       hasFossilMethane(fm) && anyLeakCut(adoption)
-        ? scenarioLeakChange(fm, ssp, y, leakCut(fm, adoption, shareAt(y)))
+        ? scenarioLeakChange(fm, ssp, y, leakCut(fm, adoptionIn(adoption, shareOf, y), 1))
         : 0;
     return { co2: oxidised ? ch4 * CO2_PER_CH4 : 0, ch4, n2o: 0, hfc: 0 };
   });

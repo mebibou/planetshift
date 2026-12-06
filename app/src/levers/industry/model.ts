@@ -10,6 +10,8 @@ import efficiency from './efficiency.json';
 import { INDUSTRY_PARTS, type BuildingsEfficiency, type Industry } from './data';
 import type { IndustrySector, PartDef } from './data';
 import { hasIndustry, INDUSTRY_LEVERS, type IndustryLever } from './data';
+import type { ShareOf } from '../types';
+import { adoptionIn } from '../define';
 export { hasIndustry, INDUSTRY_LEVERS, type IndustryLever };
 
 /** Levers on the direct fossil CO₂ of buildings and of industry (industry.md). */
@@ -118,11 +120,11 @@ export const industryPaths = (
   ssp: Ssp,
   band: Band,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   leaks: LeaksOf = NO_LEAKS,
 ): IndustryPaths =>
   hasIndustry(industry) && hasSectors(sectors) && INDUSTRY_LEVERS.some((id) => adoption(id) > 0)
-    ? actingPaths({ industry, sectors, ssp, band }, co, adoption, years, shareAt, leaks)
+    ? actingPaths({ industry, sectors, ssp, band }, co, adoption, years, shareOf, leaks)
     : { co2: years.map(() => 0), co: years.map(() => ({ co2: {}, change: NO_CO_CHANGE })) };
 
 /** The paths once some industry lever acts on the data. */
@@ -131,7 +133,7 @@ const actingPaths = (
   co: Partial<CoEmissions> | undefined,
   adoption: (id: string) => number,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   leaks: LeaksOf,
 ): IndustryPaths => {
   const { ssp } = ctx;
@@ -139,7 +141,7 @@ const actingPaths = (
     industryCo2BySource(
       ctx,
       y,
-      recordFrom([...INDUSTRY_LEVERS, RENEWABLE_ELECTRICITY], (id) => adoption(id) * shareAt(y)),
+      recordFrom([...INDUSTRY_LEVERS, RENEWABLE_ELECTRICITY], adoptionIn(adoption, shareOf, y)),
     ),
   );
   return {

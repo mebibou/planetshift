@@ -2,6 +2,7 @@ import { bandValue } from '../../model/bands';
 import { BANDS, type Band } from '../../model/climate';
 import { uptakePath, type Farmland } from '../../model/land';
 import { REMOVALS, type Removal, type Removals } from './data';
+import type { ShareOf } from '../types';
 
 /** Hectares of the land a removal applies to. */
 export const landFor = (appliesTo: Removal['appliesTo'], land: Farmland): number =>
@@ -48,29 +49,29 @@ const adopted = (removals: Partial<Removals>, adoptionOf: Adoption) =>
   REMOVALS.flatMap((id) => {
     const removal = removals[id];
     const adoption = adoptionOf(id);
-    return removal && adoption > 0 ? [{ removal, adoption }] : [];
+    return removal && adoption > 0 ? [{ id, removal, adoption }] : [];
   });
 
 /**
- * CO₂ taken up each year by the removals, kg (positive), by band: adoption ramps in like the
- * shift, and land adopted in a year stores carbon for the removal's `years` years.
+ * CO₂ taken up each year by the removals, kg (positive), by band: each one's adoption ramps in on
+ * its own timing, and land adopted in a year stores carbon for the removal's `years` years.
  */
 export const removalPaths = (
   removals: Partial<Removals>,
   adoptionOf: Adoption,
   countries: readonly CountryLandAfter[],
   years: readonly number[],
-  adoptedShare: (year: number) => number,
+  shareOf: ShareOf,
 ): Record<Band, number[]> => {
   const chosen = adopted(removals, adoptionOf);
   const path = (band: Band) =>
     chosen.reduce(
-      (acc, { removal, adoption }) => {
+      (acc, { id, removal, adoption }) => {
         const full = countries.reduce(
           (a, c) => a + countryUptake(removal, adoption, c.iso3, c.land, band),
           0,
         );
-        const own = uptakePath(full, years, adoptedShare, removal.years);
+        const own = uptakePath(full, years, shareOf(id), removal.years);
         return acc.map((v, i) => v + (own[i] as number));
       },
       years.map(() => 0),

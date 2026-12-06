@@ -5,6 +5,8 @@ import type { Band } from '../../model/climate';
 import { builtUp } from '../../model/timePath';
 import { dataValueAt } from '../../model/util';
 import type { BySector, CountryWasteMethane, WasteMethane, WasteMethaneCountry } from './data';
+import type { ShareOf } from '../types';
+import { SHIFT_TIMING } from '../../model/api';
 
 /** Levers on the methane of landfills and wastewater (landfills.md). */
 
@@ -140,7 +142,7 @@ export interface PathInput {
   ssp: Ssp;
   band: Band;
   years: readonly number[];
-  shareAt: (year: number) => number;
+  shareOf: ShareOf;
   adoption: { landfills: number; wastewater: number };
   columns: Columns;
   /** The food levers' change in a year over the base year's. */
@@ -153,17 +155,21 @@ export interface PathInput {
  * wastewater cut as they ramp in and by the diversion as buried waste decays.
  */
 export const wasteMethanePath = (p: PathInput): number[] => {
-  const { file, band, years, shareAt, adoption } = p;
+  const { file, band, years, shareOf, adoption } = p;
   const f = factorsOf(file, band);
-  const decayed = builtUp(shareAt, years, towards(file.decayYears, band, false));
-  return years.map((year) => {
-    const share = shareAt(year);
-    return yearChange(p.columns, {
+  const [landfills, wastewater, food] = [
+    shareOf('landfills'),
+    shareOf('wastewater'),
+    shareOf(SHIFT_TIMING),
+  ];
+  const decayed = builtUp(landfills, years, towards(file.decayYears, band, false));
+  return years.map((year) =>
+    yearChange(p.columns, {
       scale: scenarioCh4(file, p.ssp, year) / file.total,
-      foodShare: share * p.foodScale(year),
-      capture: adoption.landfills * share * f.capture,
+      foodShare: food(year) * p.foodScale(year),
+      capture: adoption.landfills * landfills(year) * f.capture,
       diversion: adoption.landfills * decayed(year) * f.diversion,
-      wastewater: adoption.wastewater * share * f.wastewaterCut,
-    });
-  });
+      wastewater: adoption.wastewater * wastewater(year) * f.wastewaterCut,
+    }),
+  );
 };

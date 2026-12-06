@@ -9,6 +9,7 @@ import { NO_LEAKS, withLeaks, type LeaksOf } from '../fossilMethane/model';
 import { RENEWABLE_ELECTRICITY } from '../industry/model';
 import constants from './dac.json';
 import { DAC_LEVER, type Dac, type PlantEnergy } from './data';
+import type { ShareOf } from '../types';
 export { DAC_LEVER };
 
 /** Direct air capture with storage, on its own path (dac.md). */
@@ -108,11 +109,11 @@ export const dacPaths = (
   ssp: Ssp,
   band: Band,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   leaks: LeaksOf = NO_LEAKS,
 ): DacPaths =>
   hasSectors(sectors) && adoption(DAC_LEVER) > 0
-    ? actingPaths({ dac, sectors, ssp, band }, co, adoption, years, shareAt, leaks)
+    ? actingPaths({ dac, sectors, ssp, band }, co, adoption, years, shareOf, leaks)
     : { co2: years.map(() => 0), co: years.map(() => ({ co2: {}, change: NO_CO_CHANGE })) };
 
 const actingPaths = (
@@ -120,11 +121,16 @@ const actingPaths = (
   co: Partial<CoEmissions> | undefined,
   adoption: (id: string) => number,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   leaks: LeaksOf,
 ): DacPaths => {
   const byYear = years.map((y) =>
-    dacCo2In(ctx, y, adoption(DAC_LEVER), adoption(RENEWABLE_ELECTRICITY) * shareAt(y)),
+    dacCo2In(
+      ctx,
+      y,
+      adoption(DAC_LEVER),
+      adoption(RENEWABLE_ELECTRICITY) * shareOf(RENEWABLE_ELECTRICITY)(y),
+    ),
   );
   return {
     co2: byYear.map((c) => c.captured + c.electricity + c.embodied),

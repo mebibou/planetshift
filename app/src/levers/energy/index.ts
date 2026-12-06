@@ -118,7 +118,7 @@ const dataCentresBeyondSsp = (
 export const energy: LeverModule = {
   ...energySpec,
   hooks: {
-    world: ({ prepared, options, adoption, currentYear }, { years, tYears, shareAt }) => {
+    world: ({ prepared, options, adoption, currentYear, shareOf }, { years, tYears }) => {
       const { sectors, climate } = prepared.data;
       const coemissions = coemissionsOf(prepared.data);
       const paths = bandRecord((band) =>
@@ -130,9 +130,9 @@ export const energy: LeverModule = {
           options.dataCentres,
           band,
           years,
-          shareAt,
+          shareOf,
           departuresOf(prepared.data).aviationNonCo2,
-          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareAt),
+          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareOf),
         ),
       );
       const acting = anyAdopted(adoption, LEVERS);
