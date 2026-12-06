@@ -54,6 +54,9 @@ export interface DataFileDef {
 }
 
 /** What every hook is given: the run's inputs and the adoption of any lever. */
+/** A lever's (or the shift's) share of its adoption reached in a year. */
+export type ShareOf = (id: string) => (year: number) => number;
+
 export interface RunContext {
   prepared: Prepared;
   scenario: Scenario;
@@ -61,6 +64,8 @@ export interface RunContext {
   currentYear: number;
   /** A lever's adoption, clamped to 0..1, 0 when unset. */
   adoption: (id: string) => number;
+  /** A lever's (or the shift's, `SHIFT_TIMING`) share of its adoption reached in a year. */
+  shareOf: ShareOf;
 }
 
 /**
@@ -121,8 +126,6 @@ export interface WorldContext {
   years: readonly number[];
   /** Temperature years, 1850..END_YEAR. */
   tYears: readonly number[];
-  /** Share of the full shift and adoption reached in a year. */
-  shareAt: (year: number) => number;
   /** Index in `years` of the year the shift is complete. */
   completeIndex: number;
   /** The baseline's farm emissions over the base year's, by gas and year. */

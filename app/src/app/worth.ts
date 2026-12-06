@@ -20,10 +20,11 @@ export interface WorthJob {
   scenario: Scenario;
 }
 
-/** No shift and no lever, but the diet's how (basis, replacement, where) and its ramp kept. */
+/** No shift and no lever, but the diet's how (basis, replacement, where) and the timings kept. */
 export const alone = (s: Scenario): Scenario => ({
   ...BASE_SCENARIO,
   rampEnd: s.rampEnd,
+  ...(s.timing ? { timing: s.timing } : {}),
   basis: s.basis,
   replacement: s.replacement,
   where: s.where,

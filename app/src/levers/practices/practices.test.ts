@@ -160,6 +160,7 @@ describe('practices', () => {
       scenario: { ...BASE_SCENARIO, levers },
       options: { ...DEFAULT_OPTIONS, ...options },
       currentYear: CURRENT_YEAR,
+      shareOf: () => () => 1,
       adoption: (id) => levers[id] ?? 0,
     });
     const key = (levers: Levers, options?: Partial<Options>) =>

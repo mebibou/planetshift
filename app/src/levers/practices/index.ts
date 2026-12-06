@@ -92,7 +92,7 @@ export const practices: LeverModule = {
                 w.years.map((y) => gridAt(sectors, options.ssp, y) / grid),
                 w.years,
                 w.baselineScale,
-                w.shareAt,
+                ctx.shareOf('farmEnergy'),
               ),
             ),
           }

@@ -38,7 +38,7 @@ const pathOf = (file: WasteMethane, food = new Map()) =>
     ssp: 'ssp245',
     band: 'median',
     years,
-    shareAt: ramp,
+    shareOf: () => ramp,
     adoption: { landfills: 1, wastewater: 1 },
     columns: columnsOf(file, food),
     foodScale: () => 1,

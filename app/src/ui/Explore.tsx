@@ -22,6 +22,7 @@ import type { ModelData } from '../data/types';
 import { leverAvailable } from '../levers/registry';
 import type { Options } from '../model/api';
 import type { RunResult } from '../model/engine';
+import { completeYearOf } from '../model/timePath';
 import { SidePanel } from './Panel';
 import { Impacts } from './Impacts';
 import { Summary } from './Summary';
@@ -387,7 +388,7 @@ export const Explore = (props: ExploreProps) => {
           perCapita={
             shown ? worldPerCapita(shown.countries, data.countries, data.meta.baseYear) : null
           }
-          completeYear={state.scenario.rampEnd}
+          completeYear={completeYearOf(state.scenario)}
           horizon={horizon}
           options={state.options}
           wild={data.mammals?.wild}

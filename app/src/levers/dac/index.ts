@@ -21,7 +21,7 @@ import { dacSpec } from './spec';
 export const dac: LeverModule = {
   ...dacSpec,
   hooks: {
-    world: ({ prepared, options, adoption, currentYear }, { years, tYears, shareAt }) => {
+    world: ({ prepared, options, adoption, currentYear, shareOf }, { years, tYears }) => {
       const { sectors, climate } = prepared.data;
       const coemissions = coemissionsOf(prepared.data);
       const paths = bandRecord((band) =>
@@ -33,8 +33,8 @@ export const dac: LeverModule = {
           options.ssp,
           band,
           years,
-          shareAt,
-          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareAt),
+          shareOf,
+          leaksOf(prepared.data.fossilmethane, adoption, options.ssp, shareOf),
         ),
       );
       const gases = bandRecord((band) =>

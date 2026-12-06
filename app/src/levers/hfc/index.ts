@@ -1,4 +1,4 @@
-import { GWP100 } from '../../model/api';
+import { GWP100, SHIFT_TIMING } from '../../model/api';
 import { bandRecord } from '../../model/bands';
 import { gasVector } from '../../model/util';
 import type { LeverModule, RunContext, WorldContext, WorldPart } from '../types';
@@ -8,19 +8,15 @@ import { hfcSpec } from './spec';
 
 const partOf = (
   file: HfcData,
-  { options, adoption }: RunContext,
-  { countries, years, shareAt, baselineScale }: WorldContext,
+  { options, adoption, shareOf }: RunContext,
+  { countries, years, baselineScale }: WorldContext,
 ): WorldPart => {
-  const cut = (y: number) => hfcCut(file, adoption(HFC_LEVER), shareAt(y));
+  const share = shareOf(HFC_LEVER);
+  const food = shareOf(SHIFT_TIMING);
+  const cut = (y: number) => hfcCut(file, adoption(HFC_LEVER), share(y));
   const foodNow = countries.reduce((t, c) => t + (c.chainChange?.hfc ?? 0), 0);
   const cuts = hfcCuts(file, options.ssp, years, cut);
-  const path = hfcPath(
-    file,
-    cuts,
-    years,
-    cut,
-    (y) => foodNow * shareAt(y) * baselineScale('hfc', y),
-  );
+  const path = hfcPath(file, cuts, years, cut, (y) => foodNow * food(y) * baselineScale('hfc', y));
   return {
     extraEmissions: bandRecord(() => path.map((v) => gasVector((g) => (g === 'hfc' ? v : 0)))),
     co2eAdjustment: co2eGap(file, cuts, GWP100.hfc),

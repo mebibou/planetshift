@@ -1120,6 +1120,18 @@ test('the causes are ordered by size and their groups by worth, and sliders neve
   expect(await order()).toEqual(before);
 });
 
+test('a scenario’s own lever timings are counted under the ramp, and the button clears them', async ({
+  page,
+}) => {
+  await open(page, `${START}&ev=100&t.ev=2030-2045&t.shift=2040`);
+  const timing = page.locator('[data-control="timing"]');
+  await expect(timing).toContainText('Levers on a timing of their own, set by the scenario: 2');
+  await timing.getByRole('button', { name: 'Use this year for every lever' }).click();
+  await expect(timing).not.toContainText('timing of their own');
+  await expect(page).not.toHaveURL(/t\.ev/);
+  await expect(page).toHaveURL(/ev=100/);
+});
+
 test('each group and lever shows the warming it would avoid alone, in full', async ({ page }) => {
   await open(page);
   const pill = (id: string) => page.locator(`[data-worth="${id}"]`);

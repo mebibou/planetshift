@@ -43,6 +43,7 @@ import type {
 } from '../levers/types';
 import {
   GWP100,
+  SHIFT_TIMING,
   withBreakdown,
   type Baseline,
   type Breakdown,
@@ -118,7 +119,7 @@ import {
   type Prepared,
   type PreparedCountry,
 } from './prepare';
-import { baselineScale, builtUp, ramp, tabulate, type Scale } from './timePath';
+import { baselineScale, builtUp, completeYearOf, shareOf, tabulate, type Scale } from './timePath';
 import {
   END_YEAR,
   FIRST_YEAR,
@@ -530,6 +531,15 @@ interface Joint<T> {
   joint: T;
 }
 
+/** A family's share reached in a year, and the diet's, which its joint part also follows. */
+interface FamilyShare {
+  own: (year: number) => number;
+  diet: (year: number) => number;
+}
+
+/** A share that is the same for the own and joint parts: a stream with no joint part. */
+const alone = (share: (year: number) => number): FamilyShare => ({ own: share, diet: share });
+
 interface IntensityCut {
   family: string;
   cut: (pc: PreparedCountry, band: Band) => Record<Gas, ItemVector>;
@@ -930,7 +940,7 @@ const plusPath = (
 ): GasVector[] | undefined => (a && b ? sumPaths([a, b]) : (a ?? b));
 
 /**
- * The CO₂ that builds up of a cause as yearly paths by family: each ramps in like the shift,
+ * The CO₂ that builds up of a cause as yearly paths by family: each ramps in like its family,
  * behind a lag of its time constant.
  */
 const builtUpPaths = (
@@ -938,16 +948,16 @@ const builtUpPaths = (
   cause: CountedCause,
   years: readonly number[],
   scale: Scale,
-  shareAt: (year: number) => number,
+  shareOf: (family: string) => FamilyShare,
 ): Record<string, GasVector[]> =>
   builtUpSums(parts, cause).reduce<Record<string, GasVector[]>>((out, s) => {
-    const share = builtUp(shareAt, years, s.lag);
+    const share = builtUp(shareOf(s.family).own, years, s.lag);
     const path = familyPath(
       NO_FARM,
       { own: { ...ZERO_GAS, co2: s.co2 }, joint: ZERO_GAS },
       years,
       scale,
-      share,
+      alone(share),
     );
     return { ...out, [s.family]: plusPath(out[s.family], path) as GasVector[] };
   }, {});
@@ -960,19 +970,19 @@ const gridTotal = (parts: readonly CountryParts[], family: string): number =>
 /**
  * The change to a family's farm CO₂ as the grid its electricity comes from moves from today's:
  * the electricity's CO₂ times the grid's ratio to today's less one, scaled like farm emissions
- * and ramped in like the shift. None without electricity.
+ * and ramped in like its family. None without electricity.
  */
 const gridPath = (
   kg: number,
   ratio: (year: number) => number,
   years: readonly number[],
   scale: Scale,
-  shareAt: (year: number) => number,
+  share: (year: number) => number,
 ): GasVector[] | undefined =>
   kg === 0
     ? undefined
     : years.map((y) => ({
-        co2: kg * (ratio(y) - 1) * scale('co2', y) * shareAt(y),
+        co2: kg * (ratio(y) - 1) * scale('co2', y) * share(y),
         ch4: 0,
         n2o: 0,
         hfc: 0,
@@ -980,18 +990,18 @@ const gridPath = (
 
 /**
  * Yearly emission changes of one family: farm emissions scale like the baseline, clearing is a
- * constant stream; both ramp in like the shift, and the joint part by the square of the share.
+ * constant stream; both ramp in like the family, and the joint part by its share times the diet's.
  */
 const familyPath = (
   farm: Joint<GasVector>,
   clearing: Joint<GasVector>,
   years: readonly number[],
   scale: Scale,
-  shareAt: (year: number) => number,
+  share: FamilyShare,
 ): GasVector[] =>
   years.map((y) => {
-    const r = shareAt(y);
-    const rr = r * r;
+    const r = share.own(y);
+    const rr = r * share.diet(y);
     const at = (g: Gas) => {
       const k = scale(g, y);
       return r * (farm.own[g] * k + clearing.own[g]) + rr * (farm.joint[g] * k + clearing.joint[g]);
@@ -1381,7 +1391,7 @@ interface PassFrame {
   /** The scale of the scenario's farm emissions: the baseline's, times a module's scenarioScale. */
   scale: Scale;
   baseScale: Scale;
-  shareAt: (year: number) => number;
+  shareOf: (family: string) => FamilyShare;
   completeIndex: number;
   /** The multiplier on what the families outside farming change, by year, or none. */
   people: ((year: number) => number) | null;
@@ -1476,6 +1486,7 @@ const outsideWorld = (
       OUTSIDE_LEVERS.map((id) => ctx.adoption(id)),
       ctx.options,
       ctx.scenario.rampEnd,
+      ctx.scenario.timing ?? null,
       ctx.currentYear,
     ]),
     () => withPeople(module.hooks.world?.(ctx, w) ?? {}, people, w),
@@ -1500,7 +1511,7 @@ const emissionsPass = (
   modules: readonly LeverModule[],
   bands: readonly Band[],
 ): Pass => {
-  const { ctx, years, tYears, scale, shareAt, completeIndex } = frame;
+  const { ctx, years, tYears, scale, shareOf, completeIndex } = frame;
   const { prepared, options } = ctx;
   const intensityCuts = modules.flatMap((m) => {
     const cut = m.hooks.intensity?.(ctx);
@@ -1536,7 +1547,6 @@ const emissionsPass = (
     countries,
     years,
     tYears,
-    shareAt,
     completeIndex,
     baselineScale: frame.baseScale,
   };
@@ -1549,11 +1559,11 @@ const emissionsPass = (
   }));
   const ownOf = (family: string) => world.find((w) => w.module.family === family);
   const clearingPaths = causeRecord((c) => {
-    const lagged = builtUpPaths(parts, c, years, scale, shareAt);
+    const lagged = builtUpPaths(parts, c, years, scale, shareOf);
     const constant = Object.fromEntries(
       Object.entries(clearingOf(parts, c))
         .filter(([, v]) => !isZero(v.own) || !isZero(v.joint))
-        .map(([f, v]) => [f, familyPath(NO_FARM, v, years, scale, shareAt)]),
+        .map(([f, v]) => [f, familyPath(NO_FARM, v, years, scale, shareOf(f))]),
     );
     return Object.fromEntries(
       [...new Set([...Object.keys(constant), ...Object.keys(lagged)])].map((f) => [
@@ -1582,7 +1592,7 @@ const emissionsPass = (
           `${f}|${c}`,
           isZero(own)
             ? undefined
-            : familyPath({ own, joint: ZERO_GAS }, NO_CLEARING, years, scale, shareAt),
+            : familyPath({ own, joint: ZERO_GAS }, NO_CLEARING, years, scale, shareOf(f)),
         ] as const;
       }),
     ),
@@ -1593,11 +1603,11 @@ const emissionsPass = (
   const farmPath = (f: string, band: Band): GasVector[] => {
     const farm = farmTotal(parts, f, band);
     const onGrid = grid
-      ? gridPath(gridTotal(parts, f), grid.ratio, years, scale, shareAt)
+      ? gridPath(gridTotal(parts, f), grid.ratio, years, scale, shareOf(f).own)
       : undefined;
     return isZero(farm.own) && isZero(farm.joint)
       ? zeroPath(years)
-      : (plusPath(familyPath(farm, NO_CLEARING, years, scale, shareAt), onGrid) as GasVector[]);
+      : (plusPath(familyPath(farm, NO_CLEARING, years, scale, shareOf(f)), onGrid) as GasVector[]);
   };
   /**
    * A farm family's paths: its farm emissions and the streams counted in farming (the carbon of
@@ -1792,6 +1802,7 @@ const familyShares = (frame: PassFrame, full: Pass, chains: readonly Chain[]): S
         leversOf(ctx, families),
         options,
         scenario.rampEnd,
+        scenario.timing ?? null,
         currentYear,
       ]),
       () =>
@@ -1831,7 +1842,7 @@ const familyShares = (frame: PassFrame, full: Pass, chains: readonly Chain[]): S
         ...ctx,
         adoption: (id) => (off.has(id) ? 0 : ctx.adoption(id)),
       };
-      const { years, tYears, shareAt, completeIndex } = frame;
+      const { years, tYears, completeIndex } = frame;
       const world = outsideModules.map((module) => ({
         module,
         part: outsideWorld(
@@ -1842,7 +1853,6 @@ const familyShares = (frame: PassFrame, full: Pass, chains: readonly Chain[]): S
             countries: full.countries,
             years,
             tYears,
-            shareAt,
             completeIndex,
             baselineScale: frame.baseScale,
           },
@@ -1922,7 +1932,7 @@ const aloneValues = (
   const modules = FARM_MODULES.filter((m) => m.hooks.country || familyOf(m) === family);
   const values = aloneCaches(prepared, `${family}|${food}`, () => memoLatest<Prepared, number[]>())(
     prepared,
-    JSON.stringify([key, options, scenario.rampEnd, currentYear]),
+    JSON.stringify([key, options, scenario.rampEnd, scenario.timing ?? null, currentYear]),
     () => familyValues(emissionsPass(alone, steps(ctx), modules, ['median']), alone, family),
   );
   return values.map((v) => v * share);
@@ -2053,12 +2063,12 @@ const groupWeights = (
   steps: readonly Step[],
   module: LeverModule,
 ): Map<string, () => number[]> => {
-  const { years, scale, shareAt } = frame;
+  const { years, scale, shareOf } = frame;
   const byGroup = groupEmissions(frame, steps, module);
   return new Map(
     GROUPS.flatMap((g, k) => {
       const farm = byGroup[k] as Joint<GasVector>;
-      const path = familyPath(farm, NO_CLEARING, years, scale, shareAt);
+      const path = familyPath(farm, NO_CLEARING, years, scale, shareOf(familyOf(module)));
       return isZero(farm.own) && isZero(farm.joint)
         ? []
         : [
@@ -2287,20 +2297,76 @@ const footprintsOf = (ctx: RunContext, steps: readonly Step[]): Breakdown['footp
 
 /** What a run works from: its context, the supply chains and production steps, and the frame of
  * its emission passes. */
+/** Each id's share by year, computed once over `years` and read from the table after. */
+const memoShares = (scenario: Scenario, years: readonly number[], currentYear: number) => {
+  const cache = new Map<string, (year: number) => number>();
+  const first = years[0] ?? currentYear;
+  return (id: string): ((year: number) => number) => {
+    const key = scenario.timing?.[id] ? id : '';
+    const found = cache.get(key);
+    if (found) {
+      return found;
+    }
+    const share = shareOf(scenario, id, currentYear);
+    const table = Float64Array.from(years, share);
+    const read = (year: number) => {
+      const k = year - first;
+      return k >= 0 && k < table.length ? (table[k] as number) : share(year);
+    };
+    cache.set(key, read);
+    return read;
+  };
+};
+
+/**
+ * Each family's share by year: the diet's is the shift's; a lever family's is its levers' shares
+ * weighted by their adoption, which is its own share when they share a timing.
+ */
+const familySharesOf = (ctx: RunContext): ((family: string) => FamilyShare) => {
+  const diet = ctx.shareOf(SHIFT_TIMING);
+  const cache = new Map<string, FamilyShare>();
+  const leversOf = (family: string) =>
+    MODULES.filter((m) => familyOf(m) === family).flatMap((m) => m.levers.map((l) => l.id));
+  const ownOf = (family: string): ((year: number) => number) => {
+    if (family === 'diet') {
+      return diet;
+    }
+    const weighed = leversOf(family)
+      .map((id) => ({ a: ctx.adoption(id), share: ctx.shareOf(id) }))
+      .filter((w) => w.a > 0);
+    const total = sum(weighed.map((w) => w.a));
+    const distinct = new Set(weighed.map((w) => w.share));
+    return distinct.size <= 1
+      ? (weighed[0]?.share ?? ctx.shareOf(''))
+      : (year) => sum(weighed.map((w) => w.a * w.share(year))) / total;
+  };
+  return (family) => {
+    const found = cache.get(family);
+    if (found) {
+      return found;
+    }
+    const share = { own: ownOf(family), diet };
+    cache.set(family, share);
+    return share;
+  };
+};
+
 const runFrame = (prepared: Prepared, scenario: Scenario, given: Options, currentYear: number) => {
   const options = withPeopleYear(given, scenario);
   const { climate } = prepared.data;
   const levers = scenario.levers ?? {};
+  const years = range(currentYear, END_YEAR);
+  const shareOfId = memoShares(scenario, years, currentYear);
   const ctx: RunContext = {
     prepared,
     scenario,
     options,
     currentYear,
     adoption: (id) => adoptionOf(levers, id),
+    shareOf: shareOfId,
   };
   const chains = chainsOf(ctx);
   const steps = productionSteps(ctx, chains, () => true);
-  const years = range(currentYear, END_YEAR);
   const tYears = range(FIRST_YEAR, END_YEAR);
   const scale = tabulate(
     baselineScale(
@@ -2311,8 +2377,8 @@ const runFrame = (prepared: Prepared, scenario: Scenario, given: Options, curren
     ),
     years,
   );
-  const shareAt = (y: number) => (y < currentYear ? 0 : ramp(y, currentYear, scenario.rampEnd));
-  const completeIndex = Math.min(Math.max(scenario.rampEnd, currentYear), END_YEAR) - currentYear;
+  const completeIndex =
+    Math.min(Math.max(completeYearOf(scenario), currentYear), END_YEAR) - currentYear;
   const people = peopleOf(prepared, options, currentYear);
   const factor = scenarioFactorOf(ctx);
   const frame: PassFrame = {
@@ -2321,7 +2387,7 @@ const runFrame = (prepared: Prepared, scenario: Scenario, given: Options, curren
     tYears,
     scale: factor ? tabulate((g, y) => scale(g, y) * factor(y), years) : scale,
     baseScale: scale,
-    shareAt,
+    shareOf: familySharesOf(ctx),
     completeIndex,
     people,
   };

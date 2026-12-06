@@ -6,6 +6,7 @@ import { speciesRegained } from '../../model/species';
 import type { LeverModule } from '../types';
 import { regrowthSpec } from './spec';
 import { albedoForcingPath, fullUptake, regrowthPaths } from './model';
+import { SHIFT_TIMING } from '../../model/api';
 
 /** 'natural': freed farmland takes up CO₂ as vegetation grows back on it. */
 export type Regrowth = 'none' | 'natural';
@@ -51,9 +52,10 @@ export const regrowth: LeverModule = {
           })
         : null,
     world: (
-      { prepared, options, currentYear },
-      { countries, years, tYears, shareAt, completeIndex },
+      { prepared, options, currentYear, shareOf },
+      { countries, years, tYears, completeIndex },
     ) => {
+      const shareAt = shareOf(SHIFT_TIMING);
       const natural = options.regrowth === 'natural';
       const net = countries.map((c) => ({ iso3: c.iso3, ha: netFreedHa(c.landChange) }));
       const { land, sectors } = prepared.data;

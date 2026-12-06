@@ -1,6 +1,6 @@
 import { ANIMAL_GROUPS, type AnimalGroup } from '../data/types';
 import { LEVERS } from '../levers/registry';
-import type { Levers, Options, Scenario } from './api';
+import { SHIFT_TIMING, type Levers, type Options, type Scenario, type Timing } from './api';
 import { DEFAULT_OPTIONS, OPTIONS } from './options';
 import { BASE_SCENARIO } from './scenarios';
 
@@ -28,6 +28,34 @@ const SCENARIO_KEYS = {
 
 export const MIN_RAMP_END = 2025;
 export const MAX_RAMP_END = 2050;
+
+export const MIN_TIMING_YEAR = 2020;
+export const MAX_TIMING_YEAR = 2100;
+
+/** Every key with a timing: the shift's, then each lever's id under its query key. */
+const TIMED = [{ id: SHIFT_TIMING, key: 'shift' }, ...LEVERS.map(({ id, key }) => ({ id, key }))];
+
+const timingKey = (key: string): string => `t.${key}`;
+
+/** A timing as `start-end`, or `end` alone when it starts now. */
+const writeTiming = (t: Timing): string =>
+  t.start === undefined ? String(t.end) : `${t.start}-${t.end}`;
+
+const isTimingYear = (n: number): boolean =>
+  Number.isInteger(n) && n >= MIN_TIMING_YEAR && n <= MAX_TIMING_YEAR;
+
+/** `end` or `start-end` with the start no later than the end, else nothing. */
+const readTiming = (raw: string | null): Timing | undefined => {
+  const years = (raw ?? '').split('-').map((part) => (part.trim() === '' ? NaN : Number(part)));
+  const [first, second] = years;
+  return years.length > 2 || !years.every(isTimingYear)
+    ? undefined
+    : second === undefined
+      ? { end: first as number }
+      : (first as number) <= second
+        ? { start: first as number, end: second }
+        : undefined;
+};
 
 /** A share 0..1 as a percentage with at most one decimal. */
 const percent = (share: number): string => String(Math.round(share * 1000) / 10);
@@ -72,6 +100,10 @@ export const encodeState = (scenario: Scenario, options: Options): string => {
     ...LEVERS.flatMap(({ id, key }): [string, string][] => {
       const share = scenario.levers[id] ?? 0;
       return share > 0 ? [[key, percent(share)]] : [];
+    }),
+    ...TIMED.flatMap(({ id, key }): [string, string][] => {
+      const t = scenario.timing?.[id];
+      return t ? [[timingKey(key), writeTiming(t)]] : [];
     }),
     ...OPTIONS.flatMap(({ field, key }): [string, string][] => {
       const value = optionValue(options, field);
@@ -129,6 +161,13 @@ export const decodeState = (
       }),
     ) as Levers,
   };
+  const timing = Object.fromEntries(
+    TIMED.flatMap(({ id, key }) => {
+      const t = readTiming(get(timingKey(key)));
+      return t ? [[id, t]] : [];
+    }),
+  );
+  const timed = Object.keys(timing).length > 0 ? { ...scenario, timing } : scenario;
   const options = Object.fromEntries(
     OPTIONS.map(({ field, key, values }) => [
       field,
@@ -136,5 +175,8 @@ export const decodeState = (
     ]),
   ) as unknown as Options;
   const people = readPeople(get(PEOPLE_KEY));
-  return { scenario, options: people === undefined ? options : { ...options, people } };
+  return {
+    scenario: timed,
+    options: people === undefined ? options : { ...options, people },
+  };
 };

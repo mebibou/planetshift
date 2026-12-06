@@ -8,13 +8,13 @@ import { removalPaths } from './model';
 export const removals: LeverModule = {
   ...removalsSpec,
   hooks: {
-    world: ({ prepared, adoption }, { countries, years, shareAt, completeIndex }) => {
+    world: ({ prepared, adoption, shareOf }, { countries, years, completeIndex }) => {
       const paths = removalPaths(
         prepared.data.removals,
         adoption,
         countries.map((c) => ({ iso3: c.iso3, land: addLand(c.land, c.landChange) })),
         years,
-        shareAt,
+        shareOf,
       );
       return {
         extraEmissions: bandRecord((band) => uptakeAsEmissions(paths[band])),

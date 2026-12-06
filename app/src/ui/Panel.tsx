@@ -24,6 +24,7 @@ import type { PopulationData } from '../levers/population/data';
 import { IconTabs } from './IconTabs';
 import { MenuHead } from './MenuHead';
 import { Steady } from './Steady';
+import { HINT, LINK_BUTTON } from './classes';
 import { changedOptions } from '../controls/panelModel';
 import type { T } from '../i18n/i18n';
 import type { InAppLink } from '../app/inAppLink';
@@ -108,7 +109,8 @@ export interface SidePanelProps extends PanelProps {
 
 /**
  * The year every lever, the diet included, is fully in place: they ramp in linearly from the
- * current year to it. At the top of the panel, as it applies to all of them.
+ * current year to it. At the top of the panel, as it applies to all of them, except the levers a
+ * scenario gives their own timing, which a note counts and a button sets back to this year.
  */
 const Timing = ({ t, scenario, setScenario, currentYear }: SidePanelProps) => (
   <div className="timing" data-control="timing">
@@ -131,8 +133,29 @@ const Timing = ({ t, scenario, setScenario, currentYear }: SidePanelProps) => (
       }
       onChange={(rampEnd) => setScenario((s) => ({ ...s, rampEnd }))}
     />
+    <TimedNote t={t} scenario={scenario} setScenario={setScenario} />
   </div>
 );
+
+const TimedNote = ({
+  t,
+  scenario,
+  setScenario,
+}: Pick<PanelProps, 't' | 'scenario' | 'setScenario'>) => {
+  const count = Object.keys(scenario.timing ?? {}).length;
+  return count === 0 ? null : (
+    <>
+      <p className={HINT}>{t('controls.timed', { count })}</p>
+      <button
+        type="button"
+        className={LINK_BUTTON}
+        onClick={() => setScenario((s) => ({ ...s, timing: undefined }))}
+      >
+        {t('controls.timedReset')}
+      </button>
+    </>
+  );
+};
 
 const Cause = ({
   props,

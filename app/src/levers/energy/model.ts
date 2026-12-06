@@ -7,6 +7,8 @@ import { coChange, NO_CO_CHANGE, type CoYear, type KeepsNox } from './coemission
 import type { CoEmissions, CoSector, Sector, Sectors } from './data';
 import { NO_LEAKS, withLeaks, type LeaksOf } from '../fossilMethane/model';
 import { ENERGY_LEVERS, hasSectors, type DataCentres, type EnergyLever } from './data';
+import type { ShareOf } from '../types';
+import { adoptionIn } from '../define';
 export { ENERGY_LEVERS, hasSectors, type DataCentres, type EnergyLever };
 
 export type AviationNonCo2 = Departures['aviationNonCo2'];
@@ -143,12 +145,12 @@ export const energyPaths = (
   dataCentres: DataCentres,
   band: Band,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   aviation: AviationNonCo2,
   leaks: LeaksOf = NO_LEAKS,
 ): EnergyPaths =>
   hasSectors(sectors) && ENERGY_LEVERS.some((id) => adoption(id) > 0)
-    ? actingPaths(sectors, co, adoption, ssp, dataCentres, band, years, shareAt, aviation, leaks)
+    ? actingPaths(sectors, co, adoption, ssp, dataCentres, band, years, shareOf, aviation, leaks)
     : {
         co2: years.map(() => 0),
         co: years.map(() => ({ co2: {}, change: NO_CO_CHANGE })),
@@ -164,13 +166,12 @@ const actingPaths = (
   dataCentres: DataCentres,
   band: Band,
   years: readonly number[],
-  shareAt: (year: number) => number,
+  shareOf: ShareOf,
   aviation: AviationNonCo2,
   leaks: LeaksOf,
 ): EnergyPaths => {
   const ctx: YearContext = { sectors, ssp, dataCentres, band };
-  const full = energyAdoption(adoption, 1);
-  const adoptions = years.map((y) => energyAdoption((id) => full[id as EnergyLever], shareAt(y)));
+  const adoptions = years.map((y) => energyAdoption(adoptionIn(adoption, shareOf, y), 1));
   const bySource = years.map((y, i) => energyCo2BySource(ctx, y, adoptions[i] as EnergyAdoption));
   return {
     co2: bySource.map((s) => Object.values(s).reduce((total, v) => total + v, 0)),
