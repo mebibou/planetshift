@@ -1,6 +1,6 @@
 import { GROUP_CHOICES } from './groups';
 import { NET_GASES, type NetGas } from '../model/netZero';
-import { readKeys, readLevel, type GoalUi } from './goalState';
+import { readChosen, readKeys, readLevel, type GoalUi } from './goalState';
 import { LEVER_PAGE_IDS, type LeverPageId } from './leverPages';
 import { CAUSE_GASES, type CauseGas } from '../chart/series';
 import {
@@ -99,6 +99,7 @@ export const DEFAULT_UI: UiState = {
   goalLevel: '',
   locked: '',
   without: '',
+  chosen: '',
 };
 
 /** Query parameters the interface owns; everything else belongs to the model's state. */
@@ -124,6 +125,7 @@ const UI_KEYS = {
   goalLevel: 'glevel',
   locked: 'glock',
   without: 'gwithout',
+  chosen: 'gused',
 };
 const KEPT_KEYS = ['data'];
 const OWN_KEYS = [...Object.values(UI_KEYS), ...KEPT_KEYS];
@@ -159,6 +161,7 @@ export const parseUi = (query: string): UiState => {
     goalLevel: readLevel(p.get(UI_KEYS.goalLevel)),
     locked: readKeys(p.get(UI_KEYS.locked)),
     without: readKeys(p.get(UI_KEYS.without)),
+    chosen: readChosen(p.get(UI_KEYS.chosen)),
   };
 };
 

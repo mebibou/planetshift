@@ -3,13 +3,20 @@ import { dietMeta, withGroupShift, withShift } from '../controls/panelModel';
 import { ANIMAL_GROUPS } from '../data/types';
 import { formatPercent } from '../i18n/format';
 import type { T } from '../i18n/i18n';
-import type { Basis, Replacement, Scenario, Where } from '../model/api';
+import {
+  SHIFT_TIMING,
+  type Basis,
+  type Replacement,
+  type Scenario,
+  type Where,
+} from '../model/api';
 import { Group } from './Group';
 import { Info } from './Info';
 import { QuickPair } from './QuickPair';
 import { Segmented } from './Segmented';
 import { Slider } from './Slider';
 import { WorthPill } from './Worth';
+import { OwnYear } from './OwnYear';
 import { DietReading, GroupReading } from './Readings';
 import { HINT, LEVER, LEVER_FOOT, LINK_BUTTON, SUBFOLD, SUBFOLD_SUMMARY } from './classes';
 
@@ -126,6 +133,7 @@ export const DietGroup = (props: PanelProps) => {
         onChange={(v) => setScenario((s) => withShift(s, v / 100))}
       />
       <DietReading t={t} locale={locale} scenario={scenario} />
+      <OwnYear t={t} scenario={scenario} id={SHIFT_TIMING} />
       <Segmented<Basis>
         {...choice(t, 'basis', ['protein', 'kcal'] as const)}
         value={scenario.basis}

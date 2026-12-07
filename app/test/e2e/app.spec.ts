@@ -1136,14 +1136,15 @@ test('the causes are ordered by size and their groups by worth, and sliders neve
   expect(await order()).toEqual(before);
 });
 
-test('a scenario’s own lever timings are counted under the ramp, and the button clears them', async ({
+test('levers on their own years replace the shared year, and clearing the scenario brings it back', async ({
   page,
 }) => {
   await open(page, `${START}&ev=100&t.ev=2030-2045&t.shift=2040`);
   const timing = page.locator('[data-control="timing"]');
-  await expect(timing).toContainText('Levers on a timing of their own, set by the scenario: 2');
-  await timing.getByRole('button', { name: 'Use this year for every lever' }).click();
-  await expect(timing).not.toContainText('timing of their own');
+  await expect(timing).toContainText("Levers on a Goals scenario's own years");
+  await expect(page.locator('#rampEnd')).toHaveCount(0);
+  await timing.getByRole('button', { name: 'Clear the scenario', exact: true }).click();
+  await expect(page.locator('#rampEnd')).toBeVisible();
   await expect(page).not.toHaveURL(/t\.ev/);
   await expect(page).toHaveURL(/ev=100/);
 });
@@ -2335,6 +2336,15 @@ test('an (i) button at the right of a phone keeps its popover wide and inside th
   }
 });
 
+test('a goal met without any lever shows one card that says it is on track', async ({ page }) => {
+  await open(page, `${START}&panel=goals&glevel=3`);
+  const met = page.locator('.goal-met');
+  await expect(met).toContainText('On track without any lever');
+  await expect(met.locator('[data-chance]')).toHaveCount(0);
+  await expect(met).toContainText('in 2050');
+  await expect(page.locator('.goal-answer')).toHaveCount(0);
+});
+
 test('the Goals view finds three scenarios at the horizon, and one of them sets the levers', async ({
   page,
 }) => {
@@ -2371,6 +2381,16 @@ test('the Goals view finds three scenarios at the horizon, and one of them sets 
   await expect(use).toBeDisabled();
   await expect(page).toHaveURL(/t\.\w+=20\d\d/);
   expect(page.url()).not.toMatch(/[?&]fl=/);
+  await expect(page).toHaveURL(/gused=effort/);
   await page.locator('#panel-tab-levers').click();
   await expect(page).not.toHaveURL(/panel=goals/);
+  const chosen = page.locator('[data-note="chosen"]');
+  await expect(chosen).toContainText('From Goals: Lowest cost');
+  await expect(page.locator('[data-own-year]').first()).toBeAttached();
+  await expect(page.locator('#rampEnd')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear the scenario', exact: true }).click();
+  await expect(chosen).toHaveCount(0);
+  await expect(page.locator('#rampEnd')).toBeVisible();
+  await expect(page).not.toHaveURL(/gused/);
+  await expect(page.locator('[data-own-year]')).toHaveCount(0);
 });

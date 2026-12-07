@@ -11,6 +11,7 @@ import { Info } from './Info';
 import { QuickPair } from './QuickPair';
 import { Slider } from './Slider';
 import { WorthPill } from './Worth';
+import { OwnYear } from './OwnYear';
 import { WasteReading } from './Readings';
 import { HINT, HINT_TEXT, LEVER, LEVER_FOOT, LINK_BUTTON } from './classes';
 
@@ -67,6 +68,7 @@ const LeverSlider = ({
       {id === 'foodWaste' ? (
         <WasteReading t={t} locale={locale} adoption={adoptionOf(scenario.levers, id)} />
       ) : null}
+      <OwnYear t={t} scenario={scenario} id={id} />
     </div>
   );
 };

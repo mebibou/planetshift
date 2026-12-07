@@ -18,6 +18,15 @@ export const shareOf = (scenario: Scenario, id: string, currentYear: number) => 
   return (year: number): number => (year < start ? 0 : ramp(year, start, end));
 };
 
+/**
+ * The year the levers are in place as the panel shows it: the shared year, or while levers are on
+ * years of their own, the last of those, as the shared year is then hidden.
+ */
+export const panelYearOf = (scenario: Scenario): number => {
+  const own = Object.values(scenario.timing ?? {}).map((t) => t?.end ?? 0);
+  return own.length > 0 ? Math.max(...own) : scenario.rampEnd;
+};
+
 export const completeYearOf = (scenario: Scenario): number =>
   Math.max(scenario.rampEnd, ...Object.values(scenario.timing ?? {}).map((t) => t?.end ?? 0));
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHIFT_TIMING, type Scenario } from '../../src/model/api';
 import { BASE_SCENARIO } from '../../src/model/scenarios';
 import { decodeState, encodeState } from '../../src/model/state';
-import { completeYearOf, shareOf } from '../../src/model/timePath';
+import { completeYearOf, panelYearOf, shareOf } from '../../src/model/timePath';
 import { sum } from '../../src/model/util';
 import { DEFAULT_OPTIONS } from '../../src/model/options';
 import { CURRENT_YEAR, run } from '../levers';
@@ -42,6 +42,13 @@ describe('each lever’s own timing', () => {
     const b = shareOf(s, 'b', CURRENT_YEAR);
     expect([b(CURRENT_YEAR - 1), b(CURRENT_YEAR), b(BASE_SCENARIO.rampEnd)]).toEqual([0, 0, 1]);
     expect(completeYearOf({ ...s, timing: { a: { end: 2048 } } })).toBe(2048);
+  });
+  it('shows the last of the levers’ own years while they have some, else the shared year', () => {
+    const s = { ...BASE_SCENARIO, rampEnd: 2035 };
+    expect(panelYearOf(s)).toBe(2035);
+    expect(panelYearOf({ ...s, timing: { a: { end: 2030 }, b: { start: 2028, end: 2044 } } })).toBe(
+      2044,
+    );
   });
   it('changes nothing when every timing is the scenario’s ramp', () => {
     const end = { end: BASE_SCENARIO.rampEnd };

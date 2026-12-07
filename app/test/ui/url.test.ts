@@ -32,6 +32,7 @@ describe('url', () => {
       goalLevel: '',
       locked: '',
       without: '',
+      chosen: '',
     });
     expect(parseUi('?view=nope&gas=xx&causegas=co2e&waste=paper')).toEqual(DEFAULT_UI);
     expect(parseUi('?layer=waste&waste=plastic&chart=waste&wasteview=treatment')).toMatchObject({
@@ -65,7 +66,9 @@ describe('url', () => {
       without: 're',
     });
     expect(parseUi('?glevel=9')).toMatchObject({ goalLevel: '' });
-    const ui = parseUi('?panel=goals&glevel=1.7&glock=fl');
+    expect(parseUi('?gused=effort~1.8~2050~abc')).toMatchObject({ chosen: 'effort~1.8~2050~abc' });
+    expect(parseUi('?gused=nope~1.8~2050~abc')).toMatchObject({ chosen: '' });
+    const ui = parseUi('?panel=goals&glevel=1.7&glock=fl&gused=personal~1.7~2100~x1');
     expect(parseUi(buildQuery('', ui, ''))).toEqual(ui);
   });
 

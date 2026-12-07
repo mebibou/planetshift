@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { GOAL_LEVERS, goalOf, holdsOf, withHold } from '../../src/app/goalState';
+import {
+  chosenKey,
+  chosenOf,
+  GOAL_LEVERS,
+  goalOf,
+  holdsOf,
+  inScenario,
+  printOf,
+  withHold,
+} from '../../src/app/goalState';
+import { BASE_SCENARIO } from '../../src/model/scenarios';
 import { DEFAULT_UI } from '../../src/app/url';
 import { LEVERS } from '../../src/levers/registry';
 import { OPTIONS } from '../../src/model/options';
@@ -27,6 +37,46 @@ describe('the goal in the URL', () => {
 
   it('uses keys no lever or option uses', () => {
     const taken = new Set([...LEVERS.map((l) => l.key), ...OPTIONS.map((o) => o.key)]);
-    ['panel', 'glevel', 'glock', 'gwithout'].forEach((k) => expect(taken.has(k)).toBe(false));
+    ['panel', 'glevel', 'glock', 'gwithout', 'gused'].forEach((k) =>
+      expect(taken.has(k)).toBe(false),
+    );
+  });
+});
+
+describe('the Goals card in use', () => {
+  const used = {
+    ...BASE_SCENARIO,
+    shift: 0.4123,
+    levers: { electricCars: 0.31234, flyLess: 0 },
+    timing: { electricCars: { end: 2042 } },
+  };
+  const ui = { ...DEFAULT_UI, chosen: chosenKey('effort', { level: 1.8, year: 2050 }, used) };
+
+  it('stays in use while the scenario is the one it set, read back from a link too', () => {
+    const fromLink = { ...used, shift: 0.412, levers: { electricCars: 0.312 } };
+    expect(printOf(fromLink)).toBe(printOf(used));
+    expect(chosenOf(ui, fromLink)).toEqual({
+      kind: 'effort',
+      goal: { level: 1.8, year: 2050 },
+      print: printOf(used),
+    });
+  });
+
+  it('ends once a lever, its years or the shared year change', () => {
+    expect(chosenOf(ui, { ...used, levers: { electricCars: 0.5 } })).toBeNull();
+    expect(chosenOf(ui, { ...used, timing: undefined })).toBeNull();
+    expect(chosenOf(ui, { ...used, rampEnd: used.rampEnd + 1 })).toBeNull();
+    expect(chosenOf(DEFAULT_UI, used)).toBeNull();
+  });
+
+  it('is on while levers have years of their own, or the card set a scenario without any', () => {
+    expect(inScenario(DEFAULT_UI, BASE_SCENARIO)).toBe(false);
+    expect(inScenario(DEFAULT_UI, used)).toBe(true);
+    const none = {
+      ...DEFAULT_UI,
+      chosen: chosenKey('effort', { level: 2, year: 2050 }, BASE_SCENARIO),
+    };
+    expect(inScenario(none, BASE_SCENARIO)).toBe(true);
+    expect(inScenario(none, { ...BASE_SCENARIO, levers: { flyLess: 0.2 } })).toBe(false);
   });
 });
