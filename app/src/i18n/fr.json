@@ -548,7 +548,7 @@
     "scope": "Émissions agricoles (poisson sauvage seulement avec les intrants), CO₂ du défrichement tel qu'il varie, et CO₂ fossile que réduisent les leviers d'énergie. Le transport des aliments n'est pas compté.",
     "clipped": "Dans {count} pays, une baisse a atteint la part d'une culture ou du lait qui est transformée (en huile, sucre, beurre…) et s'y est arrêtée. Cette part baisse sur l'aliment transformé.",
     "byFamily": {
-      "title": "Réchauffement évité en {year}, par groupe de leviers",
+      "title": "Réchauffement évité en {year} par groupe de leviers",
       "note": "La part de chaque groupe est la moyenne de ce qu'il ajoute dans tous les ordres où les groupes pourraient être comptés, pour qu'aucun ne soit compté en premier. Un groupe qui agit sur plusieurs causes est partagé entre elles. Les parts s'additionnent au total. Sous un groupe partagé par aliment, chaque aliment a ce qu'il évite seul, plus une part du reste de celle du groupe selon sa taille.",
       "added": "{value} ajoutés",
       "diet": "Des aliments animaux aux végétaux"
@@ -786,7 +786,7 @@
   "impacts": {
     "title": "Ce que signifie le réchauffement",
     "intro": "Ce que le GIEC prévoit au réchauffement atteint vers {year}, en moyenne sur 20 ans. Entre les niveaux de réchauffement qu'une source a étudiés, les valeurs sont interpolées linéairement. Au-delà, la carte indique qu'elles n'ont pas été évaluées.",
-    "all": "Tous les impacts, par source",
+    "all": "Tous les impacts par source",
     "futures": "{without} sans les leviers → {with} avec eux",
     "futureSame": "{without} sans les leviers",
     "impact": "Impact",
@@ -816,11 +816,11 @@
     },
     "groups": {
       "wgi": {
-        "title": "Extrêmes, combien de fois plus souvent qu'en 1850–1900 (GIEC AR6, groupe I)",
+        "title": "Extrêmes : combien de fois plus souvent qu'en 1850–1900 (GIEC AR6 groupe I)",
         "range": "Fourchette du GIEC, 5–95 % des modèles"
       },
       "wgii": {
-        "title": "Espèces (GIEC AR6, groupe II)"
+        "title": "Espèces (GIEC AR6 groupe II)"
       },
       "sr15": {
         "title": "Écosystèmes et pêche (GIEC SR1.5)"
@@ -830,7 +830,7 @@
         "range": "Fourchette des modèles de l'étude"
       },
       "fire": {
-        "title": "Incendies (GIEC AR6, groupe II)"
+        "title": "Incendies (GIEC AR6 groupe II)"
       },
       "flood": {
         "title": "Crues des fleuves (Hirabayashi et al. 2021)",
@@ -849,12 +849,12 @@
         "short": "Chaleurs extrêmes d’une fois en 50 ans, fois plus fréquentes"
       },
       "rain10": {
-        "label": "Forte pluie sur un jour, une fois en 10 ans",
+        "label": "Forte pluie d'un jour une fois en 10 ans",
         "note": "Combien de fois plus souvent tombe la plus forte pluie sur un jour de 10 années typiques de 1850–1900 sur les terres. C'est la médiane des modèles CMIP6.",
         "short": "Fortes pluies sur un jour, fois plus fréquentes"
       },
       "drought10": {
-        "label": "Sécheresse agricole et écologique une fois en 10 ans, dans les régions qui s'assèchent",
+        "label": "Sécheresse agricole et écologique une fois en 10 ans dans les régions qui s'assèchent",
         "note": "Combien de fois plus souvent revient une sécheresse des sols vue une fois en 10 ans en 1850–1900 dans les régions qui s'assèchent. C'est la médiane des modèles CMIP6.",
         "short": "Sécheresses dans les régions qui s’assèchent, fois plus fréquentes"
       },
@@ -864,12 +864,12 @@
         "short": "Espèces terrestres à très haut risque d’extinction"
       },
       "coral": {
-        "label": "Récifs coralliens perdus, déclin supplémentaire",
+        "label": "Perte supplémentaire de récifs coralliens",
         "note": "Le déclin supplémentaire des récifs coralliens d'eau chaude. Le GIEC donne plus de 99 % à 2 °C, montré comme 99–100 %.",
         "short": "Récifs coralliens perdus"
       },
       "arctic": {
-        "label": "Étés à Arctique sans glace, sur 100",
+        "label": "Étés sur 100 avec un Arctique sans glace",
         "note": "Les étés où l'océan Arctique est libre de glace de mer : un par siècle à 1,5 °C, au moins un par décennie à 2 °C.",
         "short": "Étés sans glace en Arctique"
       },
@@ -899,7 +899,7 @@
         "short": "Personnes exposées à de fortes vagues de chaleur"
       },
       "burnedArea": {
-        "label": "Surface brûlée dans le monde, hausse due au seul changement climatique",
+        "label": "Hausse de la surface brûlée dans le monde due au seul changement climatique",
         "note": "Combien de terres brûlent en plus chaque année dans le monde du seul fait du changement climatique. Selon l'évaluation du GIEC (confiance moyenne), c'est environ 30–35 % de plus si le réchauffement reste sous 2 °C, et 50–70 % de plus vers 4 °C. L'usage des terres est laissé de côté. Les modèles qui ajoutent l'extension des terres agricoles prévoient une surface brûlée plus petite. Le GIEC donne une fourchette, pas de valeur centrale. La carte affiche la valeur pour « sous 2 °C » à 2 °C.",
         "short": "Plus de surface brûlée"
       },
@@ -1025,8 +1025,8 @@
     "causes": "{cause} : réchauffement en {year} sans les leviers",
     "together": "Variation du réchauffement en {year} avec tous les leviers de cette page en entier",
     "ranking": "Chaque levier seul : variation du réchauffement en {year}",
-    "levers": "Les leviers, par groupe",
-    "groupTotal": "Tout le groupe, appliqué en entier",
+    "levers": "Leviers par groupe",
+    "groupTotal": "Tous les leviers du groupe en entier",
     "barTogether": "Ensemble",
     "combined": "Ensemble, les chiffres ne s'additionnent pas simplement : plusieurs leviers agissent sur les mêmes émissions.",
     "worth": "Variation du réchauffement : {v2050} en 2050, {v2100} en 2100.",

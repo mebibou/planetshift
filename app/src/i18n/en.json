@@ -544,7 +544,7 @@
     "scope": "Farm emissions (wild fish only with inputs), the CO₂ of forest clearing as it changes, and the fossil CO₂ the energy levers cut. Food transport is left out.",
     "clipped": "In {count} countries a cut reached the part of a crop or milk that is processed (into oil, sugar, butter…) and was stopped there. That part is cut on the processed food instead.",
     "byFamily": {
-      "title": "Warming avoided in {year}, by lever group",
+      "title": "Warming avoided in {year} by lever group",
       "note": "Each group's part is the mean of what it adds over every order the groups could be counted in, so no group is counted first. A group acting on several causes is split between them. The parts add up to the total. Under a group split by food, each food has what it avoids on its own, plus a share of the rest of the group's part by its size.",
       "added": "{value} added",
       "diet": "Animal foods to plants"
@@ -782,7 +782,7 @@
   "impacts": {
     "title": "What the warming means",
     "intro": "What the IPCC projects at the warming reached around {year}, averaged over 20 years. Between the levels of warming a source studied, values are interpolated linearly. Beyond them, the card says they were not assessed.",
-    "all": "All impacts, by source",
+    "all": "All impacts by source",
     "futures": "{without} without the levers → {with} with them",
     "futureSame": "{without} without the levers",
     "impact": "Impact",
@@ -812,7 +812,7 @@
     },
     "groups": {
       "wgi": {
-        "title": "Extremes, times as often as in 1850–1900 (IPCC AR6 WGI)",
+        "title": "Extremes: how many times more often than in 1850–1900 (IPCC AR6 WGI)",
         "range": "IPCC range, 5–95% of the models"
       },
       "wgii": {
@@ -850,7 +850,7 @@
         "short": "Heavy 1-day rain, times as often"
       },
       "drought10": {
-        "label": "Farm and ecological drought once in 10 years, in drying regions",
+        "label": "Once-in-10-year farm and ecological drought in drying regions",
         "note": "How many times as often a soil-moisture drought seen once in 10 years in 1850–1900 comes in the regions that are drying. This is the median of the CMIP6 models.",
         "short": "Droughts in drying regions, times as often"
       },
@@ -860,12 +860,12 @@
         "short": "Land species at very high risk of extinction"
       },
       "coral": {
-        "label": "Coral reefs lost, further decline",
+        "label": "Further loss of coral reefs",
         "note": "The further decline of warm-water coral reefs. The IPCC gives more than 99% at 2 °C, shown as 99–100%.",
         "short": "Coral reefs lost"
       },
       "arctic": {
-        "label": "Summers with an ice-free Arctic, out of 100",
+        "label": "Ice-free Arctic summers out of 100",
         "note": "Summers when the Arctic Ocean is free of sea ice: one a century at 1.5 °C, at least one a decade at 2 °C.",
         "short": "Ice-free Arctic summers"
       },
@@ -895,7 +895,7 @@
         "short": "People exposed to severe heatwaves"
       },
       "burnedArea": {
-        "label": "Area burned worldwide, increase from climate change alone",
+        "label": "Increase in area burned worldwide from climate change alone",
         "note": "How much more land burns each year worldwide from climate change alone, as the IPCC assessed it (medium confidence): about 30–35% more if the warming stays below 2 °C, 50–70% more at about 4 °C. Land use is left out. Models that add the spread of farmland project a smaller area burned. The IPCC gives a range, not a central value. The card shows the value for below 2 °C at 2 °C.",
         "short": "More area burned"
       },
@@ -1021,8 +1021,8 @@
     "causes": "{cause}: warming by {year} without the levers",
     "together": "Change in warming by {year} with every lever on this page in full",
     "ranking": "Each lever on its own: change in warming by {year}",
-    "levers": "The levers, by group",
-    "groupTotal": "The whole group, in full",
+    "levers": "Levers by group",
+    "groupTotal": "Every lever of the group in full",
     "barTogether": "All together",
     "combined": "Used together, the figures do not simply add up, as several levers act on the same emissions.",
     "worth": "Change in warming: {v2050} by 2050, {v2100} by 2100.",

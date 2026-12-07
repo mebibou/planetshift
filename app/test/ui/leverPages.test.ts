@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  fullOf,
   LEVER_PAGE_IDS,
   leverPagePath,
   pageGroups,
@@ -83,5 +84,22 @@ describe("a lever group's page", () => {
     expect(leverPagePath('farming', 'en')).toBe('levers/farming/');
     expect(leverPagePath('farming', 'fr')).toBe('fr/levers/farming/');
     expect(leverPagePath('fossil-fuels', 'en')).toBe('levers/fossil-fuels/');
+  });
+
+  it("reads each lever alone and in full, the diet's foods with the whole shift", () => {
+    const s = {
+      ...BASE_SCENARIO,
+      rampEnd: 2040,
+      where: 'highIncome' as const,
+      levers: { fl: 0.5 },
+    };
+    expect(fullOf('electricCars', s)).toMatchObject({
+      rampEnd: 2040,
+      where: 'highIncome',
+      levers: { electricCars: 1 },
+    });
+    expect(fullOf('electricCars', s).levers).not.toHaveProperty('fl');
+    expect(fullOf('pigMeat', s)).toEqual(fullOf('diet', s));
+    expect(fullOf('diet', s).shift).toBe(1);
   });
 });

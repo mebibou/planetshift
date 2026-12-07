@@ -1,8 +1,8 @@
 import type { Lang } from '../i18n/i18n';
-import type { ModuleCause } from '../data/types';
 import { DIET_CAUSE, PANEL_CAUSES, PANEL_MODULES } from '../levers/registry';
 import type { Scenario } from '../model/api';
-import { DIET_GROUP, withGroupsAt } from '../controls/adoption';
+import { DIET_GROUP, withGroupsAt, withLever } from '../controls/adoption';
+import { ANIMAL_GROUPS, type ModuleCause } from '../data/types';
 import PAGES from './pages.json';
 import { PANEL_GROUPS } from './panelOrder';
 import { alone, worthJobs, type WorthJob } from './worth';
@@ -56,3 +56,9 @@ export const pageJobs = (id: LeverPageId, s: Scenario): WorthJob[] => {
 
 /** A lever group's page path in a language. */
 export const leverPagePath = (id: LeverPageId, lang: Lang): string => pagePath('levers', lang, id);
+
+const DIET_IDS: readonly string[] = [DIET_GROUP, ...ANIMAL_GROUPS];
+
+/** A row's lever alone and in full, as the page's figure runs it: the diet for the diet's foods. */
+export const fullOf = (id: string, s: Scenario): Scenario =>
+  DIET_IDS.includes(id) ? withGroupsAt(alone(s), [DIET_GROUP], 1) : withLever(alone(s), id, 1);
