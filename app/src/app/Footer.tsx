@@ -62,7 +62,7 @@ const Brand = ({ t }: { t: T }) => (
       <PlanetMark />
       Planetshift
     </p>
-    <p className="m-0 max-w-[32ch] text-muted">{t('header.tagline')}</p>
+    <p className="m-0 text-muted">{t('header.tagline')}</p>
   </div>
 );
 

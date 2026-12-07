@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import type { AppState, ViewContext } from '../app/context';
 import { SITE_ROOT } from '../app/entry';
 import { inAppLink } from '../app/inAppLink';
@@ -6,6 +14,7 @@ import { SEED_ID, seedJson, seedKey, withSeed, type LeverSeed } from '../app/lev
 import {
   ALL_JOB,
   causeOfPage,
+  fullOf,
   pageGroups,
   pageJobs,
   pagePath,
@@ -17,14 +26,16 @@ import type { Horizon, View } from '../app/url';
 import type { Worth, WorthId } from '../app/worth';
 import { DIET_GROUP, withGroupsAt } from '../controls/adoption';
 import { worthText } from '../controls/panelModel';
-import { ANIMAL_GROUPS, type ModelData } from '../data/types';
+import { readingsOf } from '../controls/readings';
+import { ANIMAL_GROUPS, type AnimalGroup, type ModelData } from '../data/types';
 import { formatTemperature } from '../i18n/format';
 import { PANEL_MODULES } from '../levers/registry';
-import type { Scenario } from '../model/api';
+import { SHIFT_TIMING, type Scenario } from '../model/api';
 import { BASE_SCENARIO } from '../model/scenarios';
 import { Bar } from '../ui/Bar';
 import { CARD } from '../ui/classes';
 import { HorizonSwitch } from '../ui/HorizonSwitch';
+import { AnyReading, GroupReading, ReadingsContext } from '../ui/Readings';
 import { useViewWorth } from '../ui/Worth';
 
 interface Row {
@@ -133,7 +144,35 @@ const Figure = ({ f, row }: { f: Figures; row: Row }) => {
   );
 };
 
-const LeverRow = ({ f, row, ranked }: { f: Figures; row: Row; ranked?: boolean }) => (
+const ANIMALS: readonly string[] = ANIMAL_GROUPS;
+
+/** What a row's lever in full means per person, for the levers that have a reading. */
+const FullReading = ({ ctx, id, state }: { ctx: ViewContext; id: string; state: AppState }) => {
+  const scenario = fullOf(id, state.scenario);
+  return ANIMALS.includes(id) ? (
+    <GroupReading t={ctx.t} locale={ctx.locale} scenario={scenario} group={id as AnimalGroup} />
+  ) : (
+    <AnyReading
+      t={ctx.t}
+      locale={ctx.locale}
+      scenario={scenario}
+      ssp={state.options.ssp}
+      id={id === DIET_GROUP ? SHIFT_TIMING : id}
+    />
+  );
+};
+
+const LeverRow = ({
+  f,
+  row,
+  ranked,
+  reading,
+}: {
+  f: Figures;
+  row: Row;
+  ranked?: boolean;
+  reading?: ReactNode;
+}) => (
   <li
     className={`lever-page-lever grid gap-y-1 py-2.5 ${ranked ? 'items-center gap-x-4 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]' : ''}`}
     data-lever={row.id}
@@ -149,6 +188,7 @@ const LeverRow = ({ f, row, ranked }: { f: Figures; row: Row; ranked?: boolean }
     {!ranked && row.description && (
       <p className="m-0 text-[0.85rem] text-muted">{row.description}</p>
     )}
+    {reading}
     <Figure f={f} row={row} />
   </li>
 );
@@ -282,6 +322,7 @@ const LeverPage = (props: LeverPageProps) => {
   const colour = f.colour;
   const setHorizon = (h: Horizon) => ctx.setUi((u) => ({ ...u, horizon: h }));
   const figuresRef = useRef<HTMLDivElement>(null);
+  const readings = useMemo(() => readingsOf(data), [data]);
   const scrolledPast = useScrolledPast(figuresRef);
   const causeValue = formatTemperature(
     locale,
@@ -299,106 +340,114 @@ const LeverPage = (props: LeverPageProps) => {
     </a>
   );
   return (
-    <article
-      className="lever-page mx-auto grid max-w-[1100px] gap-8"
-      data-topic={topic}
-      data-complete={complete ? '' : undefined}
-    >
-      <header className="grid items-end gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <div>
-          <p className="m-0 mb-2 text-[0.8rem] font-bold tracking-[0.08em] text-accent uppercase">
-            {causeName}
-          </p>
-          <h1 className="m-0 text-[length:clamp(1.7rem,4vw,2.6rem)] leading-[1.1] font-black">
-            {t(`leverPages.${topic}.title`)}
-          </h1>
-          <p className="m-0 mt-4 max-w-[62ch] text-[1.08rem] leading-relaxed">
-            {t(`leverPages.${topic}.lede`)}
-          </p>
-          <p className="m-0 mt-5">{tryAll}</p>
-        </div>
-        <div className={`${CARD} lever-page-figures grid gap-5 p-5`} ref={figuresRef}>
-          <div className="border-0 border-b border-solid border-rule pb-3">
-            <HorizonSwitch t={t} horizon={horizon} setHorizon={setHorizon} />
+    <ReadingsContext.Provider value={readings}>
+      <article
+        className="lever-page mx-auto grid max-w-[1100px] gap-8"
+        data-topic={topic}
+        data-complete={complete ? '' : undefined}
+      >
+        <header className="grid items-end gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div>
+            <p className="m-0 mb-2 text-[0.8rem] font-bold tracking-[0.08em] text-accent uppercase">
+              {causeName}
+            </p>
+            <h1 className="m-0 text-[length:clamp(1.7rem,4vw,2.6rem)] leading-[1.1] font-black">
+              {t(`leverPages.${topic}.title`)}
+            </h1>
+            <p className="m-0 mt-4 text-[1.08rem] leading-relaxed">
+              {t(`leverPages.${topic}.lede`)}
+            </p>
+            <p className="m-0 mt-5">{tryAll}</p>
           </div>
-          <dl className="m-0 grid gap-5">
-            <Stat
-              label={t('leverPages.causes', { cause: causeName, year: horizon })}
-              value={causeValue}
-              accent={colour}
-            />
-            <Stat
-              label={t('leverPages.together', { year: horizon })}
-              value={togetherValue}
-              accent="var(--accent)"
-            />
-          </dl>
-        </div>
-      </header>
-      <StickyFigures
-        ctx={ctx}
-        horizon={horizon}
-        setHorizon={setHorizon}
-        figures={barFigures}
-        shown={scrolledPast}
-      />
-
-      <section className={`${CARD} p-5`} aria-labelledby="lever-ranking">
-        <h2 id="lever-ranking" className={H2}>
-          {t('leverPages.ranking', { year: horizon })}
-        </h2>
-        <p className="m-0 mt-2 max-w-[80ch] text-[0.88rem] text-muted">
-          {t('worth.legend', { year: horizon })} {t('leverPages.combined')}
-        </p>
-        <ol className="lever-ranking m-0 mt-2 list-none divide-y divide-rule p-0">
-          {ranked.map((r) => (
-            <LeverRow key={r.id} f={f} row={r} ranked />
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="lever-groups">
-        <h2 id="lever-groups" className={`${H2} mb-4`}>
-          {t('leverPages.levers')}
-        </h2>
-        <div className="grid items-start gap-5 lg:grid-cols-2">
-          {groups.map((g) => (
-            <section key={g.id} className={`${CARD} lever-page-group p-5`} data-group={g.id}>
-              <h3 className="m-0 text-[1.1rem] font-bold">{g.title}</h3>
-              {g.description && (
-                <p className="m-0 mt-1.5 text-[0.9rem] text-muted">{g.description}</p>
-              )}
-              <div
-                className="mt-3 rounded-md px-3 py-2"
-                style={{ background: `color-mix(in srgb, ${colour} 14%, var(--surface))` }}
-              >
-                <p className="m-0 mb-1 text-[0.8rem] font-bold">{t('leverPages.groupTotal')}</p>
-                <Figure f={f} row={g} />
-              </div>
-              <ul className="m-0 mt-2 list-none divide-y divide-rule p-0">
-                {g.rows.map((r) => (
-                  <LeverRow key={r.id} f={f} row={r} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </section>
-
-      <footer className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        {tryAll}
-        <a {...viewLink(ctx, state, 'methodology', pagePath('methodology', lang))}>
-          {t('leverPages.methodology')}
-        </a>
-      </footer>
-      {complete && (
-        <script
-          type="application/json"
-          id={SEED_ID}
-          dangerouslySetInnerHTML={{ __html: seedJson(own) }}
+          <div className={`${CARD} lever-page-figures grid gap-5 p-5`} ref={figuresRef}>
+            <div className="border-0 border-b border-solid border-rule pb-3">
+              <HorizonSwitch t={t} horizon={horizon} setHorizon={setHorizon} />
+            </div>
+            <dl className="m-0 grid gap-5">
+              <Stat
+                label={t('leverPages.causes', { cause: causeName, year: horizon })}
+                value={causeValue}
+                accent={colour}
+              />
+              <Stat
+                label={t('leverPages.together', { year: horizon })}
+                value={togetherValue}
+                accent="var(--accent)"
+              />
+            </dl>
+          </div>
+        </header>
+        <StickyFigures
+          ctx={ctx}
+          horizon={horizon}
+          setHorizon={setHorizon}
+          figures={barFigures}
+          shown={scrolledPast}
         />
-      )}
-    </article>
+
+        <section className={`${CARD} p-5`} aria-labelledby="lever-ranking">
+          <h2 id="lever-ranking" className={H2}>
+            {t('leverPages.ranking', { year: horizon })}
+          </h2>
+          <p className="m-0 mt-2 text-[0.88rem] text-muted">
+            {t('worth.legend', { year: horizon })} {t('leverPages.combined')}
+          </p>
+          <ol className="lever-ranking m-0 mt-2 list-none divide-y divide-rule p-0">
+            {ranked.map((r) => (
+              <LeverRow key={r.id} f={f} row={r} ranked />
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="lever-groups">
+          <h2 id="lever-groups" className={`${H2} mb-4`}>
+            {t('leverPages.levers')}
+          </h2>
+          <div className="grid items-start gap-5 lg:grid-cols-2">
+            {groups.map((g) => (
+              <section key={g.id} className={`${CARD} lever-page-group p-5`} data-group={g.id}>
+                <h3 className="m-0 text-[1.1rem] font-bold">{g.title}</h3>
+                {g.description && (
+                  <p className="m-0 mt-1.5 text-[0.9rem] text-muted">{g.description}</p>
+                )}
+                {g.id === DIET_GROUP && <FullReading ctx={ctx} id={g.id} state={state} />}
+                <div
+                  className="mt-3 rounded-md px-3 py-2"
+                  style={{ background: `color-mix(in srgb, ${colour} 14%, var(--surface))` }}
+                >
+                  <p className="m-0 mb-1 text-[0.8rem] font-bold">{t('leverPages.groupTotal')}</p>
+                  <Figure f={f} row={g} />
+                </div>
+                <ul className="m-0 mt-2 list-none divide-y divide-rule p-0">
+                  {g.rows.map((r) => (
+                    <LeverRow
+                      key={r.id}
+                      f={f}
+                      row={r}
+                      reading={<FullReading ctx={ctx} id={r.id} state={state} />}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <footer className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {tryAll}
+          <a {...viewLink(ctx, state, 'methodology', pagePath('methodology', lang))}>
+            {t('leverPages.methodology')}
+          </a>
+        </footer>
+        {complete && (
+          <script
+            type="application/json"
+            id={SEED_ID}
+            dangerouslySetInnerHTML={{ __html: seedJson(own) }}
+          />
+        )}
+      </article>
+    </ReadingsContext.Provider>
   );
 };
 

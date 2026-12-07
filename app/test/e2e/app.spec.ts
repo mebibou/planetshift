@@ -1889,6 +1889,12 @@ test('the farming page shows what each lever is worth and opens Explore with the
     page.locator('.lever-page-group[data-group="practices"] [data-lever="feedAdditives"]'),
   ).toBeVisible();
   await expect(page.locator('.lever-ranking [data-lever="feedAdditives"]')).toBeVisible();
+  await expect(
+    page.locator('.lever-page-group[data-group="diet"] [data-lever="dairy"] [data-reading]'),
+  ).toContainText(/kg less a person a year/);
+  await expect(
+    page.locator('.lever-page-group [data-lever="foodWaste"] [data-reading]'),
+  ).toContainText(/kg less food wasted/);
   await page.locator('label[for="horizon-2100"]').click();
   await expect(page.locator('#lever-ranking')).toContainText('2100');
   await page
