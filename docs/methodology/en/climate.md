@@ -336,6 +336,16 @@ The chart's observed line is the Copernicus Marine Service's global mean surface
 
 In SSP2-4.5, every lever in full raises the 2100 pH from 7.94 to 8.06, near where it was in 2024 (8.03). Electric cars alone raise it by 0.012, and renewable electricity by 0.034. The full diet shift raises it by 0.011, through the forest that is no longer cleared and the warming it avoids. The pH's range comes from the CO₂'s range across the members: each end of the pH's range comes from the opposite end of the CO₂'s range.
 
+## Net zero
+
+The summary and the Emissions tab give the year the world's net emissions reach zero, without and with the levers: for all greenhouse gases together, weighted by GWP100, and for CO₂ alone. CO₂ has a year of its own because it builds up in the air: limiting warming needs net CO₂ to reach at least zero, with strong cuts in the other gases (AR6 WG1, SPM D.1). Methane and N₂O do not reach zero in any scenario, and their warming depends on how fast they are emitted, so they have no year of their own. The net-zero year is the first year from which net emissions stay at or below zero until 2100. A dip below zero that comes back up does not count.
+
+These are the emissions FaIR runs. Each scenario's world emissions are RCMIP's. They are joined to the calibration's history up to 2022: fossil and industrial CO₂, CO₂ from land use, methane, N₂O, and the fluorinated gases that net-zero pledges count. Those are the Kyoto basket's HFCs, PFCs, SF₆ and NF₃. The CFCs and HCFCs of the Montreal Protocol are left out. Methane counts 27 times CO₂ and N₂O 273 times, as in the rest of the app. The fluorinated gases use their own AR6 GWP100 (WG1 Table 7.SM.7). With the default baseline, the farm emissions that population adds are included (see [Options](#method-options)). The levers then change each gas from the current year, carbon removal included. So in the year the levers are fully in place, emissions fall by the amount the summary says they avoid.
+
+On SSP1-2.6, net CO₂ reaches zero in 2076 without the levers. AR6 puts it around 2070 (Synthesis Report, Box SPM.1). On SSP2-4.5 and SSP3-7.0, net CO₂ does not reach zero by 2100. Net greenhouse gases do not reach zero by 2100 in any of the three scenarios. On SSP2-4.5, with the diet shift at half and every energy, industry, methane, HFC, deforestation, landfill and direct air capture lever in full, net CO₂ reaches zero in 2055 and all greenhouse gases in 2091.
+
+Some options change the baseline's warming without changing these emissions: the permafrost's release, the data centres' electricity beyond the SSP, and a number of people on Earth set in Options. That number scales every emission outside farming. The net-zero years leave them out. The summary says so when one of them is on.
+
 ## Where Planetshift departs from FaIR
 
 Everything on this page and on the levers' pages is FaIR's arithmetic with its calibrated ensemble, except in a few places. There, Planetshift adds what FaIR leaves out, or replaces one of FaIR's coefficients with the literature's.
@@ -392,8 +402,8 @@ Without the shipping rule, the baseline is 0.037 °C cooler in 2024 and 0.069 °
 - Grinsted, A. and Christensen, J. H. (2021). The transient sensitivity of sea level rise. *Ocean Science* 17, 181–186: [doi:10.5194/os-17-181-2021](https://doi.org/10.5194/os-17-181-2021).
 - HadCRUT5 v5.2.0.0, Met Office Hadley Centre and Climatic Research Unit: [metoffice.gov.uk/hadobs/hadcrut5](https://www.metoffice.gov.uk/hadobs/hadcrut5/). Licence: Open Government Licence v3.
 - Berkeley Earth Land + Ocean, global annual summary: [berkeleyearth.org/data](https://berkeleyearth.org/data/), described in [doi:10.5194/essd-12-3469-2020](https://doi.org/10.5194/essd-12-3469-2020). Licence: CC BY-NC 4.0, non-commercial use only.
-- IPCC AR6 WG1 Summary for Policymakers, A.1.3 and Figure SPM.2 (natural drivers −0.1 to +0.1 °C over 2010–2019): [doi:10.1017/9781009157896.001](https://doi.org/10.1017/9781009157896.001).
-- IPCC (2023). *Climate Change 2023: Synthesis Report*, Summary for Policymakers, footnote 28 (warming levels as 20-year averages): [doi:10.59327/IPCC/AR6-9789291691647.001](https://doi.org/10.59327/IPCC/AR6-9789291691647.001).
+- IPCC AR6 WG1 Summary for Policymakers, A.1.3 and Figure SPM.2 (natural drivers −0.1 to +0.1 °C over 2010–2019) and D.1 (net-zero CO₂ to limit warming): [doi:10.1017/9781009157896.001](https://doi.org/10.1017/9781009157896.001).
+- IPCC (2023). *Climate Change 2023: Synthesis Report*, Summary for Policymakers, footnote 28 (warming levels as 20-year averages) and Box SPM.1 (when SSP1-2.6 reaches net-zero CO₂): [doi:10.59327/IPCC/AR6-9789291691647.001](https://doi.org/10.59327/IPCC/AR6-9789291691647.001).
 - Forster, P. M. et al. (2026). Indicators of Global Climate Change 2025. *Earth System Science Data* 18, 3889 (human-induced warming in 2025, remaining carbon budgets): [doi:10.5194/essd-18-3889-2026](https://doi.org/10.5194/essd-18-3889-2026).
 - Forster, P. M. et al. (2025). Indicators of Global Climate Change 2024. *Earth System Science Data* 17, 2641–2680: [doi:10.5194/essd-17-2641-2025](https://doi.org/10.5194/essd-17-2641-2025).
 - World Meteorological Organization, global temperature releases for 2024 (January 2025) and 2025 (14 January 2026): [wmo.int](https://wmo.int).

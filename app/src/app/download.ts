@@ -1,4 +1,5 @@
 import type { SeaLevelBand } from '../model/seaLevel';
+import { emissionsPaths, NET_GASES } from '../model/netZero';
 import {
   FOSSIL_SECTORS,
   GASES,
@@ -8,6 +9,7 @@ import {
   type ModelData,
   type Series,
   type Ssp,
+  type WorldEmissions,
 } from '../data/types';
 import { oceanPlasticTotal, wasteBars } from '../chart/wasteBars';
 import { populationPath } from '../chart/populationArea';
@@ -414,6 +416,35 @@ export const wasteRows = (result: ScenarioResult, waste: WasteFiles = {}): Table
   };
 };
 
+/**
+ * The world's net emissions each year from the SSP's first year, Gt a year: every greenhouse gas
+ * as CO₂e and CO₂, without the levers and, from this year, with them.
+ */
+export const emissionsRows = (result: ScenarioResult, world: WorldEmissions | undefined): Table => {
+  const net = result.worldNet;
+  const gt = (v: number | null | undefined) => (v === null || v === undefined ? null : v / 1e12);
+  const [co2e, co2] =
+    world && net ? NET_GASES.map((g) => emissionsPaths(world, net, result.years, g)) : [];
+  return co2 && co2e
+    ? {
+        header: [
+          'year',
+          'net_co2e_without_levers_gt',
+          'net_co2e_with_levers_gt',
+          'net_co2_without_levers_gt',
+          'net_co2_with_levers_gt',
+        ],
+        rows: co2.years.map((year, i) => [
+          year,
+          gt(co2e.baseline[i]),
+          gt(co2e.scenario[i]),
+          gt(co2.baseline[i]),
+          gt(co2.scenario[i]),
+        ]),
+      }
+    : null;
+};
+
 /** Each tab's table from a run; the causes' table is read from the data alone. */
 const RUN_TABLES: Record<
   Exclude<ChartTab, 'cause'>,
@@ -421,6 +452,7 @@ const RUN_TABLES: Record<
 > = {
   temperature: (r, i) => temperatureRows(r, i.climate.naturalOnly, i.currentYear),
   avoided: (r, i) => avoidedRows(r, i.currentYear),
+  emissions: (r, i) => emissionsRows(r, i.climate.worldEmissions?.[i.options.ssp]),
   sealevel: (r, i) => seaLevelRows(r, i.currentYear, i.climate.seaLevel?.observed),
   ocean: (r, i) => oceanRows(r, i.currentYear, i.climate.oceanPhObserved),
   waste: (r, i) => wasteRows(r, i.waste),

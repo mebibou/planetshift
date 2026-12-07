@@ -4,6 +4,8 @@ import { milestones } from '../app/milestones';
 import {
   GAS_STAT,
   LIVE_DELAY_MS,
+  netZeroLines,
+  netZeroNote,
   parisLines,
   summaryNote,
   summaryStats,
@@ -16,6 +18,7 @@ import type { T } from '../i18n/i18n';
 import { familyLabel, foodLabel } from '../levers/registry';
 import type { Mammals, Species } from '../data/types';
 import type { Options, ScenarioResult } from '../model/api';
+import type { WorldNet } from '../model/netZero';
 import { MenuHead } from './MenuHead';
 
 export interface SummaryProps {
@@ -208,6 +211,22 @@ const Stats = ({ t, completeYear, stats }: { t: T; completeYear: number; stats: 
   );
 };
 
+/** When the world's net emissions reach zero, without and with the levers. */
+const NetZero = ({ t, net, end }: { t: T; net: WorldNet; end: number }) => {
+  const note = netZeroNote(net, t);
+  return (
+    <div className="net-zero-summary mt-4 border-t border-rule pt-3">
+      <h3 className={TITLE}>{t('netZero.title')}</h3>
+      <ul className="net-zero-list m-0 grid gap-1 py-0 pr-0 pl-[1.1em] text-[0.82rem]">
+        {netZeroLines(net, end, t).map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      {note && <p className={`net-zero-note m-0 mt-1.5 ${DETAIL}`}>{note}</p>}
+    </div>
+  );
+};
+
 /** The figures, the Paris Agreement's levels, the breakdown and the note, from a result. */
 const Body = (props: Shown) => {
   const {
@@ -247,6 +266,7 @@ const Body = (props: Shown) => {
           ))}
         </ul>
       </div>
+      {result.worldNet && <NetZero t={t} net={result.worldNet} end={result.years.at(-1) ?? 2100} />}
       <Breakdown {...props} />
       <p className="summary-note m-0 mt-3 text-[0.8rem] text-muted">{summaryNote(t, result)}</p>
     </>

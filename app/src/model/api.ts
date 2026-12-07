@@ -22,6 +22,7 @@ import type {
 import type { Family } from '../levers/registry';
 import { unpackFoods, type CountryFoods, type PackedFoods } from './foodEmissions';
 import type { SeaLevel2100, SeaLevelPaths } from './seaLevel';
+import type { WorldNet } from './netZero';
 
 export type { Family, LeverId } from '../levers/registry';
 export { DEFAULT_OPTIONS } from './options';
@@ -196,6 +197,8 @@ export interface ScenarioResult {
   };
   /** The sea-level rise each year to 2100 without and with the levers, m; absent without the data. */
   seaLevel?: SeaLevelPaths;
+  /** The world's net emissions on `years` without and with the levers; null without the data. */
+  worldNet: WorldNet | null;
   /** The surface ocean's pH each year to 2100 without and with the levers; absent without the data. */
   ocean?: SeaLevelPaths;
   summary: Summary;

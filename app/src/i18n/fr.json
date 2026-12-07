@@ -428,6 +428,24 @@
     "value": "{value}",
     "caption": "Le pH de l'océan en surface, d'après le CO₂ de l'air selon FaIR et la chimie de l'eau de mer. Un pH plus bas est un océan plus acide. Seul le CO₂ que les leviers évitent change le pH. Le méthane et la pollution de l'air non. La courbe observée est la moyenne mondiale du service Copernicus Marine depuis 1985 (Generated using E.U. Copernicus Marine Service Information; doi:10.48670/moi-00224)."
   },
+  "emissionsChart": {
+    "title": "Émissions nettes",
+    "label": "Les émissions nettes du monde jusqu'en {year}, sans et avec les leviers, et l'année où chacune atteint zéro",
+    "unit": {
+      "co2": "Gt de CO₂ par an",
+      "co2e": "Gt de CO₂e par an"
+    },
+    "value": "{value} Gt",
+    "gas": "Gaz",
+    "gases": {
+      "co2": "CO₂",
+      "co2e": "Tous les gaz à effet de serre"
+    },
+    "caption": {
+      "co2": "Le CO₂ net du monde chaque année, venant des énergies fossiles, de l'industrie et de l'usage des terres, retrait de carbone déduit. C'est celui du scénario, tel que FaIR le fait tourner, sans les leviers et avec. Un point marque l'année où les émissions nettes atteignent zéro et y restent.",
+      "co2e": "Les émissions nettes de gaz à effet de serre du monde chaque année, en CO₂e au PRG à 100 ans : le CO₂, le méthane, le N₂O et les gaz fluorés que comptent les engagements de zéro net, retrait de carbone déduit. Ce sont celles du scénario, telles que FaIR les fait tourner, sans les leviers et avec. Un point marque l'année où les émissions nettes atteignent zéro et y restent."
+    }
+  },
   "seaLevelChart": {
     "title": "Hausse du niveau de la mer",
     "label": "Hausse du niveau de la mer jusqu'en {year} : observée, modélisée, et modélisée avec les leviers, avec leurs fourchettes probables",
@@ -625,6 +643,7 @@
       "temperature": "Température mondiale",
       "avoided": "Réchauffement évité",
       "cause": "Causes du réchauffement",
+      "emissions": "Émissions",
       "sealevel": "Niveau de la mer",
       "ocean": "pH de l'océan",
       "waste": "Déchets"
@@ -681,6 +700,24 @@
     "below": "sous {level} même sans les leviers",
     "peak": "Pic de réchauffement avec les leviers : {value} en {year}.",
     "peakRising": "Avec les leviers, le réchauffement monte encore en {year} : {value}."
+  },
+  "netZero": {
+    "title": "Zéro net",
+    "co2": "CO₂",
+    "co2e": "Tous les gaz à effet de serre",
+    "line": "{gases} : {text}.",
+    "never": "pas atteint avant {end}, avec ou sans les leviers",
+    "reached": "en {year}, avec ou sans les leviers",
+    "without": "en {year} sans les leviers",
+    "withoutNever": "pas avant {end} sans les leviers",
+    "with": "en {year} avec",
+    "withNever": "pas avant {end} avec",
+    "uncounted": "Ces années laissent de côté {parts}, que la température compte.",
+    "uncountedParts": {
+      "permafrost": "ce que libère le pergélisol",
+      "dataCentres": "l'électricité en plus des centres de données",
+      "people": "les autres émissions du nombre d'habitants choisi"
+    }
   },
   "impacts": {
     "title": "Ce que signifie le réchauffement",
@@ -820,6 +857,7 @@
     "chartText": {
       "temperature": "Chaque année de 1850 à 2100 : température observée, température modélisée et, à partir de cette année, température modélisée avec les leviers, chacune avec sa fourchette de 5 à 95 %, et réchauffement dû aux seuls facteurs naturels.",
       "avoided": "Chaque année jusqu’en 2100 : le réchauffement évité par les leviers, avec sa fourchette de 5 à 95 %.",
+      "emissions": "Chaque année de 2015 à 2100 : les gaz à effet de serre nets du monde en CO₂e (PRG à 100 ans) et son CO₂ net, sans les leviers et, à partir de cette année, avec, en Gt par an.",
       "sealevel": "Chaque année de 1900 à 2100 : le niveau de la mer observé, la montée modélisée à partir de 2000 et, à partir de cette année, la montée modélisée avec les leviers, chacune avec sa fourchette probable (17 à 83 %), en cm.",
       "ocean": "Chaque année jusqu’en 2100 : le pH observé de la surface de l’océan, le pH modélisé et, à partir de cette année, le pH modélisé avec les leviers, chacun avec sa fourchette de 5 à 95 %.",
       "cause": "Chaque année de 1850 à 2100 selon le scénario choisi : réchauffement par cause avec sa fourchette, température observée et émissions agricoles par gaz.",

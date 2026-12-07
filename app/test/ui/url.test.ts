@@ -26,6 +26,7 @@ describe('url', () => {
       wasteOf: 'food',
       wasteView: 'food',
       avoidedView: 'total',
+      emissionsGas: 'co2e',
       firesOf: 'burned',
     });
     expect(parseUi('?view=nope&gas=xx&causegas=co2e&waste=paper')).toEqual(DEFAULT_UI);
@@ -37,6 +38,10 @@ describe('url', () => {
     });
     expect(parseUi('?layer=land&change=land')).toMatchObject({ layer: 'land', changeOf: 'land' });
     expect(parseUi('?chart=avoided&avoidedview=food')).toMatchObject({ avoidedView: 'food' });
+    expect(parseUi('?chart=emissions&emgas=co2')).toMatchObject({
+      chart: 'emissions',
+      emissionsGas: 'co2',
+    });
   });
 
   it("opens a lever group's page, its topic written only when not the default", () => {

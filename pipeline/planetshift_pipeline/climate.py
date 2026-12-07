@@ -19,6 +19,7 @@ from .climate_scenarios import (
     FAIR_GAS,
     GASES,
     GREENHOUSE,
+    KG_PER_FAIR_UNIT,
     all_of_gas,
     burning_kg,
     cause_emissions,
@@ -152,6 +153,57 @@ SHIPPING_SULPHUR_SOURCE = (
     "Gettelman et al. 2024 (doi:10.1029/2024GL109077), the range from Forster et al. 2025 "
     "(doi:10.5194/essd-17-2641-2025); scaled by each SSP's international shipping CO₂ (RCMIP)"
 )
+
+
+# Each SSP's world emissions, for the net-zero year: from the first year the app shows to the end.
+WORLD_EMISSIONS_YEARS = (2015, 2100)
+# The Kyoto basket's fluorinated gases, as net-zero pledges count them (HFCs, PFCs, SF₆ and NF₃),
+# GWP100 from IPCC AR6 WG1 Table 7.SM.7; the CFCs and HCFCs of the Montreal Protocol are left out.
+KYOTO_FGAS_GWP100 = {
+    "HFC-125": 3740,
+    "HFC-134a": 1530,
+    "HFC-143a": 5810,
+    "HFC-152a": 164,
+    "HFC-227ea": 3600,
+    "HFC-23": 14600,
+    "HFC-236fa": 8690,
+    "HFC-245fa": 962,
+    "HFC-32": 771,
+    "HFC-365mfc": 914,
+    "HFC-4310mee": 1600,
+    "CF4": 7380,
+    "C2F6": 12400,
+    "C3F8": 9290,
+    "c-C4F8": 10200,
+    "C4F10": 10000,
+    "C5F12": 9220,
+    "C6F14": 8620,
+    "C7F16": 8410,
+    "C8F18": 8260,
+    "SF6": 25200,
+    "NF3": 17400,
+}
+KG_PER_KT = 1e6
+WORLD_SPECIES = {"co2Ffi": "CO2 FFI", "co2Afolu": "CO2 AFOLU", "ch4": "CH4", "n2o": "N2O"}
+
+
+def world_emissions(emissions: dict[str, np.ndarray], years: np.ndarray) -> dict:
+    """An SSP's world emissions in kg a year on WORLD_EMISSIONS_YEARS, from FaIR's inputs on
+    `years`: CO₂ fossil and land use, CH₄, N₂O, and the Kyoto F-gases as kg CO₂e (GWP100)."""
+    first, last = WORLD_EMISSIONS_YEARS
+    kept = (years >= first) & (years <= last)
+    fgas = sum(
+        (KG_PER_KT * gwp * emissions[s] for s, gwp in KYOTO_FGAS_GWP100.items()),
+        np.zeros(len(years)),
+    )
+    return {
+        "years": [int(y) for y in years[kept]],
+        **{
+            key: rounded(emissions[s][kept] * KG_PER_FAIR_UNIT[s])
+            for key, s in WORLD_SPECIES.items()
+        },
+        "fgasCo2e": rounded(fgas[kept]),
+    }
 
 
 def rounded(values: np.ndarray, digits: int = SIGNIFICANT) -> list[float]:
@@ -617,6 +669,7 @@ def build(
         },
         "naturalOnly": band_series(years[shown], band(natural[shown])),
         "permafrost": permafrost(),
+        "worldEmissions": {ssp: world_emissions(by_ssp[ssp], fair_years) for ssp in SSPS},
         "shippingSulphur2020": shipping_sulphur(rcmip_df),
         "co2": {
             ssp: band_series(years[shown], band(co2[shown]))

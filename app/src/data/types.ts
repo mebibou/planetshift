@@ -268,6 +268,16 @@ export interface Permafrost {
   source: string;
 }
 
+/** kg a year, as FaIR runs them; `fgasCo2e` is the Kyoto F-gases (HFCs, PFCs, SF₆, NF₃) at GWP100. */
+export interface WorldEmissions {
+  years: number[];
+  co2Ffi: number[];
+  co2Afolu: number[];
+  ch4: number[];
+  n2o: number[];
+  fgasCo2e: number[];
+}
+
 /** climate.json */
 export interface Climate {
   /** Observed global mean surface temperature anomaly vs 1850–1900, °C. */
@@ -298,6 +308,8 @@ export interface Climate {
    * emission held at its 1750 level), from FaIR, 1850–2100. Optional until the pipeline builds it.
    */
   naturalOnly?: BandSeries;
+  /** Each SSP's world emissions, kg a year, 2015–2100; optional until the pipeline builds it. */
+  worldEmissions?: Record<Ssp, WorldEmissions>;
   permafrost: Permafrost;
   /** Optional until the pipeline builds it. */
   seaLevel?: SeaLevel;

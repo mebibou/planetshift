@@ -4,13 +4,16 @@ import { worldPerCapita } from '../app/summaryModel';
 import {
   AVOIDED_VIEWS,
   CHARTS,
+  EMISSIONS_GASES,
   WASTE_VIEWS,
   type AvoidedView,
   type ChartTab,
+  type EmissionsGas,
   type Horizon,
   type WasteView,
 } from '../app/url';
 import { avoidedChart } from '../chart/avoided';
+import { emissionsChart, type EmissionsChart } from '../chart/emissions';
 import { OCEAN_PH, pathsChart, SEA_LEVEL } from '../chart/paths';
 import { causeGasesOf, type CauseGas } from '../chart/series';
 import { RANGE_START, temperatureChart, type Range } from '../chart/temperature';
@@ -93,6 +96,7 @@ interface Draw {
 interface Drawn {
   temperature: ReturnType<typeof makeTemperature>;
   avoided: ReturnType<typeof avoidedChart>;
+  emissions: EmissionsChart;
   sealevel: ReturnType<typeof pathsChart>;
   ocean: ReturnType<typeof pathsChart>;
   waste: ReturnType<typeof wasteChart>;
@@ -116,6 +120,14 @@ const DRAW: Record<
   },
   avoided: ({ avoided }, { result, ui }) =>
     avoided.update(result, Number(ui.horizon), ui.avoidedView),
+  emissions: ({ emissions }, { result, ui, data, options }) =>
+    emissions.update({
+      result,
+      world: data.climate.worldEmissions?.[options.ssp],
+      end: Number(ui.horizon),
+      gas: ui.emissionsGas,
+      ssp: options.ssp,
+    }),
   sealevel: ({ sealevel }, { result, ui, data, options }) =>
     sealevel.update(
       result,
@@ -139,6 +151,9 @@ const DRAW: Record<
 const useCharts = ({ ctx, state, result, data }: ExploreProps) => {
   const [temperature, temperatureRef] = useDrawn(() => makeTemperature(ctx));
   const [avoided, avoidedRef] = useDrawn(() => avoidedChart(ctx.t, ctx.locale, ctx.currentYear));
+  const [emissions, emissionsRef] = useDrawn(() =>
+    emissionsChart(ctx.t, ctx.locale, ctx.currentYear),
+  );
   const [sealevel, sealevelRef] = useDrawn(() =>
     pathsChart(ctx.t, ctx.locale, ctx.currentYear, SEA_LEVEL),
   );
@@ -150,10 +165,25 @@ const useCharts = ({ ctx, state, result, data }: ExploreProps) => {
   useEffect(() => {
     const draw = { result, ui, options, data, currentYear: ctx.currentYear };
     if (result && ui.chart !== 'cause') {
-      DRAW[ui.chart]({ temperature, avoided, sealevel, ocean, waste }, { ...draw, result });
+      DRAW[ui.chart](
+        { temperature, avoided, emissions, sealevel, ocean, waste },
+        { ...draw, result },
+      );
     }
-  }, [result, ui, options, data, temperature, avoided, sealevel, ocean, waste, ctx.currentYear]);
-  return { temperatureRef, avoidedRef, sealevelRef, oceanRef, wasteRef };
+  }, [
+    result,
+    ui,
+    options,
+    data,
+    temperature,
+    avoided,
+    emissions,
+    sealevel,
+    ocean,
+    waste,
+    ctx.currentYear,
+  ]);
+  return { temperatureRef, avoidedRef, emissionsRef, sealevelRef, oceanRef, wasteRef };
 };
 
 /** The gas the Causes of warming tab shows: every emission when the build has no split for it. */
@@ -183,7 +213,7 @@ const ChartSwitches = (props: {
           ),
         }))}
         value={ui.range}
-        hidden={ui.chart === 'avoided' || ui.chart === 'waste'}
+        hidden={ui.chart === 'avoided' || ui.chart === 'waste' || ui.chart === 'emissions'}
         onChange={(r) => ctx.setUi((u) => ({ ...u, range: r }))}
       />
       <Segmented<WasteView>
@@ -193,6 +223,17 @@ const ChartSwitches = (props: {
         value={ui.wasteView}
         hidden={ui.chart !== 'waste'}
         onChange={(v) => ctx.setUi((u) => ({ ...u, wasteView: v }))}
+      />
+      <Segmented<EmissionsGas>
+        name="emgas"
+        legend={t('emissionsChart.gas')}
+        options={EMISSIONS_GASES.map((value) => ({
+          value,
+          label: t(`emissionsChart.gases.${value}`),
+        }))}
+        value={ui.emissionsGas}
+        hidden={ui.chart !== 'emissions'}
+        onChange={(g) => ctx.setUi((u) => ({ ...u, emissionsGas: g }))}
       />
       <Segmented<AvoidedView>
         name="avoidedview"
@@ -229,7 +270,8 @@ const RUN_ERROR = 'run-error m-0 mt-2 font-bold text-danger';
 const ChartCard = (props: ExploreProps) => {
   const { ctx, state, result } = props;
   const { t } = ctx;
-  const { temperatureRef, avoidedRef, sealevelRef, oceanRef, wasteRef } = useCharts(props);
+  const { temperatureRef, avoidedRef, emissionsRef, sealevelRef, oceanRef, wasteRef } =
+    useCharts(props);
   const latest = useLatest({ result, state, climate: props.data.climate, data: props.data });
   const download = useChartDownload(t, () => ({
     ...latest.current,
@@ -274,6 +316,14 @@ const ChartCard = (props: ExploreProps) => {
         hidden={chart !== 'avoided'}
       >
         <span className="drawn" ref={avoidedRef} />
+      </div>
+      <div
+        role="tabpanel"
+        id="chart-panel-emissions"
+        aria-labelledby="chart-tab-emissions"
+        hidden={chart !== 'emissions'}
+      >
+        <span className="drawn" ref={emissionsRef} />
       </div>
       <div
         role="tabpanel"
