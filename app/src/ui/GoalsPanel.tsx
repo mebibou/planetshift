@@ -1,5 +1,14 @@
 import { useEffect, useState, type MouseEvent } from 'react';
-import { GOAL_LEVERS, goalOf, holdsOf, withHold, type GoalUi } from '../app/goalState';
+import {
+  chosenKey,
+  chosenOf,
+  GOAL_LEVERS,
+  goalOf,
+  holdsOf,
+  withHold,
+  type Chosen,
+  type GoalUi,
+} from '../app/goalState';
 import type { Horizon } from '../app/url';
 import {
   inUse,
@@ -48,6 +57,8 @@ export interface GoalsPanelProps {
   dataVersion: number;
   /** Loads every deferred lever file, so the search can use every lever. */
   loadAll: () => void;
+  /** Whether the tab is shown: hidden, it keeps its answers and starts no search. */
+  active: boolean;
 }
 
 type Found = { key: string; goal: Goal; search: GoalSearch | null };
@@ -69,30 +80,34 @@ const searchKey = (p: GoalsPanelProps, goal: Goal, holds: Holds): string =>
 const SETTLE_MS = 500;
 
 /**
- * Searches once the inputs have settled, and again whenever they change. `current` is false
- * from a change until its answers arrive.
+ * Searches once the inputs have settled, and again whenever they change, while the tab is shown;
+ * hidden, it keeps the last answers and waits. `current` is false from a change until its answers
+ * arrive.
  */
 const useGoalSearch = (p: GoalsPanelProps, goal: Goal, holds: Holds) => {
   const [found, setFound] = useState<Found | null>(null);
   const key = searchKey(p, goal, holds);
   const latest = useLatest({ p, goal, holds });
+  const searching = p.active && found?.key !== key;
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const { p, goal, holds } = latest.current;
-      p.loadAll();
-      void p.model
-        .goals(goal, holds, p.scenario, p.options, p.currentYear)
-        .then((search) => setFound({ key, goal, search }));
-    }, SETTLE_MS);
+    const timer = searching
+      ? setTimeout(() => {
+          const { p, goal, holds } = latest.current;
+          p.loadAll();
+          void p.model
+            .goals(goal, holds, p.scenario, p.options, p.currentYear)
+            .then((search) => setFound({ key, goal, search }));
+        }, SETTLE_MS)
+      : undefined;
     return () => clearTimeout(timer);
-  }, [key, latest]);
+  }, [key, latest, searching]);
   return { found, current: found?.key === key };
 };
 
 const GoalLevel = ({ t, locale, ui, setUi, horizon }: GoalsPanelProps) => {
   const goal = goalOf(ui, Number(horizon));
   return (
-    <div className="grid gap-1">
+    <div className="grid gap-1 border-b border-rule pb-3">
       <Slider
         id="goal-level"
         label={t('goals.level', { year: horizon })}
@@ -158,7 +173,7 @@ const holdsSummary = (t: T, holds: Holds): string => {
 };
 
 const Holding = (p: GoalsPanelProps) => (
-  <details className={FOLD} data-control="goal-holds">
+  <details className={`${FOLD} -mt-2.5 border-t-0 pt-0`} data-control="goal-holds">
     <summary className={FOLD_SUMMARY}>
       <span>{p.t('goals.holds')}</span>
       <span className={`${SMALL_NOTE} font-normal`}>{holdsSummary(p.t, holdsOf(p.ui))}</span>
@@ -377,7 +392,7 @@ const AnswerCard = ({
   open: boolean;
   toggle: () => void;
 }) => {
-  const used = inUse(p.scenario, a);
+  const used = inUse(p.scenario, a, chosenOf(p.ui, p.scenario)?.kind);
   return (
     <article
       className={`goal-answer grid cursor-pointer gap-1.5 rounded-lg border p-3 hover:bg-surface-2 ${a.met ? (open ? 'border-accent' : 'border-rule') : 'border-danger'}`}
@@ -394,7 +409,10 @@ const AnswerCard = ({
         className={`${OUTLINE_BUTTON} mt-1 justify-center hover:bg-accent-soft disabled:cursor-default disabled:opacity-70`}
         data-action="use-answer"
         disabled={used}
-        onClick={() => p.setScenario(() => a.scenario)}
+        onClick={() => {
+          p.setScenario(() => a.scenario);
+          p.setUi((u) => ({ ...u, chosen: chosenKey(a.kind, goal, a.scenario) }));
+        }}
       >
         {p.t(used ? 'goals.inUse' : 'goals.use')}
       </button>
@@ -402,8 +420,59 @@ const AnswerCard = ({
   );
 };
 
-const Results = ({ p, found, current }: { p: GoalsPanelProps; found: Found; current: boolean }) => {
+/**
+ * The goal met already, with no lever or only those kept: one card with what it reaches, as the
+ * three answers would all be that same scenario.
+ */
+const MetCard = ({ p, goal, a }: { p: GoalsPanelProps; goal: Goal; a: GoalAnswer }) => {
+  const sides = sidesOf(a);
+  const kept = sides.people.levers.length + sides.firms.levers.length > 0;
+  return (
+    <article className="goal-met grid gap-1.5 rounded-lg border border-rule p-3" data-met="already">
+      <h3 className="m-0 text-[0.95rem] font-bold">
+        {p.t(kept ? 'goals.metKept' : 'goals.metNone')}
+      </h3>
+      <p className="m-0 text-[0.9rem] font-bold tabular-nums">
+        {headlineText(p.t, p.locale, goal, a)}
+      </p>
+    </article>
+  );
+};
+
+const Answers = ({
+  p,
+  found,
+  open,
+  setOpen,
+}: {
+  p: GoalsPanelProps;
+  found: Found & { search: GoalSearch };
+  open: AnswerKind | null;
+  setOpen: (change: (k: AnswerKind | null) => AnswerKind | null) => void;
+}) => {
   const { search, goal } = found;
+  return (
+    <div className="goal-answers grid gap-2.5" aria-busy="false">
+      {search.metAlready && search.answers[0] ? (
+        <MetCard p={p} goal={goal} a={search.answers[0]} />
+      ) : (
+        search.answers.map((a) => (
+          <AnswerCard
+            key={a.kind}
+            p={p}
+            goal={goal}
+            a={a}
+            open={open === a.kind}
+            toggle={() => setOpen((k) => (k === a.kind ? null : a.kind))}
+          />
+        ))
+      )}
+    </div>
+  );
+};
+
+const Results = ({ p, found, current }: { p: GoalsPanelProps; found: Found; current: boolean }) => {
+  const { search } = found;
   const [open, setOpen] = useState<AnswerKind | null>(null);
   return !current ? (
     <Searching t={p.t} />
@@ -412,18 +481,7 @@ const Results = ({ p, found, current }: { p: GoalsPanelProps; found: Found; curr
       {p.t('goals.failed')}
     </p>
   ) : (
-    <div className="goal-answers grid gap-2.5" aria-busy="false">
-      {search.answers.map((a) => (
-        <AnswerCard
-          key={a.kind}
-          p={p}
-          goal={goal}
-          a={a}
-          open={open === a.kind}
-          toggle={() => setOpen((k) => (k === a.kind ? null : a.kind))}
-        />
-      ))}
-    </div>
+    <Answers p={p} found={{ ...found, search }} open={open} setOpen={setOpen} />
   );
 };
 
@@ -440,3 +498,54 @@ export const GoalsPanel = (p: GoalsPanelProps) => {
     </div>
   );
 };
+
+const ScenarioTitle = ({ t, locale, chosen }: { t: T; locale: string; chosen: Chosen | null }) => (
+  <span>
+    {chosen
+      ? t('goals.chosen', {
+          title: t(`goals.answers.${chosen.kind}.title`),
+          level: formatTemperature(locale, chosen.goal.level, 2),
+          year: chosen.goal.year,
+        })
+      : t('goals.chosenChanged')}
+  </span>
+);
+
+/**
+ * In the Levers tab, in place of the shared year while levers are on years of their own: the
+ * Goals card that set them while the scenario is unchanged, a link back to the Goals tab, and a
+ * button that clears the scenario's years and brings the shared year back.
+ */
+export const ScenarioLine = ({
+  t,
+  locale,
+  ui,
+  scenario,
+  toGoals,
+  clear,
+}: {
+  t: T;
+  locale: string;
+  ui: GoalUi;
+  scenario: Scenario;
+  toGoals: () => void;
+  clear: () => void;
+}) => (
+  <div
+    className="grid gap-1.5 rounded-lg bg-accent-soft px-3 py-2 text-[0.85rem]"
+    data-note="chosen"
+  >
+    <ScenarioTitle t={t} locale={locale} chosen={chosenOf(ui, scenario)} />
+    <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <button type="button" className={LINK_BUTTON} onClick={toGoals}>
+        {t('goals.backToGoals')}
+      </button>
+      <span className="inline-flex items-center gap-1.5">
+        <button type="button" className={LINK_BUTTON} data-action="clear-scenario" onClick={clear}>
+          {t('goals.clear')}
+        </button>
+        <Info label={t('controls.info', { name: t('goals.clear') })} text={t('goals.clearHint')} />
+      </span>
+    </span>
+  </div>
+);

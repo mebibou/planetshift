@@ -66,8 +66,8 @@
     "groupsHint": "A food you set here keeps its own share. The other foods follow the main slider.",
     "groupsReset": "Follow the main slider again",
     "rampHint": "Every lever, the diet included, ramps up from today and is fully in place by this year. Direct air capture follows a path of its own.",
-    "timed": "Levers on a timing of their own, set by the scenario: {count}",
-    "timedReset": "Use this year for every lever",
+    "ownYear": "Fully in place by {end}",
+    "ownYears": "From {start}, fully in place by {end}",
     "horizon": "Results up to",
     "info": "About: {name}",
     "shiftHint": "The share of animal foods (meat, dairy, eggs, fish) replaced by plant foods, reached in full by the year above. It cuts the methane and N₂O of farm animals and frees farmland.",
@@ -752,7 +752,14 @@
     "chance": "{value} chance of staying below the goal",
     "pastCapName": "Past what the sources find plausible",
     "pastCapHint": "These behaviour changes go further than the sources find plausible: {names}.",
-    "split": "Levers: {people} by people, {firms} by firms and governments"
+    "split": "Levers: {people} by people, {firms} by firms and governments",
+    "chosen": "From Goals: {title}, below {level} in {year}",
+    "backToGoals": "Back to Goals",
+    "chosenChanged": "Levers on a Goals scenario's own years",
+    "clear": "Clear the scenario",
+    "clearHint": "Keeps each lever's value and moves every lever to the same year. You can then set that year. The levers then act at other times, so the warming changes.",
+    "metNone": "On track without any lever",
+    "metKept": "On track with only the levers you kept"
   },
   "netZero": {
     "title": "Net zero",

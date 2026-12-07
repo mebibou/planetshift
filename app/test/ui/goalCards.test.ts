@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   chanceText,
+  inUse,
   closestText,
   effortLevel,
   effortText,
@@ -52,5 +53,22 @@ describe('the answers’ texts', () => {
       'veryHigh',
     ]);
     expect(effortText(t, { ...answer(true), difficulty: 1.88 })).toBe('Effort: very high');
+  });
+
+  it('counts a card in use only once used, and only on its levers’ values and their years', () => {
+    const scenario = {
+      ...BASE_SCENARIO,
+      levers: { electricCars: 0.4 },
+      timing: { electricCars: { end: 2045 } },
+    };
+    const a = { ...answer(true), adoption: { electricCars: 0.4 }, scenario };
+    expect(inUse(scenario, a, 'effort')).toBe(true);
+    expect(inUse(scenario, a, undefined)).toBe(false);
+    expect(inUse(scenario, a, 'personal')).toBe(false);
+    expect(inUse({ ...scenario, timing: undefined }, a, 'effort')).toBe(false);
+    expect(inUse({ ...scenario, timing: { electricCars: { end: 2050 } } }, a, 'effort')).toBe(
+      false,
+    );
+    expect(inUse({ ...scenario, levers: { electricCars: 0.6 } }, a, 'effort')).toBe(false);
   });
 });

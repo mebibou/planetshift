@@ -66,8 +66,8 @@
     "groupsHint": "Un aliment réglé ici garde sa propre part. Les autres aliments suivent le curseur principal.",
     "groupsReset": "Suivre de nouveau le curseur principal",
     "rampHint": "Chaque levier, l'alimentation comprise, monte à partir d'aujourd'hui et est entièrement en place cette année-là. Le captage direct dans l'air suit son propre calendrier.",
-    "timed": "Leviers sur leur propre calendrier, fixé par le scénario : {count}",
-    "timedReset": "Utiliser cette année pour tous les leviers",
+    "ownYear": "Complet en {end}",
+    "ownYears": "À partir de {start}, complet en {end}",
     "horizon": "Résultats jusqu'en",
     "info": "À propos : {name}",
     "shiftHint": "La part des aliments animaux (viande, produits laitiers, œufs, poisson) remplacée par des végétaux, atteinte entièrement l'année choisie plus haut. Elle réduit le méthane et le N₂O des animaux d'élevage et libère des terres agricoles.",
@@ -756,7 +756,14 @@
     "chance": "{value} de chances de rester sous l'objectif",
     "pastCapName": "Au-delà de ce que les sources jugent plausible",
     "pastCapHint": "Ces changements de comportement vont plus loin que ce que les sources jugent plausible : {names}.",
-    "split": "Leviers : {people} des gens, {firms} des entreprises et des États"
+    "split": "Leviers : {people} des gens, {firms} des entreprises et des États",
+    "chosen": "Depuis Objectifs : {title}, sous {level} en {year}",
+    "backToGoals": "Retour aux objectifs",
+    "chosenChanged": "Leviers sur les années propres d'un scénario des objectifs",
+    "clear": "Effacer le scénario",
+    "clearHint": "Garde la valeur de chaque levier et met tous les leviers sur la même année. Vous pouvez ensuite régler cette année. Les leviers agissent alors à d'autres moments, donc le réchauffement change.",
+    "metNone": "En bonne voie sans aucun levier",
+    "metKept": "En bonne voie avec les seuls leviers que vous avez gardés"
   },
   "netZero": {
     "title": "Zéro net",

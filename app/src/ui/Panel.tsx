@@ -12,6 +12,7 @@ import type { Climate, ModuleCause } from '../data/types';
 import { formatTemperature } from '../i18n/format';
 import { PANEL_MODULES, type LeverId } from '../levers/registry';
 import type { Options } from '../model/api';
+import { panelYearOf } from '../model/timePath';
 import { DietGroup, type PanelProps } from './DietGroup';
 import { HorizonSwitch } from './HorizonSwitch';
 import { Info } from './Info';
@@ -25,7 +26,6 @@ import { IconTabs } from './IconTabs';
 import { MENU_TOGGLE, MenuHead } from './MenuHead';
 import { Icon } from './Icon';
 import { Steady } from './Steady';
-import { HINT, LINK_BUTTON } from './classes';
 import { changedOptions } from '../controls/panelModel';
 import type { T } from '../i18n/i18n';
 import type { InAppLink } from '../app/inAppLink';
@@ -110,6 +110,10 @@ export interface SidePanelProps extends PanelProps {
   setView: (view: PanelView) => void;
   /** The Goals view's content. */
   goals: ReactNode;
+  /** In place of the shared year while `scenarioOn`: the Goals scenario. */
+  chosen?: ReactNode;
+  /** Whether a Goals scenario is on: levers on years of their own, or the card that set them. */
+  scenarioOn?: boolean;
 }
 
 /**
@@ -117,50 +121,34 @@ export interface SidePanelProps extends PanelProps {
  * current year to it. At the top of the panel, as it applies to all of them, except the levers a
  * scenario gives their own timing, which a note counts and a button sets back to this year.
  */
-const Timing = ({ t, scenario, setScenario, currentYear }: SidePanelProps) => (
-  <div className="timing" data-control="timing">
-    <Slider
-      id="rampEnd"
-      label={t('controls.rampEnd')}
-      min={Math.min(currentYear + 1, 2050)}
-      max={2050}
-      step={1}
-      value={scenario.rampEnd}
-      format={String}
-      marks={[2030, 2035, 2040, 2050]
-        .filter((y) => y > currentYear)
-        .map((y) => ({ value: y, label: String(y) }))}
-      info={
-        <Info
-          label={t('controls.info', { name: t('controls.rampEnd') })}
-          text={t('controls.rampHint')}
-        />
-      }
-      onChange={(rampEnd) => setScenario((s) => ({ ...s, rampEnd }))}
-    />
-    <TimedNote t={t} scenario={scenario} setScenario={setScenario} />
-  </div>
-);
-
-const TimedNote = ({
-  t,
-  scenario,
-  setScenario,
-}: Pick<PanelProps, 't' | 'scenario' | 'setScenario'>) => {
-  const count = Object.keys(scenario.timing ?? {}).length;
-  return count === 0 ? null : (
-    <>
-      <p className={HINT}>{t('controls.timed', { count })}</p>
-      <button
-        type="button"
-        className={LINK_BUTTON}
-        onClick={() => setScenario((s) => ({ ...s, timing: undefined }))}
-      >
-        {t('controls.timedReset')}
-      </button>
-    </>
+const Timing = ({ t, scenario, setScenario, currentYear, chosen, scenarioOn }: SidePanelProps) =>
+  scenarioOn ? (
+    <div className="timing" data-control="timing">
+      {chosen}
+    </div>
+  ) : (
+    <div className="timing" data-control="timing">
+      <Slider
+        id="rampEnd"
+        label={t('controls.rampEnd')}
+        min={Math.min(currentYear + 1, 2050)}
+        max={2050}
+        step={1}
+        value={scenario.rampEnd}
+        format={String}
+        marks={[2030, 2035, 2040, 2050]
+          .filter((y) => y > currentYear)
+          .map((y) => ({ value: y, label: String(y) }))}
+        info={
+          <Info
+            label={t('controls.info', { name: t('controls.rampEnd') })}
+            text={t('controls.rampHint')}
+          />
+        }
+        onChange={(rampEnd) => setScenario((s) => ({ ...s, rampEnd }))}
+      />
+    </div>
   );
-};
 
 const Cause = ({
   props,
@@ -329,7 +317,7 @@ export const SidePanel = (props: SidePanelProps) => {
               locale={locale}
               options={options}
               population={props.population}
-              year={scenario.rampEnd}
+              year={panelYearOf(scenario)}
               setOptions={props.setOptions}
             />
           )}
@@ -374,7 +362,7 @@ export const SidePanel = (props: SidePanelProps) => {
           aria-labelledby="panel-tab-goals"
           hidden={view !== 'goals'}
         >
-          {view === 'goals' && props.goals}
+          {props.goals}
         </div>
       </div>
       {optionsOpen && (

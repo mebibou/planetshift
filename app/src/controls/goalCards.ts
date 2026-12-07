@@ -3,7 +3,7 @@ import type { T } from '../i18n/i18n';
 import { LEVERS } from '../levers/registry';
 import { SHIFT_TIMING, type Scenario } from '../model/api';
 import type { Goal } from '../model/goals';
-import { adoptionIn, PERSONAL, type GoalAnswer } from '../model/goalSearch';
+import { adoptionIn, PERSONAL, type AnswerKind, type GoalAnswer } from '../model/goalSearch';
 
 /** A lever's name, the diet shift's included. */
 export const leverName = (t: T, id: string): string => {
@@ -51,10 +51,29 @@ export const sidesOf = (a: GoalAnswer): { people: Side; firms: Side } => {
   return { people: side(true), firms: side(false) };
 };
 
-/** Whether the scenario is the answer's: each lever within half a percent of its adoption. */
-export const inUse = (s: Scenario, a: GoalAnswer): boolean =>
+/** A lever's years in a scenario, as one comparable text: its own, else none. */
+const yearsOf = (s: Scenario, id: string): string => {
+  const t = s.timing?.[id];
+  return t ? `${t.start ?? ''}-${t.end}` : '';
+};
+
+/** Whether two scenarios give every lever the same years, their own or the shared one. */
+const sameYears = (s: Scenario, other: Scenario): boolean =>
+  s.rampEnd === other.rampEnd &&
+  Object.keys({ ...s.timing, ...other.timing }).every(
+    (id) => yearsOf(s, id) === yearsOf(other, id),
+  );
+
+/**
+ * Whether the answer's card is in use: it is the card last used, as answers can share a scenario
+ * (the one with no lever, when the goal is met already), and the scenario is still its own, each
+ * lever within half a percent of its adoption and on the answer's years.
+ */
+export const inUse = (s: Scenario, a: GoalAnswer, used: AnswerKind | undefined): boolean =>
+  used === a.kind &&
   Object.entries(a.adoption).every(([id, v]) => Math.abs(adoptionIn(s, id) - v) < SHOWN_FROM) &&
-  Object.entries(s.levers).every(([id, v]) => (v ?? 0) < SHOWN_FROM || id in a.adoption);
+  Object.entries(s.levers).every(([id, v]) => (v ?? 0) < SHOWN_FROM || id in a.adoption) &&
+  sameYears(s, a.scenario);
 
 /** A share as a whole percent, at least 1% when above 0. */
 export const shareText = (locale: string, v: number): string =>

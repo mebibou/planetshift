@@ -120,7 +120,15 @@ import {
   type Prepared,
   type PreparedCountry,
 } from './prepare';
-import { baselineScale, builtUp, completeYearOf, shareOf, tabulate, type Scale } from './timePath';
+import {
+  baselineScale,
+  builtUp,
+  completeYearOf,
+  panelYearOf,
+  shareOf,
+  tabulate,
+  type Scale,
+} from './timePath';
 import {
   END_YEAR,
   FIRST_YEAR,
@@ -2229,9 +2237,9 @@ const foodSplit = (
   };
 };
 
-/** Runs a scenario on prepared data: shift, levers, production, emissions, temperature. */
+/** The people on Earth set by hand are reached in the year the panel shows the levers in place. */
 const withPeopleYear = (options: Options, scenario: Scenario): Options =>
-  options.people === undefined ? options : { ...options, peopleYear: scenario.rampEnd };
+  options.people === undefined ? options : { ...options, peopleYear: panelYearOf(scenario) };
 
 const foodsOf = (parts: readonly CountryParts[], chain: boolean): PackedFoods => {
   const byItem = parts.map((p) => p.byItem());

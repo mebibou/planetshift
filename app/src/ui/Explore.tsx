@@ -27,7 +27,8 @@ import type { Options } from '../model/api';
 import type { RunResult } from '../model/engine';
 import { completeYearOf } from '../model/timePath';
 import { SidePanel } from './Panel';
-import { GoalsPanel } from './GoalsPanel';
+import { GoalsPanel, ScenarioLine } from './GoalsPanel';
+import { inScenario } from '../app/goalState';
 import { Impacts } from './Impacts';
 import { Summary } from './Summary';
 import { CARD, LINK_BUTTON, MAP_CARD } from './classes';
@@ -435,6 +436,20 @@ export const Explore = (props: ExploreProps) => {
             causePage={causePageLink(ctx.lang, ctx.setUi)}
             view={state.ui.panel}
             setView={(panel) => ctx.setUi((u) => ({ ...u, panel }))}
+            scenarioOn={inScenario(state.ui, state.scenario)}
+            chosen={
+              <ScenarioLine
+                t={t}
+                locale={locale}
+                ui={state.ui}
+                scenario={state.scenario}
+                toGoals={() => ctx.setUi((u) => ({ ...u, panel: 'goals' }))}
+                clear={() => {
+                  ctx.setScenario((sc) => ({ ...sc, timing: undefined }));
+                  ctx.setUi((u) => ({ ...u, chosen: '' }));
+                }}
+              />
+            }
             goals={
               <GoalsPanel
                 t={t}
@@ -449,6 +464,7 @@ export const Explore = (props: ExploreProps) => {
                 horizon={horizon}
                 dataVersion={dataVersion}
                 loadAll={ctx.loadAll}
+                active={state.ui.panel === 'goals'}
               />
             }
           />

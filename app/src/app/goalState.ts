@@ -1,8 +1,8 @@
 import { FEASIBILITY } from '../levers/feasibility';
 import { LEVERS } from '../levers/registry';
-import { SHIFT_TIMING } from '../model/api';
+import { SHIFT_TIMING, type Scenario } from '../model/api';
 import { GOAL_LEVEL, type Goal } from '../model/goals';
-import type { Hold, Holds } from '../model/goalSearch';
+import { ANSWERS, type AnswerKind, type Hold, type Holds } from '../model/goalSearch';
 
 /** The levers a goal can hold, the diet shift first, each under its key in the URL. */
 export const GOAL_LEVERS: readonly { id: string; key: string }[] = [
@@ -19,6 +19,8 @@ export interface GoalUi {
   /** The keys of the levers locked at their adoption, and of those left out, comma-separated. */
   locked: string;
   without: string;
+  /** The card whose scenario was last used, as `chosenKey` writes it, else ''. */
+  chosen: string;
 }
 
 /** A level within the slider's range, as written in the URL, else ''. */
@@ -63,3 +65,63 @@ export const withHold = <U extends GoalUi>(ui: U, id: string, hold: Hold | undef
     without: withKey(ui.without, key, hold === 'exclude'),
   };
 };
+
+/** A share as the URL keeps it, to a tenth of a percent. */
+const tenth = (v: number): number => Math.round(v * 1000) / 1000;
+
+const sorted = <V>(record: Partial<Record<string, V>> | undefined, f: (v: V) => unknown) =>
+  Object.keys(record ?? {})
+    .sort()
+    .map((k) => [k, f((record ?? {})[k] as V)]);
+
+/**
+ * A short print of what a goal scenario sets: the diet, the levers and their years, rounded as the
+ * URL keeps them, so a scenario read back from a link prints the same.
+ */
+export const printOf = (s: Scenario): string => {
+  const text = JSON.stringify([
+    tenth(s.shift),
+    sorted(s.groupShifts, tenth),
+    s.basis,
+    s.replacement,
+    s.where,
+    s.rampEnd,
+    sorted(s.levers, (v: number) => tenth(v)).filter(([, v]) => v !== 0),
+    sorted(s.timing, (t: { start?: number; end: number }) => [t.start ?? null, t.end]),
+  ]);
+  const hash = [...text].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
+  return (hash >>> 0).toString(36);
+};
+
+/** What the URL keeps of a used card: its kind, its goal and its scenario's print. */
+export const chosenKey = (kind: AnswerKind, goal: Goal, s: Scenario): string =>
+  [kind, goal.level, goal.year, printOf(s)].join('~');
+
+export interface Chosen {
+  kind: AnswerKind;
+  goal: Goal;
+  print: string;
+}
+
+const parseChosen = (raw: string): Chosen | null => {
+  const [kind, level, year, print] = raw.split('~');
+  const goal = { level: Number(level), year: Number(year) };
+  const known = ANSWERS.find((k) => k === kind);
+  return known && Number.isFinite(goal.level) && Number.isFinite(goal.year) && print
+    ? { kind: known, goal, print }
+    : null;
+};
+
+/** A used card as written in the URL, if it reads as one, else ''. */
+export const readChosen = (raw: string | null): string =>
+  raw !== null && parseChosen(raw) ? raw : '';
+
+/** The used card, while the scenario is still the one it set. */
+export const chosenOf = (ui: GoalUi, s: Scenario): Chosen | null => {
+  const c = parseChosen(ui.chosen);
+  return c && c.print === printOf(s) ? c : null;
+};
+
+/** Whether a Goals scenario is on: levers on years of their own, or the card that set them. */
+export const inScenario = (ui: GoalUi, scenario: Scenario): boolean =>
+  Object.keys(scenario.timing ?? {}).length > 0 || chosenOf(ui, scenario) !== null;
