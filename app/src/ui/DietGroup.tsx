@@ -10,6 +10,7 @@ import { QuickPair } from './QuickPair';
 import { Segmented } from './Segmented';
 import { Slider } from './Slider';
 import { WorthPill } from './Worth';
+import { DietReading, GroupReading } from './Readings';
 import { HINT, LEVER, LEVER_FOOT, LINK_BUTTON, SUBFOLD, SUBFOLD_SUMMARY } from './classes';
 
 export interface PanelProps {
@@ -62,6 +63,7 @@ const FoodShifts = ({ t, locale, scenario, setScenario }: PanelProps) => (
         <div className={LEVER_FOOT}>
           <WorthPill id={`group:${g}`} />
         </div>
+        <GroupReading t={t} locale={locale} scenario={scenario} group={g} />
       </div>
     ))}
     <button
@@ -123,6 +125,7 @@ export const DietGroup = (props: PanelProps) => {
         }
         onChange={(v) => setScenario((s) => withShift(s, v / 100))}
       />
+      <DietReading t={t} locale={locale} scenario={scenario} />
       <Segmented<Basis>
         {...choice(t, 'basis', ['protein', 'kcal'] as const)}
         value={scenario.basis}

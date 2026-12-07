@@ -38,6 +38,8 @@ $$
 
 It is applied after the diet shift, to the food the shifted diet needs. A country that eats less meat and wastes less therefore needs both less meat and less of the rest. In the steps of the [model](#method-shift), it multiplies each item's food use before step 4.
 
+**Per person.** Under the slider, the lever reads as kg less food wasted per person a year: its share times the food wasted after shops as the lever counts it (capped at 40% of the supply), summed over the countries and divided by their people. At 100% it is about 74 kg a person a year worldwide. It is the lever alone; a diet shift also cuts waste, as there is less food to waste.
+
 ### Losses before shops: the formula
 
 Each item's loss share of domestic supply is the larger of FAO's share for its group and the Food Balance Sheets' own:
