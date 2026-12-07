@@ -45,6 +45,8 @@ Un changement de 100 % signifie qu'aucun animal n'est plus élevé pour l'alimen
 
 Avec *pays à revenu élevé seulement*, les pays hors du groupe à revenu élevé de la Banque mondiale gardent leur alimentation.
 
+**Par personne.** Sous le curseur, le changement se lit en kg d'aliments animaux en moins par personne et par an, et la viande parmi eux : les disponibilités alimentaires de chaque groupe dans les bilans alimentaires, multipliées par sa part, rapportées aux habitants des pays où le changement s'applique, l'année de référence. Ce sont des disponibilités, qui comprennent ce que les ménages gaspillent, et la viande est en poids de carcasse : c'est donc plus que ce qui est mangé. En entier, c'est environ 49 kg de viande, 92 kg de lait, 11 kg d'œufs et 20 kg de poissons et fruits de mer par personne et par an dans le monde, environ le double dans les pays à revenu élevé. Le curseur de chaque aliment animal donne son propre chiffre.
+
 ## 3. Ce qui est ajouté
 
 Les protéines (ou les kcal) retirées sont ajoutées à des produits végétaux selon le mélange de remplacement choisi :

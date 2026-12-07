@@ -38,6 +38,8 @@ $$
 
 Elle s'applique après le changement de régime, aux aliments dont le régime modifié a besoin. Un pays qui mange moins de viande et gaspille moins a donc besoin à la fois de moins de viande et de moins du reste. Dans les étapes du [modèle](#method-shift), elle multiplie l'usage alimentaire de chaque produit avant l'étape 4.
 
+**Par personne.** Sous le curseur, le levier se lit en kg de nourriture gaspillée en moins par personne et par an : sa part multipliée par la nourriture gaspillée après les magasins telle que le levier la compte (plafonnée à 40 % des disponibilités), sommée sur les pays et rapportée à leurs habitants. À 100 %, c'est environ 74 kg par personne et par an dans le monde. C'est le levier seul : un changement de régime réduit aussi le gaspillage, puisqu'il y a moins de nourriture à gaspiller.
+
 ### Les pertes avant les magasins : la formule
 
 La part des pertes de chaque produit dans ses disponibilités intérieures est la plus grande de la part de la FAO pour son groupe et de celle des bilans alimentaires :

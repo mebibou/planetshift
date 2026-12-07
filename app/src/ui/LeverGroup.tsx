@@ -11,6 +11,7 @@ import { Info } from './Info';
 import { QuickPair } from './QuickPair';
 import { Slider } from './Slider';
 import { WorthPill } from './Worth';
+import { WasteReading } from './Readings';
 import { HINT, HINT_TEXT, LEVER, LEVER_FOOT, LINK_BUTTON } from './classes';
 
 export interface LeverGroupProps extends PanelProps {
@@ -63,6 +64,9 @@ const LeverSlider = ({
       <div className={LEVER_FOOT}>
         {on ? <WorthPill id={`lever:${id}`} /> : <p className={`${HINT_TEXT} m-0`}>{t(note)}</p>}
       </div>
+      {id === 'foodWaste' ? (
+        <WasteReading t={t} locale={locale} adoption={adoptionOf(scenario.levers, id)} />
+      ) : null}
     </div>
   );
 };

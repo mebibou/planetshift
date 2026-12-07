@@ -37,6 +37,8 @@ import { useLatest } from './useLatest';
 import { columns } from './columns';
 import { useMenu } from './useMenu';
 import { useViewWorth, WorthContext } from './Worth';
+import { ReadingsContext } from './Readings';
+import { readingsOf } from '../controls/readings';
 
 /** A counter that goes up each time `data` changes: a deferred lever file arriving. */
 const useVersion = (data: unknown): number => {
@@ -346,81 +348,90 @@ export const Explore = (props: ExploreProps) => {
   const dataVersion = useVersion(data);
   const horizon = state.ui.horizon;
   const worth = useMemo(() => ({ values, horizon, t, locale }), [values, horizon, t, locale]);
+  const readings = useMemo(() => readingsOf(data), [data]);
   const shown = props.result ?? null;
   const [panelOpen, setPanelOpen] = useMenu('panel', false);
   const [summaryOpen, setSummaryOpen] = useMenu('summary');
   return (
     <WorthContext.Provider value={worth}>
-      <div
-        className="explore grid grid-cols-[minmax(0,1fr)] items-start gap-x-5 gap-y-4 *:min-w-0 lg:grid-cols-[var(--panel-col)_minmax(0,1fr)] lg:[grid-template-areas:'panel_chart'_'panel_summary'_'panel_impacts'_'panel_map'] xl:grid-cols-[var(--panel-col)_minmax(0,1fr)_var(--summary-col)] xl:[grid-template-areas:'panel_chart_summary'_'panel_impacts_summary'_'panel_map_summary']"
-        style={columns({
-          panel: [panelOpen, 'minmax(280px,340px)'],
-          summary: [summaryOpen, 'minmax(260px,320px)'],
-        })}
-      >
-        <SidePanel
-          t={t}
-          locale={locale}
-          scenario={state.scenario}
-          setScenario={ctx.setScenario}
-          options={state.options}
-          setOptions={ctx.setOptions}
-          horizon={horizon}
-          setHorizon={(h: Horizon) => ctx.setUi((u) => ({ ...u, horizon: h }))}
-          rampEnd={state.scenario.rampEnd}
-          currentYear={ctx.currentYear}
-          climate={data.climate}
-          values={values}
-          worthCurrent={worthCurrent}
-          dataVersion={dataVersion}
-          available={(id) => leverAvailable(data, id)}
-          population={data.population}
-          open={panelOpen}
-          setOpen={setPanelOpen}
-          causePage={causePageLink(ctx.lang, ctx.setUi)}
-        />
-        <ChartCard {...props} />
-        <Summary
-          t={t}
-          locale={locale}
-          currentYear={ctx.currentYear}
-          result={shown}
-          perCapita={
-            shown ? worldPerCapita(shown.countries, data.countries, data.meta.baseYear) : null
-          }
-          completeYear={completeYearOf(state.scenario)}
-          horizon={horizon}
-          options={state.options}
-          wild={data.mammals?.wild}
-          species={data.species}
-          open={summaryOpen}
-          setOpen={setSummaryOpen}
-        />
-        {data.impacts && (
-          <Impacts t={t} locale={locale} impacts={data.impacts} result={shown} horizon={horizon} />
-        )}
-        <Suspense fallback={<section className={MAP_CARD} aria-busy="true" />}>
-          <MapCard
+      <ReadingsContext.Provider value={readings}>
+        <div
+          className="explore grid grid-cols-[minmax(0,1fr)] items-start gap-x-5 gap-y-4 *:min-w-0 lg:grid-cols-[var(--panel-col)_minmax(0,1fr)] lg:[grid-template-areas:'panel_chart'_'panel_summary'_'panel_impacts'_'panel_map'] xl:grid-cols-[var(--panel-col)_minmax(0,1fr)_var(--summary-col)] xl:[grid-template-areas:'panel_chart_summary'_'panel_impacts_summary'_'panel_map_summary']"
+          style={columns({
+            panel: [panelOpen, 'minmax(280px,340px)'],
+            summary: [summaryOpen, 'minmax(260px,320px)'],
+          })}
+        >
+          <SidePanel
             t={t}
             locale={locale}
-            lang={ctx.lang}
-            world={ctx.world}
-            countries={data.countries}
-            intensities={data.intensities}
-            climate={data.climate}
-            meta={data.meta}
-            landUse={data.landuse}
-            fires={data.fires}
+            scenario={state.scenario}
+            setScenario={ctx.setScenario}
+            options={state.options}
+            setOptions={ctx.setOptions}
+            horizon={horizon}
+            setHorizon={(h: Horizon) => ctx.setUi((u) => ({ ...u, horizon: h }))}
+            rampEnd={state.scenario.rampEnd}
             currentYear={ctx.currentYear}
-            folder={dataUrl(dataFolder(location.search), SITE_ROOT)}
-            files={__DATA_FILES__[dataFolder(location.search)] ?? []}
-            result={shown}
-            waste={data}
-            state={state}
-            setUi={ctx.setUi}
+            climate={data.climate}
+            values={values}
+            worthCurrent={worthCurrent}
+            dataVersion={dataVersion}
+            available={(id) => leverAvailable(data, id)}
+            population={data.population}
+            open={panelOpen}
+            setOpen={setPanelOpen}
+            causePage={causePageLink(ctx.lang, ctx.setUi)}
           />
-        </Suspense>
-      </div>
+          <ChartCard {...props} />
+          <Summary
+            t={t}
+            locale={locale}
+            currentYear={ctx.currentYear}
+            result={shown}
+            perCapita={
+              shown ? worldPerCapita(shown.countries, data.countries, data.meta.baseYear) : null
+            }
+            completeYear={completeYearOf(state.scenario)}
+            horizon={horizon}
+            options={state.options}
+            wild={data.mammals?.wild}
+            species={data.species}
+            open={summaryOpen}
+            setOpen={setSummaryOpen}
+          />
+          {data.impacts && (
+            <Impacts
+              t={t}
+              locale={locale}
+              impacts={data.impacts}
+              result={shown}
+              horizon={horizon}
+            />
+          )}
+          <Suspense fallback={<section className={MAP_CARD} aria-busy="true" />}>
+            <MapCard
+              t={t}
+              locale={locale}
+              lang={ctx.lang}
+              world={ctx.world}
+              countries={data.countries}
+              intensities={data.intensities}
+              climate={data.climate}
+              meta={data.meta}
+              landUse={data.landuse}
+              fires={data.fires}
+              currentYear={ctx.currentYear}
+              folder={dataUrl(dataFolder(location.search), SITE_ROOT)}
+              files={__DATA_FILES__[dataFolder(location.search)] ?? []}
+              result={shown}
+              waste={data}
+              state={state}
+              setUi={ctx.setUi}
+            />
+          </Suspense>
+        </div>
+      </ReadingsContext.Provider>
     </WorthContext.Provider>
   );
 };

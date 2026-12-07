@@ -929,5 +929,11 @@
     "combined": "Ensemble, les chiffres ne s'additionnent pas simplement : plusieurs leviers agissent sur les mêmes émissions.",
     "worth": "Variation du réchauffement : {v2050} en 2050, {v2100} en 2100.",
     "methodology": "Lire comment ces chiffres sont calculés dans la Méthodologie"
+  },
+  "readings": {
+    "diet": "Environ {kg} kg d'aliments animaux en moins par personne et par an, dont {meat} kg de viande.",
+    "dietHighIncome": "Environ {kg} kg d'aliments animaux en moins par personne et par an dans les pays à revenu élevé, dont {meat} kg de viande.",
+    "group": "Environ {kg} kg en moins par personne et par an.",
+    "foodWaste": "Environ {kg} kg de nourriture gaspillée en moins par personne et par an."
   }
 }

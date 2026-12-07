@@ -925,5 +925,11 @@
     "combined": "Used together, the figures do not simply add up, as several levers act on the same emissions.",
     "worth": "Change in warming: {v2050} by 2050, {v2100} by 2100.",
     "methodology": "Read how these figures are calculated in the Methodology"
+  },
+  "readings": {
+    "diet": "About {kg} kg less animal food a person a year, {meat} kg of it meat.",
+    "dietHighIncome": "About {kg} kg less animal food a person a year in high-income countries, {meat} kg of it meat.",
+    "group": "About {kg} kg less a person a year.",
+    "foodWaste": "About {kg} kg less food wasted a person a year."
   }
 }

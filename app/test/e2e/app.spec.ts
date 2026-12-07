@@ -1132,6 +1132,21 @@ test('a scenario’s own lever timings are counted under the ramp, and the butto
   await expect(page).toHaveURL(/ev=100/);
 });
 
+test('the diet and food waste read as kilograms less per person a year', async ({ page }) => {
+  await open(page, `${START}&shift=50&fw=50`);
+  await openDiet(page);
+  const diet = page.locator('details[data-group="diet"]');
+  await expect(diet.locator('[data-reading]').first()).toContainText(
+    'kg less animal food a person a year',
+  );
+  await page.locator('details[data-group="levers-waste"] > summary').click();
+  await expect(page.locator('[data-lever="foodWaste"] [data-reading]')).toContainText(
+    'kg less food wasted a person a year',
+  );
+  await page.locator('#shift').fill('0');
+  await expect(diet.locator('[data-reading]')).toHaveCount(0);
+});
+
 test('each group and lever shows the warming it would avoid alone, in full', async ({ page }) => {
   await open(page);
   const pill = (id: string) => page.locator(`[data-worth="${id}"]`);

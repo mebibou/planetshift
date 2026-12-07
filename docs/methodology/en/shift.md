@@ -45,6 +45,8 @@ A 100% shift means no animal farmed for food: every animal group's production fa
 
 With *high-income countries only*, countries outside the World Bank's high-income group keep their diet.
 
+**Per person.** Under the slider, the shift reads as kg of animal food less per person a year, and the meat among them: each group's food supply in the Food Balance Sheets times its share, over the people of the countries the shift applies to, in the base year. It is food as supplied, which includes what homes waste, and meat is in carcass weight, so it is more than what is eaten. At full adoption it is about 49 kg of meat, 92 kg of milk, 11 kg of eggs and 20 kg of fish and seafood a person a year worldwide, about twice that in high-income countries. Each animal food's slider gives its own figure.
+
 ## 3. What is added
 
 The protein (or kcal) removed is added to plant items in the chosen replacement mix:
