@@ -99,12 +99,13 @@ The interface adds its own keys when they differ from their defaults (`src/app/u
 | `change` | `production`, `emissions`, `land` | `emissions` |
 | `group` | `all` or a food group: the food of the production and emissions layers, and of the Change layer of either | `all` |
 | `gas` | `co2e`, `co2`, `ch4`, `n2o` | `co2e` |
-| `chart` | `temperature`, `avoided`, `cause`, `sealevel`, `ocean` | `temperature` |
+| `chart` | `temperature`, `avoided`, `cause`, `emissions`, `sealevel`, `ocean` | `temperature` |
 | `to` | `2050`, `2100` | `2050` |
 | `mapview` | `map`, `table` | `map` |
 | `range` | `full`, `recent`: the charts' start year | `full` |
 | `causegas` | `all`, `co2`, `ch4`, `n2o`: the gas of the Causes of warming chart | `all` |
 | `avoidedview` | `total`, `food`: the Warming avoided chart in all, or stacked by food | `total` |
+| `emgas` | `co2e`, `co2`: the Emissions chart's every greenhouse gas as CO₂e, or net CO₂ | `co2e` |
 | `per` | `country`, `farmland`: the species layer's count by country or per Mha of farmland | `country` |
 
 The URL also keeps `data=`. A shared link therefore reopens the same controls, options and view. `?view=link` opens Explore on the Causes of warming tab, and the URL is rewritten to `?chart=cause`.
@@ -281,6 +282,10 @@ A crossing year is the first year the 20-year centred mean reaches the level. Th
 - for each level, the year it is reached without and with the shift (or "not before 2100")
 - the share of the gap to each level that the shift closes in 2100, (baseline − scenario) ÷ (baseline − level)
 - the scenario's peak warming before 2100, or that it is still rising then.
+
+**Net zero** (`src/model/netZero.ts`, its lines in `src/app/summary.ts`). Each run returns `worldNet`: the world's net CO₂ and CO₂e (GWP100) on the run's years, without the levers (`climate.json`'s `worldEmissions` for the SSP plus the population baseline's farm change) and with them (plus the run's yearly change in every gas and the HFCs' CO₂e beyond HFC-134a's), and the first year each stays at or below zero to 2100. The summary's "Net zero" lists both years without and with the levers. A note under them names the options on that change the warming but not these emissions (permafrost, the data centres, the people on Earth). Without `worldEmissions`, `worldNet` is null and the section is hidden. The Methodology is in `climate.md`, *Net zero*.
+
+The Emissions tab (`src/chart/emissions.ts`) draws the same net emissions in Gt a year from 2015 to the horizon. Without the levers, it uses the SSP's own emissions before this year, then `worldNet.baseline`. With the levers, it starts this year (`emissionsPaths`). A Gas switch (`emgas`) switches the chart between every greenhouse gas as CO₂e and net CO₂. A line marks zero. A dot on it marks each net-zero year: hollow for the baseline and filled for the scenario, like the temperature chart's crossings. When both fall in the same year, there is one dot. The emissions have no climate uncertainty, so the chart has no range switch and no band. Its CSV is `emissionsRows` in `src/app/download.ts`.
 
 **What the warming means** (`src/ui/Impacts.tsx`, its reading in `src/app/impacts.ts`, tested in `test/ui/impacts.test.ts`) is a card between the summary and the map. It reads `impacts.json` at the warming each future reaches at the horizon: the 20-year centred mean of the baseline's and the scenario's medians, as the crossing years use (`futuresAt`). It opens on six tiles (`headlineRows`), each with its icon and "without → with": land species, coral reefs, ice-free Arctic summers, heatwave exposure, once-in-50-year heat extremes and droughts. They are the same at every horizon. Where a future lies below what a source assessed, the tile says so in place of a figure and moves after the others. The full table follows, folded: a column for each future, with that warming above it, and a group of rows for each source, with the levels the source assessed. A row is read linearly between the two levels around the warming, each of its central value and bounds on its own (`readRow`), and gives nothing beyond the highest or below the lowest level. For a source that stops at 2 °C (`jointly`), a future above it gets at least the 2 °C value (`atLeast`, shown as *≥ 99%*), as these impacts only grow with warming; the row's (i) says so. A cell shows the central value, or the range when the row has no central value. Each row's (i) gives what it counts, the values assessed at each level, the source's range at each future and the reference. The climate's own 5–95% is not used. Without `impacts.json` the card is not shown. Its Methodology page is `impacts.md`.
 

@@ -1,4 +1,5 @@
 import { GROUP_CHOICES } from './groups';
+import { NET_GASES, type NetGas } from '../model/netZero';
 import { LEVER_PAGE_IDS, type LeverPageId } from './leverPages';
 import { CAUSE_GASES, type CauseGas } from '../chart/series';
 import {
@@ -22,7 +23,15 @@ export type View = (typeof VIEWS)[number];
 /** The views the header lists by default; the deep-time prototype only once opened by its URL. */
 export const NAV_VIEWS: readonly View[] = ['explore', 'methodology'];
 
-export const CHARTS = ['temperature', 'cause', 'avoided', 'sealevel', 'ocean', 'waste'] as const;
+export const CHARTS = [
+  'temperature',
+  'cause',
+  'avoided',
+  'emissions',
+  'sealevel',
+  'ocean',
+  'waste',
+] as const;
 export type ChartTab = (typeof CHARTS)[number];
 export const HORIZONS = ['2050', '2100'] as const;
 export type Horizon = (typeof HORIZONS)[number];
@@ -38,6 +47,9 @@ export type WasteView = (typeof WASTE_VIEWS)[number];
 /** The Warming avoided chart's views: the total, or stacked by the food each lever shifts. */
 export const AVOIDED_VIEWS = ['total', 'food'] as const;
 export type AvoidedView = (typeof AVOIDED_VIEWS)[number];
+/** The Emissions chart's gases: every greenhouse gas as CO₂e, or net CO₂. */
+export const EMISSIONS_GASES = NET_GASES;
+export type EmissionsGas = NetGas;
 
 export interface UiState {
   view: View;
@@ -56,6 +68,7 @@ export interface UiState {
   wasteOf: WasteOf;
   wasteView: WasteView;
   avoidedView: AvoidedView;
+  emissionsGas: EmissionsGas;
   firesOf: FiresOf;
 }
 
@@ -75,6 +88,7 @@ export const DEFAULT_UI: UiState = {
   wasteOf: 'food',
   wasteView: 'food',
   avoidedView: 'total',
+  emissionsGas: 'co2e',
   firesOf: 'burned',
 };
 
@@ -95,6 +109,7 @@ const UI_KEYS = {
   wasteOf: 'waste',
   wasteView: 'wasteview',
   avoidedView: 'avoidedview',
+  emissionsGas: 'emgas',
   firesOf: 'fire',
 };
 const KEPT_KEYS = ['data'];
@@ -125,6 +140,7 @@ export const parseUi = (query: string): UiState => {
     wasteOf: oneOf(WASTE_OF, p.get(UI_KEYS.wasteOf), DEFAULT_UI.wasteOf),
     wasteView: oneOf(WASTE_VIEWS, p.get(UI_KEYS.wasteView), DEFAULT_UI.wasteView),
     avoidedView: oneOf(AVOIDED_VIEWS, p.get(UI_KEYS.avoidedView), DEFAULT_UI.avoidedView),
+    emissionsGas: oneOf(EMISSIONS_GASES, p.get(UI_KEYS.emissionsGas), DEFAULT_UI.emissionsGas),
     firesOf: oneOf(FIRES_OF, p.get(UI_KEYS.firesOf), DEFAULT_UI.firesOf),
   };
 };

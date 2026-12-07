@@ -424,6 +424,24 @@
     "value": "{value}",
     "caption": "The pH of the surface ocean, from FaIR's CO₂ in the air and the chemistry of seawater. A lower pH is a more acidic ocean. Only the CO₂ the levers avoid changes the pH. Methane and air pollution do not. The observed line is the Copernicus Marine Service's global mean since 1985 (Generated using E.U. Copernicus Marine Service Information; doi:10.48670/moi-00224)."
   },
+  "emissionsChart": {
+    "title": "Net emissions",
+    "label": "The world's net emissions to {year}, without and with the levers, and the year each reaches zero",
+    "unit": {
+      "co2": "Gt CO₂ a year",
+      "co2e": "Gt CO₂e a year"
+    },
+    "value": "{value} Gt",
+    "gas": "Gas",
+    "gases": {
+      "co2": "CO₂",
+      "co2e": "All greenhouse gases"
+    },
+    "caption": {
+      "co2": "The world's net CO₂ each year, from fossil fuels, industry and land use, with carbon removal subtracted. It is the scenario's, as FaIR runs it, without the levers and with them. A dot marks the year net emissions reach zero and stay there.",
+      "co2e": "The world's net greenhouse gas emissions each year, as CO₂e at GWP100: CO₂, methane, N₂O and the fluorinated gases that net-zero pledges count, with carbon removal subtracted. They are the scenario's, as FaIR runs them, without the levers and with them. A dot marks the year net emissions reach zero and stay there."
+    }
+  },
   "seaLevelChart": {
     "title": "Sea-level rise",
     "label": "Sea-level rise to {year}: observed, modelled, and modelled with levers, with their likely ranges",
@@ -621,6 +639,7 @@
       "temperature": "Global temperature",
       "avoided": "Warming avoided",
       "cause": "Causes of warming",
+      "emissions": "Emissions",
       "sealevel": "Sea level",
       "ocean": "Ocean pH",
       "waste": "Waste"
@@ -677,6 +696,24 @@
     "below": "below {level} even without the levers",
     "peak": "Peak warming with the levers: {value} in {year}.",
     "peakRising": "With the levers, warming is still rising in {year}: {value}."
+  },
+  "netZero": {
+    "title": "Net zero",
+    "co2": "CO₂",
+    "co2e": "All greenhouse gases",
+    "line": "{gases}: {text}.",
+    "never": "not reached before {end}, with or without the levers",
+    "reached": "in {year}, with or without the levers",
+    "without": "in {year} without the levers",
+    "withoutNever": "not before {end} without the levers",
+    "with": "in {year} with them",
+    "withNever": "not before {end} with them",
+    "uncounted": "These years leave out {parts}, which the temperature counts.",
+    "uncountedParts": {
+      "permafrost": "the permafrost's release",
+      "dataCentres": "the data centres' extra electricity",
+      "people": "the other emissions of the number of people you set"
+    }
   },
   "impacts": {
     "title": "What the warming means",
@@ -816,6 +853,7 @@
     "chartText": {
       "temperature": "Each year from 1850 to 2100: observed temperature, modelled temperature and, from this year, modelled temperature with levers, both with their 5–95% ranges, and warming from natural factors only.",
       "avoided": "Each year to 2100: the warming the levers avoid, with its 5–95% range.",
+      "emissions": "Each year from 2015 to 2100: the world's net greenhouse gases as CO₂e (GWP100) and net CO₂, without the levers and, from this year, with them, in Gt a year.",
       "sealevel": "Each year from 1900 to 2100: observed sea level, the modelled rise from 2000 and, from this year, the modelled rise with levers, both with their likely (17–83%) ranges, in cm.",
       "ocean": "Each year to 2100: the observed surface ocean pH, the modelled pH and, from this year, the modelled pH with levers, both with their 5–95% ranges.",
       "cause": "Each year from 1850 to 2100 under the chosen scenario: warming by cause with its range, observed temperature and farm emissions by gas.",

@@ -30,6 +30,7 @@ import {
   GAS_LEVER_CAUSES,
 } from '../levers/registry';
 import { MODULES } from '../levers/modules';
+import { worldNet, type Uncounted, type WorldNet } from './netZero';
 import type {
   CountryContext,
   CountryPart,
@@ -2709,6 +2710,34 @@ const breakdownOf = (
   } as Omit<Breakdown['summary'], 'byFood'>;
 };
 
+/** The options on that change the baseline's warming but not the world's emissions. */
+const uncountedOf = (options: Options): Uncounted[] =>
+  (
+    [
+      ['permafrost', MODULES.some((m) => m.id === 'permafrost') && options.permafrost === 'on'],
+      ['dataCentres', options.dataCentres === 'iea'],
+      ['people', options.people !== undefined],
+    ] as const
+  )
+    .filter(([, on]) => on)
+    .map(([u]) => u);
+
+/** The world's net emissions without and with the levers, when the data has the SSP's. */
+const worldNetOf = (
+  prepared: Prepared,
+  options: Options,
+  currentYear: number,
+  years: readonly number[],
+  change: readonly GasVector[],
+  extraCo2e: readonly number[],
+): WorldNet | null => {
+  const world = prepared.data.climate.worldEmissions?.[options.ssp];
+  const adjustment = adjustmentOf(prepared, options, currentYear).slice(
+    Math.max(0, currentYear - prepared.baseYear),
+  );
+  return world ? worldNet(world, years, adjustment, change, extraCo2e, uncountedOf(options)) : null;
+};
+
 export const startPrepared = (
   prepared: Prepared,
   scenario: Scenario,
@@ -2808,6 +2837,14 @@ export const startPrepared = (
     baselineEmissions: baselinePath,
     scenarioEmissions: baselinePath.map((e, i) => addGas(e, farmDifference[i] as GasVector)),
     seaLevel: seaPaths,
+    worldNet: worldNetOf(
+      prepared,
+      options,
+      currentYear,
+      years,
+      differenceIn.median,
+      world.reduce((acc, w) => addSeries(acc, w.part.co2eAdjustment ?? []), zerosOn(years)),
+    ),
     ocean: oceanOf(
       fair,
       climate,

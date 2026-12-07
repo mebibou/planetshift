@@ -1185,6 +1185,34 @@ test('the temperature chart marks the Paris Agreement levels and natural factors
   await expect(lines.nth(3)).toContainText('°C');
 });
 
+test('the summary gives the year net emissions reach zero, and what it leaves out', async ({
+  page,
+}) => {
+  await open(page, `${START}&ssp=ssp126`);
+  const lines = page.locator('.net-zero-summary li');
+  await expect(lines).toHaveCount(2);
+  await expect(lines.nth(0)).toContainText('All greenhouse gases: not reached before 2100');
+  await expect(lines.nth(1)).toContainText(/^CO₂: in 20\d\d/);
+  await expect(page.locator('.net-zero-note')).toContainText('permafrost');
+  await open(page, `${START}&ssp=ssp126&pf=off&dc=ssp`);
+  await expect(page.locator('.net-zero-note')).toHaveCount(0);
+});
+
+test('the Emissions tab draws net emissions to zero, by gas', async ({ page }) => {
+  await open(page, `${START}&ssp=ssp126&to=2100`);
+  await page.locator('#chart-tab-emissions').click();
+  const chart = page.locator('.emissions-chart');
+  await expect(chart.locator('.baseline-line')).toHaveCount(1);
+  await expect(chart.locator('.scenario-line')).toHaveCount(1);
+  await expect(chart.locator('.zero')).toHaveCount(1);
+  await expect(chart.locator('.axis-title')).toHaveText('Gt CO₂e a year');
+  await expect(chart.locator('.net-zero-mark')).toHaveCount(0);
+  await page.locator('label[for="emgas-co2"]').click();
+  await expect(chart.locator('.axis-title')).toHaveText('Gt CO₂ a year');
+  await expect(chart.locator('.net-zero-mark')).toHaveCount(1);
+  await expect(page).toHaveURL(/emgas=co2/);
+});
+
 test('the temperature chart marks El Niño and La Niña years on the observed line', async ({
   page,
 }) => {

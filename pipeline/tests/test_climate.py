@@ -249,3 +249,20 @@ def test_co2s_gas_view_keeps_land_use_as_its_run_as_the_albedo_stays_prescribed(
     assert by_gas["co2"]["total"] == pytest.approx(
         climate.anomaly(years, runs["full"] - runs["all:co2"])
     )
+
+
+def test_world_emissions_are_kg_from_2015_with_the_kyoto_fgases_at_their_gwp100():
+    years = np.arange(2010, 2105)
+    ones = np.ones(len(years))
+    emissions = {s: ones * 2 for s in (*climate.WORLD_SPECIES.values(), "CFC-11", "HCFC-22")}
+    emissions |= {s: ones for s in climate.KYOTO_FGAS_GWP100}
+    world = climate.world_emissions(emissions, years)
+    assert world["years"][0] == 2015
+    assert world["years"][-1] == 2100
+    assert world["co2Ffi"][0] == 2e12
+    assert world["co2Afolu"][0] == 2e12
+    assert world["ch4"][0] == 2e9
+    assert world["n2o"][0] == 2e9
+    assert world["fgasCo2e"][0] == pytest.approx(
+        1e6 * sum(climate.KYOTO_FGAS_GWP100.values()), rel=1e-3
+    )

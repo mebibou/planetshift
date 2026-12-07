@@ -15,6 +15,7 @@ import { SUMMARY_MODULES } from '../levers/registry';
 import type { Format } from '../levers/types';
 import type { Mammals, Species } from '../data/types';
 import type { Options, ScenarioResult } from '../model/api';
+import { NET_GASES, type WorldNet } from '../model/netZero';
 import { mammalRatio, type MammalRatio } from './mammals';
 import { fishTotal, speciesTotal, type FishTotal, type SpeciesTotal } from './species';
 import { waterTotal, type WaterTotal } from './water';
@@ -31,19 +32,33 @@ export const LIVE_DELAY_MS = 800;
 const levelText = (locale: string, level: number) =>
   formatTemperature(locale, level, Number.isInteger(level) ? 0 : 1);
 
+/** The texts a crossing is told with: a warming level's, or net zero's. */
+type Crossing = 'milestones' | 'netZero';
+
 /** The year a level is crossed, or that it is not by `end`. */
-const yearText = (t: T, year: number | null, end: number, key: 'with' | 'without'): string =>
-  year === null ? t(`milestones.${key}Never`, { end }) : t(`milestones.${key}`, { year });
+const yearText = (
+  t: T,
+  year: number | null,
+  end: number,
+  key: 'with' | 'without',
+  texts: Crossing,
+): string => (year === null ? t(`${texts}.${key}Never`, { end }) : t(`${texts}.${key}`, { year }));
 
 /** When a level is crossed: never, the same year with and without the levers, or each year. */
-const crossingText = (m: Milestone, end: number, t: T): string =>
+const crossingText = (
+  m: Pick<Milestone, 'baseline' | 'scenario'>,
+  end: number,
+  t: T,
+  texts: Crossing = 'milestones',
+): string =>
   m.baseline === null && m.scenario === null
-    ? t('milestones.never', { end })
+    ? t(`${texts}.never`, { end })
     : m.baseline === m.scenario
-      ? t('milestones.reached', { year: m.baseline ?? end })
-      : [yearText(t, m.baseline, end, 'without'), yearText(t, m.scenario, end, 'with')].join(
-          t('milestones.separator'),
-        );
+      ? t(`${texts}.reached`, { year: m.baseline ?? end })
+      : [
+          yearText(t, m.baseline, end, 'without', texts),
+          yearText(t, m.scenario, end, 'with', texts),
+        ].join(t('milestones.separator'));
 
 /** The scenario's likely range of the crossing, when it is more than its median year. */
 const rangeText = ({ early, late, scenario }: Milestone, t: T): string =>
@@ -90,6 +105,30 @@ export interface Stat {
   detail?: string;
   className?: string;
 }
+
+/** When net CO₂ and net greenhouse gases reach zero, without and with the levers. */
+export const netZeroLines = (net: WorldNet, end: number, t: T): string[] =>
+  NET_GASES.map((g) =>
+    t('netZero.line', {
+      gases: t(`netZero.${g}`),
+      text: crossingText(
+        { baseline: net.netZero.baseline[g], scenario: net.netZero.scenario[g] },
+        end,
+        t,
+        'netZero',
+      ),
+    }),
+  );
+
+/** What changes the warming but is not in these emissions, when an option puts it in. */
+export const netZeroNote = (net: WorldNet, t: T): string =>
+  net.uncounted.length
+    ? t('netZero.uncounted', {
+        parts: net.uncounted
+          .map((u) => t(`netZero.uncountedParts.${u}`))
+          .join(t('milestones.separator')),
+      })
+    : '';
 
 /** The lines on the Paris Agreement's levels: when each is crossed, the gap closed, the peak. */
 export const parisLines = (ms: Milestones, t: T, locale: string): string[] =>

@@ -598,6 +598,29 @@ write('climate.json', {
     ]),
   ),
   naturalOnly: bandSeries(natural, 1850, 2100, () => 0.04),
+  // From 2025, CO₂ falls by `fall` of its 2025 level a year: SSP1-2.6's net CO₂ is below zero from 2088.
+  worldEmissions: Object.fromEntries(
+    [
+      ['ssp126', 0.016],
+      ['ssp245', 0.006],
+      ['ssp370', -0.004],
+    ].map(([s, fall]) => {
+      const ys = years(2015, 2100);
+      const path = (start, y) =>
+        Number((start * (1 - fall * Math.max(0, y - 2025))).toPrecision(4));
+      return [
+        s,
+        {
+          years: ys,
+          co2Ffi: ys.map((y) => path(36e12, y)),
+          co2Afolu: ys.map((y) => path(4e12, y)),
+          ch4: ys.map(() => 0.37e12),
+          n2o: ys.map(() => 12e9),
+          fgasCo2e: ys.map(() => 1.5e12),
+        },
+      ];
+    }),
+  ),
   permafrost: {
     kgCPerDegree: { median: 20.8e12, low: 3.8e12, high: 48.3e12 },
     ch4Share: 0.1346,
