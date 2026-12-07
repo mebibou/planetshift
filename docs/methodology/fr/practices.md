@@ -161,6 +161,21 @@ Si un gaz n'a toujours pas de répartition, il prend la première trouvée dans 
 
 `world[item]` est la répartition de chaque produit sur tous les pays, pondérée par leurs émissions pour ce produit (intensité × (production moins transformation)). Pour garder le fichier léger, le produit d'un pays est omis quand le pays ne le produit pas, ou quand sa répartition est égale à celle du monde. L'application lit alors celle du monde. Les parts sont arrondies à trois décimales et leur somme vaut 1.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Additifs alimentaires | 25 % | *2035* | *50 à 100 USD* | physique |
+| Sélection et alimentation | 25 % | *2050* | *0 à 20 USD* | physique |
+| Gestion des effluents | 33 % | *2040* | *50 à 100 USD* | physique |
+| Rizières drainées | 67 % | *2040* | *0 à 20 USD* | physique |
+| Moins d'azote, mieux employé | 67 % | *2040* | *0 à 20 USD* | physique |
+| Énergie propre à la ferme | *80 %* | *2050* | *50 à 100 USD* | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf) ; [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [AIE, Net Zero Roadmap, mise à jour 2023](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Hypothèses
 
 - Une seule réduction par pratique s'applique à chaque source et à chaque gaz qu'elle vise. La hausse du N₂O des rizières drainées est déduite de la baisse du méthane en équivalents CO₂ sur 100 ans.

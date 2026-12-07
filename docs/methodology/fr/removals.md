@@ -114,6 +114,19 @@ Ces rythmes ne comptent pas les effets secondaires sur les rendements ou sur le 
 
 Les valeurs, avec une ligne de justification pour chacune, sont dans `pipeline/removals.csv`. Le code qui les décline par pays est `pipeline/planetshift_pipeline/removals.py`, avec la zone climatique de chaque pays dans `pipeline/removals_zones.csv`. Le résultat est `removals.json`.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Couverts végétaux | *50 %* | *2045* | 20 à 50 USD | physique |
+| Arbres dans les fermes | 100 % | *2050* | 50 à 100 USD | physique |
+| Biochar | 100 % | *2050* | 50 à 100 USD | physique |
+| Poudre de roche (expérimental) | *30 %* | *2050* | 100 à 200 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf) ; [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf).
+
 ## Hypothèses
 
 - Les rythmes sont par hectare de terres où la pratique est adoptée, en tonnes de CO₂ par an, médiane et fourchette probable.

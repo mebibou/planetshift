@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   causeSizes,
   PANEL_GROUPS,
@@ -6,7 +6,7 @@ import {
   panelOrder,
   type CauseSection,
 } from '../app/panelOrder';
-import type { Horizon } from '../app/url';
+import type { Horizon, PanelView } from '../app/url';
 import type { Worth, WorthId } from '../app/worth';
 import type { Climate, ModuleCause } from '../data/types';
 import { formatTemperature } from '../i18n/format';
@@ -16,13 +16,14 @@ import { DietGroup, type PanelProps } from './DietGroup';
 import { HorizonSwitch } from './HorizonSwitch';
 import { Info } from './Info';
 import { LeverGroup } from './LeverGroup';
-import { OptionsGroup } from './OptionsGroup';
+import { OptionsDialog } from './OptionsDialog';
 import { QuickPair } from './QuickPair';
 import { Slider } from './Slider';
 import { PeopleControl } from './PeopleControl';
 import type { PopulationData } from '../levers/population/data';
 import { IconTabs } from './IconTabs';
-import { MenuHead } from './MenuHead';
+import { MENU_TOGGLE, MenuHead } from './MenuHead';
+import { Icon } from './Icon';
 import { Steady } from './Steady';
 import { HINT, LINK_BUTTON } from './classes';
 import { changedOptions } from '../controls/panelModel';
@@ -105,6 +106,10 @@ export interface SidePanelProps extends PanelProps {
   setOpen: (open: boolean) => void;
   /** The link to a cause's lever page, if it has one. */
   causePage?: (cause: ModuleCause) => InAppLink | undefined;
+  view: PanelView;
+  setView: (view: PanelView) => void;
+  /** The Goals view's content. */
+  goals: ReactNode;
 }
 
 /**
@@ -217,56 +222,64 @@ const Cause = ({
   );
 };
 
-type PanelView = 'levers' | 'options';
-
-/** The panel's two views, the Options tab counting the options changed from their defaults. */
+/** The panel's two views: the levers moved by hand, or a goal the search reaches. */
 const PanelTabs = ({
   t,
-  options,
   view,
   setView,
 }: {
   t: T;
-  options: Options;
   view: PanelView;
   setView: (v: PanelView) => void;
-}) => {
+}) => (
+  <IconTabs<PanelView>
+    wide
+    label={t('panel.label')}
+    prefix="panel"
+    tabs={[
+      { value: 'levers', icon: 'levers', label: <Steady text={t('panel.levers')} /> },
+      { value: 'goals', icon: 'goals', label: <Steady text={t('panel.goals')} /> },
+    ]}
+    value={view}
+    onChange={setView}
+  />
+);
+
+/**
+ * The cog beside the panel's heading, drawn as the collapse button beside it: it opens the method
+ * options in a dialog and counts those changed from their defaults.
+ */
+const OptionsButton = ({ t, options, onOpen }: { t: T; options: Options; onOpen: () => void }) => {
   const count = changedOptions(options);
+  const label = count > 0 ? t('options.titleChanged', { count }) : t('options.title');
   return (
-    <IconTabs<PanelView>
-      wide
-      label={t('panel.label')}
-      prefix="panel"
-      tabs={[
-        { value: 'levers', icon: 'levers', label: <Steady text={t('panel.levers')} /> },
-        {
-          value: 'options',
-          icon: 'options',
-          label: (
-            <>
-              <Steady text={t('options.title')} />
-              {count > 0 && (
-                <span
-                  className="rounded-full bg-accent px-1.5 text-[0.72rem] leading-[1.4] font-bold text-accent-ink"
-                  title={t('options.changed', { count })}
-                >
-                  {count}
-                </span>
-              )}
-            </>
-          ),
-        },
-      ]}
-      value={view}
-      onChange={setView}
-    />
+    <button
+      type="button"
+      id="panel-options-button"
+      className={`${MENU_TOGGLE} relative border-transparent bg-transparent`}
+      aria-haspopup="dialog"
+      aria-label={label}
+      title={label}
+      onClick={onOpen}
+    >
+      <Icon name="options" />
+      {count > 0 && (
+        <span
+          className="options-count absolute -top-1 -right-1 rounded-full bg-accent px-1.5 text-[0.7rem] leading-[1.4] font-bold text-accent-ink"
+          aria-hidden="true"
+        >
+          {count}
+        </span>
+      )}
+    </button>
   );
 };
 
 /** The panel beside the charts: when levers are in place, the levers by cause, the options. */
 export const SidePanel = (props: SidePanelProps) => {
   const { t, locale, options, horizon, scenario, setScenario, climate, values } = props;
-  const [view, setView] = useState<PanelView>('levers');
+  const { view, setView } = props;
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const sizes = causeSizes(climate, options, horizon);
   const order = usePanelOrder(
     sizes,
@@ -288,6 +301,7 @@ export const SidePanel = (props: SidePanelProps) => {
         controls="panel-content"
         side="left"
         rail="lg:hidden"
+        actions={<OptionsButton t={t} options={options} onOpen={() => setOptionsOpen(true)} />}
         title={
           <h2 className="panel-heading m-0 text-[0.78rem] tracking-[0.06em] text-muted uppercase">
             {t('explore.panel')}
@@ -298,7 +312,7 @@ export const SidePanel = (props: SidePanelProps) => {
         <HorizonSwitch t={t} horizon={horizon} setHorizon={props.setHorizon} />
       </div>
       <div id="panel-content" className="grid gap-[18px]" hidden={!props.open}>
-        <PanelTabs t={t} options={options} view={view} setView={setView} />
+        <PanelTabs t={t} view={view} setView={setView} />
         <div
           role="tabpanel"
           id="panel-panel-levers"
@@ -356,13 +370,21 @@ export const SidePanel = (props: SidePanelProps) => {
         </div>
         <div
           role="tabpanel"
-          id="panel-panel-options"
-          aria-labelledby="panel-tab-options"
-          hidden={view !== 'options'}
+          id="panel-panel-goals"
+          aria-labelledby="panel-tab-goals"
+          hidden={view !== 'goals'}
         >
-          <OptionsGroup t={t} options={options} setOptions={props.setOptions} />
+          {view === 'goals' && props.goals}
         </div>
       </div>
+      {optionsOpen && (
+        <OptionsDialog
+          t={t}
+          options={options}
+          setOptions={props.setOptions}
+          onClose={() => setOptionsOpen(false)}
+        />
+      )}
     </aside>
   );
 };

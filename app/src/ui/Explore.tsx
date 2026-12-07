@@ -27,6 +27,7 @@ import type { Options } from '../model/api';
 import type { RunResult } from '../model/engine';
 import { completeYearOf } from '../model/timePath';
 import { SidePanel } from './Panel';
+import { GoalsPanel } from './GoalsPanel';
 import { Impacts } from './Impacts';
 import { Summary } from './Summary';
 import { CARD, LINK_BUTTON, MAP_CARD } from './classes';
@@ -432,6 +433,24 @@ export const Explore = (props: ExploreProps) => {
             open={panelOpen}
             setOpen={setPanelOpen}
             causePage={causePageLink(ctx.lang, ctx.setUi)}
+            view={state.ui.panel}
+            setView={(panel) => ctx.setUi((u) => ({ ...u, panel }))}
+            goals={
+              <GoalsPanel
+                t={t}
+                locale={locale}
+                ui={state.ui}
+                setUi={(change) => ctx.setUi((u) => ({ ...u, ...change(u) }))}
+                scenario={state.scenario}
+                setScenario={ctx.setScenario}
+                options={state.options}
+                model={ctx.model}
+                currentYear={ctx.currentYear}
+                horizon={horizon}
+                dataVersion={dataVersion}
+                loadAll={ctx.loadAll}
+              />
+            }
           />
           <ChartCard {...props} />
           <Summary

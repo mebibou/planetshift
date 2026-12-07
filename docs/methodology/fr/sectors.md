@@ -410,6 +410,21 @@ Le gain du levier des voitures électriques est d'environ 41 % du CO₂ d'échap
 
 `sectors.json` contient les données des secteurs. Le code est `pipeline/planetshift_pipeline/sectors.py`, et les données de scénarios de l'AR6 sont lues par `pipeline/planetshift_pipeline/sources/ar6db.py`. Les co-émissions sont dans `coemissions.json` (voir *Comment le modèle les additionne* ci-dessus). Les leviers sont calculés dans `app/src/levers/energy/model.ts`.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Voitures électriques | *90 %* | *2050* | *20 à 50 USD* | physique |
+| Camions électriques | *60 %* | *2050* | *50 à 100 USD* | physique |
+| Moins d'avion | 20 % | 2050 | non chiffré | comportement, dépassable |
+| Carburant d'aviation propre | 70 % | 2050 | *100 à 200 USD* | physique |
+| Transport maritime propre | 85 % | *2050* | *100 à 200 USD* | physique |
+| Électricité renouvelable | 95 % | *2045* | 0 à 20 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [AIE, Net Zero Roadmap, mise à jour 2023](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Hypothèses
 
 - Les émissions de chaque secteur suivent la forme de leur scénario, ramenée à un inventaire : route 5,97 et transport maritime 0,98 milliard de tonnes de CO₂ en 2022 (CEDS), aviation 0,95 et électricité 14,15 en 2023.

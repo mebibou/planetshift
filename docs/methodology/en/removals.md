@@ -114,6 +114,19 @@ These rates do not count side effects on yields or on nitrous oxide from soils. 
 
 The values, with one line of reasoning for each, are in `pipeline/removals.csv`. The code that expands them to countries is `pipeline/planetshift_pipeline/removals.py`, with the climate zone of each country in `pipeline/removals_zones.csv`. The result is `removals.json`.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Cover crops | *50%* | *2045* | USD 20–50 | physical |
+| Trees on farms | 100% | *2050* | USD 50–100 | physical |
+| Biochar | 100% | *2050* | USD 50–100 | physical |
+| Rock dust (experimental) | *30%* | *2050* | USD 100–200 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf); [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf).
+
 ## Assumptions
 
 - Rates are per hectare of land where the practice is adopted, in tonnes of CO₂ a year, median and likely range.

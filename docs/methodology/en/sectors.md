@@ -410,6 +410,21 @@ The electric car lever's saving is about 41% of tailpipe CO₂ on today's world 
 
 `sectors.json` holds the sector data. The code is `pipeline/planetshift_pipeline/sectors.py`, with the AR6 scenario data read by `pipeline/planetshift_pipeline/sources/ar6db.py`. The co-emissions are in `coemissions.json` (see *How the model adds them up* above). The levers are computed in `app/src/levers/energy/model.ts`.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Electric cars | *90%* | *2050* | *USD 20–50* | physical |
+| Electric trucks | *60%* | *2050* | *USD 50–100* | physical |
+| Less flying | 20% | 2050 | not costed | behaviour, can be passed |
+| Clean aviation fuel | 70% | 2050 | *USD 100–200* | physical |
+| Clean shipping | 85% | *2050* | *USD 100–200* | physical |
+| Renewable electricity | 95% | *2045* | USD 0–20 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [IEA Net Zero Roadmap, 2023 update](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Assumptions
 
 - Each sector's emissions are its scenario's shape scaled to an inventory: road 5.97 and shipping 0.98 billion tonnes of CO₂ in 2022 (CEDS), aviation 0.95 and electricity 14.15 in 2023.

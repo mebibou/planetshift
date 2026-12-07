@@ -246,6 +246,20 @@ Certaines industries n'ont pas de levier à elles. Soit les scénarios ne leur d
 - **Le textile et l'habillement** : 0,944 milliard de tonnes de CO₂e en 2023, dont 55 % pour la production des matières (Apparel Impact Institute, *Taking Stock* 2025). L'essentiel est l'électricité et la chaleur des filatures et des usines d'Asie. Les scénarios ne leur donnent pas de trajectoire, et il n'existe pas d'année de base ouverte pour eux. La chaleur des filatures est dans le reste de l'industrie.
 - **La construction** : ses émissions intrinsèques sont surtout celles de l'acier et du ciment, que l'industrie propre couvre déjà.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Bâtiments efficaces | 80 % | 2050 | *20 à 50 USD* | physique |
+| Chauffage propre | *70 %* | *2050* | *50 à 100 USD* | physique |
+| Industrie propre | 90 % | 2050 | 50 à 100 USD | physique |
+| Autres industries | *80 %* | *2050* | 20 à 50 USD | physique |
+| N₂O des acides nitrique et adipique | *100 %* | *2030* | 0 à 20 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [AIE, Net Zero Roadmap, mise à jour 2023](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Hypothèses
 
 - Le CO₂ direct des bâtiments suit la forme de son scénario, ramené aux 2,68 milliards de tonnes de CEDS en 2022. Celui de l'industrie suit la forme de son scénario, ramené aux 9,0 milliards de tonnes de l'AIE en 2023.

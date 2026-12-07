@@ -163,6 +163,47 @@ Une partie de l'incertitude n'est pas dans la fourchette :
 - Moins gaspiller libère de l'argent dépensé pour autre chose. Le modèle ne compte pas cet effet rebond.
 - Les leviers sont des parts d'adoption, pas des politiques. Le modèle dit ce qu'ils éviteraient, pas ce qu'il faudrait pour y arriver.
 
+## Jusqu'où chaque levier peut aller
+
+La page Méthodologie de chaque levier a un tableau de jusqu'où et à quel rythme il peut plausiblement aller. Les chiffres viennent du GT3 de l'AR6 du GIEC, de la Net Zero Roadmap de l'AIE (mise à jour 2023) et de son Global Methane Tracker 2026, de l'amendement de Kigali, et des cibles 12.3 et 6.3 des objectifs de développement durable de l'ONU. Ils sont dans `app/src/levers/feasibility.ts`.
+
+- **Part plausible.** Les 100 % du modèle sont le maximum technique d'un levier, parfois bien au-delà de toute trajectoire évaluée : le changement d'alimentation à 100 % met fin à tout élevage. La part est ce que les sources en jugent plausible.
+- **Atteinte en.** L'adoption monte en ligne droite de 2026 jusqu'à la part plausible cette année-là, et pas plus vite.
+- **Coût.** Les tranches de coût par tonne de CO₂e évitée du GT3 de l'AR6 du GIEC (tableau 12.3, et tableau 12.6 pour le retrait de carbone). Le poids d'une tranche dans l'effort est son milieu divisé par 100 : 0,05 sous zéro, 0,1 pour 0 à 20 USD, 0,35 pour 20 à 50 USD, 0,75 pour 50 à 100 USD, 1,5 pour 100 à 200 USD et 2,5 au-delà de 200 USD. Les changements de comportement, que le GIEC ne chiffre pas, ont un poids de 0,5.
+- **Limite.** La limite d'une technologie est physique : le renouvellement des équipements et le rythme de construction. Celle d'un changement de comportement peut être dépassée, avec un effort qui monte vite.
+
+Les curseurs vont toujours jusqu'à 100 %, et ces chiffres ne changent pas un calcul des leviers réglés à la main. L'onglet Objectifs s'en sert (ci-dessous). Certains d'entre eux sont fragiles. Aucune source ne traite le remplacement du riz ou de l'huile de palme comme un moyen de réduire les émissions : leurs parts sont provisoires. Le GIEC ne donne pas de tranche de coût pour les véhicules électriques, le transport maritime propre, le carburant d'aviation de synthèse, le chauffage propre ni l'énergie des fermes : leurs tranches de coût sont déduites. Les sources divergent sur le captage direct du CO₂ dans l'air : la médiane du GIEC est de 0,02 Gt par an en 2050, et celle de l'AIE d'environ 1 Gt.
+
+## Des scénarios qui atteignent un objectif
+
+L'onglet Objectifs du panneau prend le chemin inverse de l'onglet Leviers. Le visiteur fixe un objectif, et la recherche construit des scénarios qui l'atteignent. Le code est dans `app/src/model/goals.ts` et `app/src/model/goalSearch.ts`, et la recherche tourne dans le worker du modèle.
+
+**L'objectif.** Un réchauffement sous un niveau à l'année choisie sous *Résultats jusqu'en*, 2050 ou 2100. C'est la moyenne sur 20 ans du réchauffement médian autour de cette année, par rapport à 1850–1900, comme sous *Ce que signifie le réchauffement* : 2040–2059 pour 2050, et 2090–2100 pour 2100, les années que le calcul a. Changer cette année, le niveau ou les leviers tenus relance la recherche une demi-seconde plus tard.
+
+**Les leviers que la recherche peut utiliser.** La recherche peut donner toute valeur à chaque levier, le garder à la valeur qu'il a dans l'onglet Leviers, ou ne pas l'utiliser. La base, le remplacement et le lieu du changement d'alimentation, et les options de méthode, viennent du scénario en cours.
+
+**Jusqu'où et à quel rythme.** Une technologie ne va pas au-delà de sa part plausible (voir « Jusqu'où chaque levier peut aller »). Un changement de comportement peut dépasser sa part, jusqu'à 100 %. Au-delà de sa part, son effort monte cinq fois plus vite, et la réponse nomme ce changement. Chaque levier monte jusqu'à sa valeur à son rythme plausible, en ligne droite à partir de 2026. Il est à sa part l'année de son adoption complète, et à la moitié de sa part à mi-chemin.
+
+**L'effort.** L'effort d'un levier est w × T × (x + x²). Ici x est son adoption divisée par sa part plausible, w le poids de sa tranche de coût, et T les Gt de CO₂e par an qu'il évite à cette part. Pour un changement de comportement au-delà de sa part, 4 × (x − 1)² s'ajoute. Le carré rend la fin d'un levier la plus difficile : la recherche répartit donc l'effort sur plusieurs leviers. L'effort d'une réponse est sa part de l'effort de tous les leviers à leur part plausible, donnée en mots : faible jusqu'à 25 %, modéré jusqu'à 60 %, élevé jusqu'à 100 %, et très élevé au-delà. Tous les leviers à la moitié de leur part font 37,5 %.
+
+**La recherche.**
+
+1. Elle calcule le scénario avec les seuls leviers gardés, puis chaque levier qu'elle peut régler seul à sa part plausible : une trentaine de calculs. Chacun donne le gain du levier, la variation de la mesure de l'objectif par unité d'adoption, et les tonnes qu'il évite.
+2. Si les leviers s'additionnaient comme ils agissent seuls, le moindre effort qui comble l'écart placerait chaque levier là où la pente de son effort divisée par son gain est la même pour tous. La recherche trouve cette pente par dichotomie.
+3. Les leviers se recouvrent : la somme surestime ce qu'ils font ensemble, de 0,03 °C en moyenne. La recherche calcule le scénario, mesure l'écart à l'objectif, et corrige l'écart visé par un pas de sécante. Elle s'arrête dès qu'un calcul tombe sur l'objectif : au plus une demi-tolérance au-dessus, et moins d'une tolérance en dessous. La tolérance est de 0,01 °C. Elle s'arrête au plus tard après cinq calculs.
+
+Chaque calcul est la première partie d'un calcul complet, le réchauffement sans la répartition par famille. Une recherche fait une quarantaine de calculs, en une à trois secondes.
+
+**Trois réponses.**
+
+- **Le moindre coût** : comme ci-dessus.
+- **Le plus de choix personnels** : l'alimentation, le gaspillage alimentaire, l'avion, le remplacement du riz et de l'huile de palme, la voiture électrique, l'efficacité des bâtiments et le chauffage propre comptent pour un vingtième de leur effort, et passent donc en premier.
+- **Le plus de technologie** : ces leviers restent à 20 % au plus.
+
+Un levier que le visiteur garde ou n'utilise pas est le même dans toutes les réponses. Chaque réponse vise la médiane : elle a donc environ une chance sur deux d'atteindre l'objectif. Cette chance vient de la fourchette climatique, prise comme une loi normale autour de la médiane. La fourchette à 5–95 % s'étend sur 1,645 écart-type de chaque côté de la médiane. Quand aucun mélange des leviers permis n'atteint l'objectif, chaque réponse montre le calcul le plus proche que la recherche a trouvé. Quand les leviers gardés atteignent déjà l'objectif, les réponses n'ajoutent aucun levier.
+
+Chaque réponse sépare ses leviers entre ce que les gens choisissent et ce que les entreprises et les États rendent possible. Choisir une réponse règle les leviers et leur calendrier, que l'onglet Leviers montre alors.
+
 ## Hypothèses
 
 - Chaque levier, l'alimentation comprise, monte linéairement de l'année en cours à l'année *Tous les leviers en place en*, puis reste constant.

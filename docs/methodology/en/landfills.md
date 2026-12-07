@@ -67,6 +67,17 @@ On SSP1-2.6 both levers avoid 0.030 °C in 2050 and 0.056 °C in 2100, and on SS
 
 The 28.4 Mt a year avoided in 2035 is about 0.77 Gt CO₂e at methane's GWP100 of 27. The IPCC's assessment of the potential is 0.69 Gt CO₂e a year for solid waste and 0.22 Gt for wastewater (AR6 WGIII, Table 12.SM.1.1). The effect in warming is smaller than a first estimate that held the source at its 2022 level, which gave 0.03–0.04 °C in 2050 and 0.05–0.07 °C in 2100. There are three reasons. SSP2-4.5's waste methane falls by 2100 to 40% of today's. PRIMAP-hist's waste methane is a fifth below CEDS's. And diversion takes decades to have its full effect.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Landfills | *85%* | *2040* | below 0 (saves money) | physical |
+| Wastewater | 50% | *2050* | USD 100–200 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [SDG target 6.3](https://unstats.un.org/sdgs/metadata/?Text=&Goal=6&Target=6.3).
+
 ## Assumptions
 
 - Each country's landfill and wastewater methane is its share of CEDS's 2022 waste methane, times the scenario's waste methane in each year.

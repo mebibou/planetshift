@@ -102,10 +102,13 @@
   },
   "panel": {
     "label": "What the panel shows",
-    "levers": "Levers"
+    "levers": "Levers",
+    "goals": "Goals"
   },
   "options": {
     "title": "Other options",
+    "titleChanged": "Other options, {count} changed",
+    "close": "Close the options",
     "intro": "Each choice below has a default and an alternative. Switching shows how much the answer depends on it.",
     "scope": {
       "label": "Emissions counted",
@@ -149,8 +152,7 @@
       "ssp245": "Middle (SSP2-4.5)",
       "ssp126": "Low (SSP1-2.6)",
       "ssp370": "High (SSP3-7.0)"
-    },
-    "changed": "Changed: {count}"
+    }
   },
   "groups": {
     "all": "All foods",
@@ -696,6 +698,61 @@
     "below": "below {level} even without the levers",
     "peak": "Peak warming with the levers: {value} in {year}.",
     "peakRising": "With the levers, warming is still rising in {year}: {value}."
+  },
+  "goals": {
+    "intro": "Set how much warming to stay below, at the year chosen under Results up to, and the search builds three scenarios that reach it. Each lever rises no faster than its sources find plausible. Each scenario aims at the median warming, so it has about an even chance of meeting the goal. Choosing one sets the levers.",
+    "level": "Warming in {year} below",
+    "levelHint": "The 20-year mean around {year}, median warming above 1850–1900, as under What the warming means.",
+    "holds": "Levers used",
+    "holdsHint": "Keep a lever where you set it in the Levers tab, or stop the search from using it.",
+    "holdsAll": "All levers",
+    "holdOf": "How the search can use {name}",
+    "hold": {
+      "allow": "Any value",
+      "lock": "Keep at {value} (your value)",
+      "exclude": "Don't use"
+    },
+    "searching": "Searching…",
+    "failed": "The search could not run. Try again, or reload the page.",
+    "answers": {
+      "effort": {
+        "title": "Lowest cost",
+        "hint": "The levers that cost least for what they avoid, none past its plausible share unless it is a choice people make."
+      },
+      "personal": {
+        "title": "Most personal choices",
+        "hint": "Diet, food waste, flying, cars and homes first; firms and governments for the rest."
+      },
+      "technology": {
+        "title": "Most technology",
+        "hint": "Personal choices at 20% at most; firms and governments do the rest."
+      }
+    },
+    "reached": "{value} in {year}",
+    "effort": "Effort: {value}",
+    "pastCap": "Past what the sources find plausible: {count}",
+    "people": "What people choose",
+    "firms": "What firms and governments make possible",
+    "none": "None",
+    "use": "Use this scenario",
+    "inUse": "In use",
+    "outOfReach": "Out of reach: below {level} in {year} with the levers allowed",
+    "closest": "The closest it gets: {reached}.",
+    "effortName": "Effort",
+    "effortHint": "Effort adds up each lever's cost per tonne avoided. It rises faster than in a straight line as a lever gets closer to its plausible share. Low is up to a quarter of the effort of every lever at its plausible share. Moderate is up to 60% of that effort, and high up to all of it. Very high is above that, usually because a behaviour change goes past its plausible share.",
+    "holdsKept": "{count} kept",
+    "holdsUnused": "{count} not used",
+    "holdsReset": "Reset",
+    "effortLevel": {
+      "low": "low",
+      "moderate": "moderate",
+      "high": "high",
+      "veryHigh": "very high"
+    },
+    "chance": "{value} chance of staying below the goal",
+    "pastCapName": "Past what the sources find plausible",
+    "pastCapHint": "These behaviour changes go further than the sources find plausible: {names}.",
+    "split": "Levers: {people} by people, {firms} by firms and governments"
   },
   "netZero": {
     "title": "Net zero",

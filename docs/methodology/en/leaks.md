@@ -73,6 +73,17 @@ The warming avoided in °C, as a median with the likely range in brackets. Each 
 
 In SSP1-2.6, the use of oil, gas and coal falls fast, so less methane is left to cut by 2100. In 2035 both levers in full avoid 86 million tonnes of methane a year in SSP2-4.5, 63 of them from oil and gas.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Oil and gas leaks | 90% | *2032* | below 0 (saves money) | physical |
+| Coal-mine methane | *80%* | *2035* | USD 0–20 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [IEA Global Methane Tracker 2026](https://www.iea.org/reports/global-methane-tracker-2026/key-findings).
+
 ## Assumptions
 
 - The leaks are CEDS's fugitive methane in 2022, following each scenario's energy methane after 2023.

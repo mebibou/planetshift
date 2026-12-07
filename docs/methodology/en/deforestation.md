@@ -101,6 +101,17 @@ Wider totals count more:
 - The Global Carbon Budget 2025 puts all net land-use emissions at 5.0 ± 2.6 Gt CO₂ a year over 2015–2024, with gross deforestation about 7.0, forestry and other causes included.
 - FAO's Global Forest Resources Assessment 2025 reports about 10.9 million hectares of forest lost a year over 2015–2025. Our World in Data shows FAO's deforestation by half-decade, 8.5 million hectares a year around 2020 ([chart](https://ourworldindata.org/grapher/annual-deforestation)). Both count all forest lost, where Planetshift counts the clearing DeDuCE attributes to the foods in the model.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Deforestation stopped | 75% | *2035* | USD 0–20 | physical |
+| Drained peat rewetted | 50% | *2050* | USD 50–100 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf); [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [Forest Declaration Assessment 2025](https://forestdeclaration.org/press-release-forest-pledges-2025/).
+
 ## Assumptions
 
 - Each year's emissions are DeDuCE's amortised ones, averaged over 2019–2023: the emissions of clearing spread over the five years of harvest after it.

@@ -72,6 +72,16 @@ The warming avoided in °C, as a median with the likely range in brackets. The l
 
 In 2035 it avoids 1.44 billion tonnes of CO₂e a year in SSP2-4.5. In SSP1-2.6 the scenario's HFCs are already nearly gone by 2050, so little is left to cut.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| HFC phase-down | 90% | 2050 | USD 0–20 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [Kigali Amendment to the Montreal Protocol](https://ozone.unep.org/treaties/montreal-protocol/amendments/kigali-amendment-2016-amendment-montreal-protocol-agreed).
+
 ## Assumptions
 
 - The HFCs are each scenario's, as FaIR runs them, in every year.
