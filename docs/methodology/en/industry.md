@@ -69,6 +69,8 @@ On today's world grid, which emits 0.48 kg of CO₂ per kWh, a heat pump saves a
 
 The CO₂ that clean heating saves is the buildings' CO₂ × (1 − `heatPumpKwhPerKgCo2` × the grid's intensity).
 
+**Per person.** Under the slider, clean heating shows the kWh of heat a person gets from heat pumps instead of boilers each year, in the year the lever is complete. That is its share × (1 − efficient buildings' share × 42%) × buildings' direct CO₂ under the SSP in that year × 4.46 kWh of heat per kg (a gas boiler at 90%: 0.90 / 0.202), divided by the world's population. At 100% by 2050 under SSP2-4.5 it is about 1,100 kWh a person a year. It is a world average over everyone. The buildings' CO₂ includes cooking. To count heat pumps, the model needs the number of dwellings and their heat demand, which it does not have yet.
+
 ## Clean industry
 
 One lever covers steel, cement and chemicals: the share of their production made in clean ways. At full adoption on a clean grid, it removes 56% of industry's CO₂: 26% from steel, 26% from cement and 5% from chemicals. On today's grid, it removes about 31%.

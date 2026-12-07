@@ -1032,6 +1032,8 @@
     "diet": "About {kg} kg less animal food a person a year, {meat} kg of it meat.",
     "dietHighIncome": "About {kg} kg less animal food a person a year in high-income countries, {meat} kg of it meat.",
     "group": "About {kg} kg less a person a year.",
-    "foodWaste": "About {kg} kg less food wasted a person a year."
+    "foodWaste": "About {kg} kg less food wasted a person a year.",
+    "electricCars": "About {km} km a person a year driven electric instead of on petrol, in {year}.",
+    "cleanHeating": "About {kwh} kWh of heat a person a year from heat pumps instead of boilers, in {year}."
   }
 }

@@ -30,6 +30,8 @@ export interface Sectors {
   co2: Record<Ssp, Record<Sector, Series>>;
   gridIntensity: Record<Ssp, Series>;
   evKwhPerKgCo2: { passenger: Range3; freight: Range3 };
+  /** km a petrol car drives per kg of tailpipe CO₂; absent from older files. */
+  evKmPerKgCo2?: Range3;
   dataCentresTwh: { years: number[]; median: number[]; low: number[]; high: number[] };
   aviationNonCo2: Range3;
   forcingResponse: { median: number[]; p05: number[]; p95: number[] };

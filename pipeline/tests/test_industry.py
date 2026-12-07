@@ -76,6 +76,13 @@ def test_a_heat_pump_needs_about_one_and_a_half_kwh_per_kg_avoided():
     assert kwh["low"] < kwh["median"] < kwh["high"] < 2
 
 
+def test_a_heat_pump_delivers_the_boilers_heat_per_kg_avoided():
+    heat = {k: I.heat_kwh(c) for k, c in I.HEAT_PUMP.items()}
+    assert heat["median"] == pytest.approx(0.90 * 277.8 / 56.1)
+    assert heat["median"] == pytest.approx(4.46, abs=0.01)
+    assert heat["median"] == pytest.approx(I.heat_pump_kwh(I.HEAT_PUMP["median"]) * 3.0)
+
+
 def test_parts_cut_less_than_all_and_their_ranges_hold_the_median():
     for p in I.PARTS.values():
         for r in p.values():
@@ -124,6 +131,7 @@ def test_the_built_document_meets_the_recent_totals():
     assert set(doc) == {
         "co2",
         "heatPumpKwhPerKgCo2",
+        "heatKwhPerKgCo2",
         "industryParts",
         "industryRest",
         "cementProcessCo2",

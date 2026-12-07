@@ -1036,6 +1036,8 @@
     "diet": "Environ {kg} kg d'aliments animaux en moins par personne et par an, dont {meat} kg de viande.",
     "dietHighIncome": "Environ {kg} kg d'aliments animaux en moins par personne et par an dans les pays à revenu élevé, dont {meat} kg de viande.",
     "group": "Environ {kg} kg en moins par personne et par an.",
-    "foodWaste": "Environ {kg} kg de nourriture gaspillée en moins par personne et par an."
+    "foodWaste": "Environ {kg} kg de nourriture gaspillée en moins par personne et par an.",
+    "electricCars": "Environ {km} km par personne et par an parcourus à l'électricité plutôt qu'à l'essence, en {year}.",
+    "cleanHeating": "Environ {kwh} kWh de chaleur par personne et par an venant de pompes à chaleur plutôt que de chaudières, en {year}."
   }
 }

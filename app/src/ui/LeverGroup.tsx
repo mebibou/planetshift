@@ -12,7 +12,7 @@ import { QuickPair } from './QuickPair';
 import { Slider } from './Slider';
 import { WorthPill } from './Worth';
 import { OwnYear } from './OwnYear';
-import { WasteReading } from './Readings';
+import { LeverReading, WasteReading } from './Readings';
 import { HINT, HINT_TEXT, LEVER, LEVER_FOOT, LINK_BUTTON } from './classes';
 
 export interface LeverGroupProps extends PanelProps {
@@ -36,6 +36,7 @@ const LeverSlider = ({
   locale,
   scenario,
   setScenario,
+  options,
   lever,
   on,
   note = 'levers.noData',
@@ -69,6 +70,7 @@ const LeverSlider = ({
         <WasteReading t={t} locale={locale} adoption={adoptionOf(scenario.levers, id)} />
       ) : null}
       <OwnYear t={t} scenario={scenario} id={id} />
+      <LeverReading t={t} locale={locale} scenario={scenario} ssp={options?.ssp} id={id} />
     </div>
   );
 };

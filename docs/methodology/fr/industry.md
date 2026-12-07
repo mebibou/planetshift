@@ -69,6 +69,8 @@ Sur le réseau mondial actuel, qui émet 0,48 kg de CO₂ par kWh, une pompe à 
 
 Le CO₂ qu'économise le chauffage propre est le CO₂ des bâtiments × (1 − `heatPumpKwhPerKgCo2` × l'intensité du réseau).
 
+**Par personne.** Sous le curseur, le chauffage propre indique les kWh de chaleur qu'une personne reçoit de pompes à chaleur plutôt que de chaudières chaque année, l'année où le levier est complet. C'est sa part × (1 − la part des bâtiments efficaces × 42 %) × le CO₂ direct des bâtiments dans le SSP cette année-là × 4,46 kWh de chaleur par kg (une chaudière au gaz à 90 % : 0,90 / 0,202), divisé par la population mondiale. À 100 % en 2050 dans SSP2-4.5, c'est environ 1 100 kWh par personne et par an. C'est une moyenne mondiale sur tout le monde. Le CO₂ des bâtiments comprend la cuisson. Pour compter les pompes à chaleur, le modèle a besoin du nombre de logements et de leurs besoins de chaleur, qu'il n'a pas encore.
+
 ## Industrie propre
 
 Un seul levier couvre l'acier, le ciment et la chimie : la part de leur production faite de façon propre. À adoption complète sur un réseau propre, il retire 56 % du CO₂ de l'industrie : 26 % pour l'acier, 26 % pour le ciment et 5 % pour la chimie. Sur le réseau actuel, il en retire environ 31 %.

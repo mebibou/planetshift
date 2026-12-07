@@ -34,6 +34,8 @@ export interface RestDef extends PartDef {
 export interface Industry {
   co2: Record<Ssp, Record<IndustrySector, Series>>;
   heatPumpKwhPerKgCo2: Range3;
+  /** kWh of heat a boiler delivers per kg of the CO₂ it emits; absent from older files. */
+  heatKwhPerKgCo2?: Range3;
   industryParts: Record<IndustryPart, PartDef>;
   industryRest: RestDef;
   cementProcessCo2: { year: number; kg: number };

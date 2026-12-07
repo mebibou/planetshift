@@ -91,6 +91,13 @@ def test_an_electric_car_draws_the_icct_median_against_seven_litres_of_petrol():
     assert passenger["median"] == pytest.approx(1.23, abs=0.01)
 
 
+def test_a_petrol_car_drives_about_six_km_per_kg_of_co2():
+    km = sectors.EV_KM_PER_KG
+    assert km["median"] == pytest.approx(1 / (0.07 * 2.33))
+    assert km["median"] == pytest.approx(6.13, abs=0.01)
+    assert km["low"] < km["median"] < km["high"]
+
+
 def test_grid_intensity_is_co2_over_generation_and_data_centres_follow_it():
     years = np.arange(sectors.BASE_YEAR, 2101)
     rows = [
