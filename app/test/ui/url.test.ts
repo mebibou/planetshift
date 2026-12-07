@@ -28,6 +28,10 @@ describe('url', () => {
       avoidedView: 'total',
       emissionsGas: 'co2e',
       firesOf: 'burned',
+      panel: 'levers',
+      goalLevel: '',
+      locked: '',
+      without: '',
     });
     expect(parseUi('?view=nope&gas=xx&causegas=co2e&waste=paper')).toEqual(DEFAULT_UI);
     expect(parseUi('?layer=waste&waste=plastic&chart=waste&wasteview=treatment')).toMatchObject({
@@ -51,6 +55,18 @@ describe('url', () => {
     });
     expect(parseUi('?view=levers&topic=nope').topic).toBe('farming');
     expect(buildQuery('', { ...DEFAULT_UI, view: 'levers' }, '')).toBe('?view=levers');
+  });
+
+  it('reads the panel view and the goal, keeping only valid levels and known levers', () => {
+    expect(parseUi('?panel=goals&glevel=1.9&glock=fl,nope,shift&gwithout=re')).toMatchObject({
+      panel: 'goals',
+      goalLevel: '1.9',
+      locked: 'shift,fl',
+      without: 're',
+    });
+    expect(parseUi('?glevel=9')).toMatchObject({ goalLevel: '' });
+    const ui = parseUi('?panel=goals&glevel=1.7&glock=fl');
+    expect(parseUi(buildQuery('', ui, ''))).toEqual(ui);
   });
 
   it('opens the sea-level tab from its link', () => {

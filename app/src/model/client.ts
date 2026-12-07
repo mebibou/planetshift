@@ -7,6 +7,8 @@ import {
   type Scenario,
 } from './api';
 import type { Avoided, Reply, Request, RunResult } from './engine';
+import type { Goal } from './goals';
+import type { GoalSearch, Holds } from './goalSearch';
 
 /** Where requests go and replies come from: a Worker, or the same thread. */
 export interface Port {
@@ -68,6 +70,14 @@ export interface ModelClient {
   onResult: (on: (result: RunResult | null) => void) => void;
   /** The warming a scenario avoids, for the panel's figures. */
   avoided: (scenario: Scenario, options: Options, year: number) => Promise<Avoided | null>;
+  /** The scenarios that reach a goal from this one, the held levers kept. */
+  goals: (
+    goal: Goal,
+    holds: Holds,
+    scenario: Scenario,
+    options: Options,
+    year: number,
+  ) => Promise<GoalSearch | null>;
   close: () => void;
 }
 
@@ -92,6 +102,7 @@ export const modelClient = (port: Port): ModelClient => {
   let kept: Breakdown | null = null;
   let onResult: (r: RunResult | null) => void = () => {};
   const pending = new Map<number, (a: Avoided | null) => void>();
+  const searches = new Map<number, (g: GoalSearch | null) => void>();
   const send = (job: Job) => {
     running = next++;
     port.post({ kind: 'run', id: running, ...job });
@@ -122,8 +133,18 @@ export const modelClient = (port: Port): ModelClient => {
     pending.get(id)?.(avoided);
     pending.delete(id);
   };
+  const found = ({ id, goals }: { id: number; goals: GoalSearch | null }) => {
+    searches.get(id)?.(goals);
+    searches.delete(id);
+  };
   const received = (reply: Reply) =>
-    'result' in reply ? arrived(reply) : 'breakdown' in reply ? filled(reply) : answered(reply);
+    'result' in reply
+      ? arrived(reply)
+      : 'breakdown' in reply
+        ? filled(reply)
+        : 'goals' in reply
+          ? found(reply)
+          : answered(reply);
   port.listen(received);
   return {
     setData: (data) => {
@@ -147,6 +168,12 @@ export const modelClient = (port: Port): ModelClient => {
         const id = next++;
         pending.set(id, resolve);
         port.post({ kind: 'avoided', id, scenario, options, year });
+      }),
+    goals: (goal, holds, scenario, options, year) =>
+      new Promise((resolve) => {
+        const id = next++;
+        searches.set(id, resolve);
+        port.post({ kind: 'goals', id, goal, holds, scenario, options, year });
       }),
     close: () => port.close(),
   };

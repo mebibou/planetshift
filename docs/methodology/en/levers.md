@@ -163,6 +163,47 @@ Some uncertainty is not in the range:
 - Wasting less frees money that is spent on something else. The model leaves out this rebound.
 - The levers are adoption shares, not policies. The model says what they would avoid, not what it would take to reach them.
 
+## How far each lever can go
+
+Each lever's Methodology page has a table of how far and how fast it can plausibly go. The figures come from IPCC AR6 WGIII, the IEA's Net Zero Roadmap (2023 update) and Global Methane Tracker 2026, the Kigali Amendment, and the UN's SDG targets 12.3 and 6.3. They are kept in `app/src/levers/feasibility.ts`.
+
+- **Plausible share.** The model's 100% is a lever's technical maximum, sometimes far beyond any assessed pathway. At 100%, the diet shift ends all animal farming. The share is how much of it the sources find plausible.
+- **Reached by.** Adoption rises in a straight line from 2026 to the plausible share in that year, and no faster.
+- **Cost.** IPCC AR6 WGIII's bands of cost per tonne of CO₂e avoided (Table 12.3, and Table 12.6 for carbon removal). A band's weight in the effort is its midpoint divided by 100: 0.05 below zero, 0.1 for USD 0–20, 0.35 for USD 20–50, 0.75 for USD 50–100, 1.5 for USD 100–200 and 2.5 above USD 200. Behaviour changes, which IPCC does not cost, have a weight of 0.5.
+- **Limit.** A technology's limit is physical. It comes from stock turnover and build-out. A behaviour change's limit can be passed, at an effort that rises steeply.
+
+The sliders still go to 100%, and these figures do not change a run of the levers set by hand. The Goals tab uses them (below). Some of them are weak. No source treats replacing rice or palm oil as a way to cut emissions, so their shares are placeholders. IPCC gives no cost band for electric vehicles, clean shipping, synthetic aviation fuel, clean heating or farm energy, so their cost bands are inferred. The sources disagree on direct air capture. IPCC's median is 0.02 Gt a year in 2050, and the IEA's is about 1 Gt.
+
+## Scenarios that reach a goal
+
+The panel's Goals tab works in the opposite direction to the Levers tab. The visitor sets a goal, and the search builds scenarios that reach it. The code is in `app/src/model/goals.ts` and `app/src/model/goalSearch.ts`, and the search runs in the model's worker.
+
+**The goal.** Warming below a level at the year chosen under *Results up to*, 2050 or 2100. It is the 20-year mean of the median warming around that year, above 1850–1900, as under *What the warming means*: 2040–2059 for 2050, and 2090–2100 for 2100, the years the run has. Changing that year, the level or the levers held starts a new search half a second later.
+
+**Which levers the search can use.** The search can set each lever to any value, keep it at the value it has in the Levers tab, or not use it. The diet's basis, replacement and where, and the method options, come from the current scenario.
+
+**How far and how fast.** A technology goes no further than its plausible share (see "How far each lever can go"). A behaviour change can go past its share, up to 100%. Beyond its share, its effort rises five times as steeply, and the answer names the behaviour change. Each lever rises to its value at its plausible pace, in a straight line from 2026. It is at its share in its full-adoption year, and at half its share halfway there.
+
+**Effort.** A lever's effort is w × T × (x + x²). Here x is its adoption divided by its plausible share, w is its cost band's weight, and T is the Gt of CO₂e a year it avoids at that share. For a behaviour change past its share, 4 × (x − 1)² is added. The squared term makes the last part of a lever the hardest, so the search spreads the effort over several levers. An answer's effort is its share of the effort of every lever at its plausible share, shown in words: low up to 25%, moderate up to 60%, high up to 100%, and very high beyond. Every lever at half its share is 37.5%.
+
+**The search.**
+
+1. The search runs the scenario with only the kept levers, then each lever it can set alone at its plausible share. That is about 35 runs. Each run gives the lever's gain, the change in the goal's measure per unit of adoption, and the tonnes it avoids.
+2. If the levers' effects added up as they do alone, the least effort that closes the gap would set each lever so that its effort's slope divided by its gain is the same for all. The search finds that slope by bisection.
+3. Levers overlap, so the sum overstates what they do together, by 0.03 °C on average. The search runs the scenario, measures how far the result is from the goal, and corrects the gap it aims for with a secant step. It stops once a run lands on the goal: at most half a tolerance over it, and less than one tolerance under it. The tolerance is 0.01 °C. The search stops after five runs at most.
+
+Each run computes the warming, the first part of a full run, without the breakdown by family. A search takes about 40 runs and one to three seconds.
+
+**Three answers.**
+
+- **Lowest cost**: as above.
+- **Most personal choices**: the diet, food waste, flying, the rice and palm oil swaps, electric cars, building efficiency and clean heating count for one twentieth of their effort, so the search uses them first.
+- **Most technology**: those levers stay at 20% at most.
+
+A lever the visitor keeps or does not use is the same in every answer. Each answer aims at the median, so it has about an even chance of meeting the goal. That chance comes from the climate range, taken as a normal spread around the median. The 5–95% range is 1.645 standard deviations on each side of the median. When no mix of the allowed levers reaches the goal, each answer shows the nearest run the search found. When the kept levers already meet the goal, the answers add no lever.
+
+Each answer splits its levers into what people choose and what firms and governments make possible. Choosing an answer sets the levers and their timings, and the Levers tab then shows them.
+
 ## Assumptions
 
 - Every lever, the diet included, ramps in linearly from the current year to the year *All levers fully in place by*, and holds after.

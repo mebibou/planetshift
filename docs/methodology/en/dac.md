@@ -79,6 +79,16 @@ The CO₂ taken out in 2050, net of the plants' energy, is 0.44 billion tonnes o
 
 Little is stored before 2050, so little warming is avoided by then. By 2100, about 107 billion tonnes have been stored. As a check, the transient climate response to cumulative emissions (TCRE) is 0.45 °C per 1,000 billion tonnes of CO₂. On SSP2-4.5, the plants remove 4.5 billion tonnes by 2050 and 91.5 billion by 2100, net of their energy. The TCRE turns that into 0.0020 °C in 2050 and 0.041 °C in 2100. FaIR gives less, because the ocean and land release back into the air part of the CO₂ removed.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Direct air capture | *50%* | *2060* | above USD 200 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [IEA Net Zero Roadmap, 2023 update](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Assumptions and limitations
 
 - At 100% the lever follows the IEA's Net Zero scenario to 2050, then its Delayed Action Case. It is far above the median of the IPCC's pathways in 2050 (0.02 billion tonnes a year). It is also tens of thousands of times today's capture (about 0.01 million tonnes a year).

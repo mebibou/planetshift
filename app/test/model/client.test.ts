@@ -160,6 +160,31 @@ describe('the model client', () => {
     expect(avoided?.['2100']).toBeGreaterThan(0);
   });
 
+  it('finds the scenarios that reach a goal, on the fixtures', async () => {
+    const client = modelClient(inProcessPort());
+    client.setData(data);
+    const found = await client.goals(
+      { year: 2100, level: 2.5 },
+      { flyLess: 'exclude' },
+      BASE_SCENARIO,
+      DEFAULT_OPTIONS,
+      CURRENT_YEAR,
+    );
+    expect(found?.answers.map((a) => a.kind)).toEqual(['effort', 'personal', 'technology']);
+    found?.answers.forEach((a) => expect(a.adoption.flyLess ?? 0).toBe(0));
+    expect(
+      respond(null, {
+        kind: 'goals',
+        id: 1,
+        goal: { year: 2050, level: 2 },
+        holds: {},
+        scenario: BASE_SCENARIO,
+        options: DEFAULT_OPTIONS,
+        year: CURRENT_YEAR,
+      }).reply,
+    ).toEqual({ id: 1, goals: null });
+  });
+
   it('answers null for a run it cannot make', () => {
     expect(
       respond(null, {

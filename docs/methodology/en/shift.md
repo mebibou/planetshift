@@ -204,6 +204,18 @@ At 100%, with the defaults (SSP2-4.5, ramp to 2035), replacing rice avoids 0.021
 - The extra demand for the substitutes does not raise their yields or their prices. It does not change where they are grown either, beyond the trade option.
 - Rice bran oil and maize germ oil, by-products of milling, are substitutes like the others.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Animal foods to plants | *35%* | *2050* | not costed | behaviour, can be passed |
+| Rice to other cereals | 10% (placeholder) | *2050* | not costed | behaviour, can be passed |
+| Palm oil to other vegetable oils | 20% (placeholder) | *2040* | not costed | behaviour, can be passed |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf); [EAT-Lancet 2025, as summarised by Carbon Brief](https://www.carbonbrief.org/eat-lancet-report-three-key-takeaways-on-climate-and-diet-change/).
+
 ## Assumptions
 
 - Diets change by shares of each animal group's current supply; the mix within a group does not change.

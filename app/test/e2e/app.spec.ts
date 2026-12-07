@@ -113,7 +113,7 @@ test('the shift slider moves the scenario line below the baseline', async ({ pag
 test('every option switch works both ways', async ({ page }) => {
   // The feed split only matters when the animal groups change by different shares.
   await open(page, `${START}&shift=20&rum=60`);
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   for (const [key, values] of Object.entries(OPTIONS)) {
     const [first, ...alternatives] = values;
     for (const value of alternatives) {
@@ -136,8 +136,10 @@ test('a shared URL restores the state', async ({ page, browser }) => {
   await page.locator('details[data-fold="advanced"] > summary').click();
   await page.locator('#group-ruminantMeat').fill('50');
   await page.locator('label[for="basis-kcal"]').click();
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   await page.locator('label[for="option-ssp-ssp126"]').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#options-dialog')).toHaveCount(0);
   await page.locator('#layer-tab-change').click();
   await expect.poll(() => page.url()).toContain('ssp=ssp126');
   const [url, summary] = [page.url(), await summaryText(page)];
@@ -145,7 +147,10 @@ test('a shared URL restores the state', async ({ page, browser }) => {
   await other.goto(url);
   await expect(other.locator('main[data-ready]')).toBeAttached();
   await expect(other.locator('#basis-kcal')).toBeChecked();
-  await expect(other.locator('#option-ssp-ssp126')).toBeChecked();
+  await expect(other.locator('#panel-options-button')).toHaveAttribute(
+    'aria-label',
+    'Other options, 1 changed',
+  );
   await expect(other.locator('#layer-tab-change')).toHaveAttribute('aria-selected', 'true');
   await expect(other.locator('#group-ruminantMeat')).toHaveValue('50');
   expect(await summaryText(other)).toBe(summary);
@@ -790,7 +795,7 @@ test('natural regrowth adds the CO₂ taken up to the summary, and leaves when o
   await expect(page.locator('.summary .stat-land')).toContainText('Mha');
   await expect(page.locator('.summary .stat-regrowth')).toHaveCount(0);
   const hero = await page.locator('.summary .stat-hero .stat-value').innerText();
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   await page.locator('label[for="option-regrowth-natural"]').click();
   await expect(page).toHaveURL(/regrow=natural/);
   await expect(page.locator('.summary .stat-regrowth')).toContainText('taken up by regrowth');
@@ -939,7 +944,7 @@ test('a chart’s legend shows or hides each of its series', async ({ page }) =>
 test('the data-centre and permafrost options move the baseline', async ({ page }) => {
   await open(page);
   await page.locator('label[for="horizon-2100"]').click();
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   // The axis rescales with the curve, so compare the drawn path, not its end in pixels.
   const baseline = () => page.locator('.temperature-chart .baseline-line').getAttribute('d');
   const start = await baseline();
@@ -960,7 +965,7 @@ test('the population option moves the baseline and the population area behind it
   await open(page);
   await expect(page.locator('.population-chart')).toHaveCount(0);
   await page.locator('label[for="horizon-2100"]').click();
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   const baseline = () => page.locator('.temperature-chart .baseline-line').getAttribute('d');
   const area = () => page.locator('.temperature-chart .population-area').getAttribute('d');
   const [start, startArea] = [await baseline(), await area()];
@@ -1004,7 +1009,7 @@ test('the panel is in groups, all closed, under their causes, with the time sett
   const groups = page.locator('.panel details.group');
   await expect(groups).toHaveCount(12);
   await expect(page.locator('#panel-tab-levers')).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-panel-options')).toBeHidden();
+  await expect(page.locator('#options-dialog')).toHaveCount(0);
   for (const id of [
     'diet',
     ...[
@@ -1058,7 +1063,10 @@ test('the panel is in groups, all closed, under their causes, with the time sett
   const meta = (id: string) => page.locator(`details[data-group="${id}"] .group-meta`);
   await expect(meta('diet')).toHaveText('No shift yet');
   await expect(meta('levers-practices')).toHaveText('None of 6 adopted');
-  await expect(page.locator('#panel-tab-options')).toHaveText('Other options');
+  await expect(page.locator('#panel-options-button')).toHaveAttribute(
+    'aria-label',
+    'Other options',
+  );
   await openDiet(page);
   await page.locator('#shift').fill('40');
   await expect(meta('diet')).toHaveText('40% moved');
@@ -1071,9 +1079,17 @@ test('the panel is in groups, all closed, under their causes, with the time sett
   await practices.locator('summary').click();
   await expect(practices).not.toHaveAttribute('open');
   await expect(meta('levers-practices')).toBeVisible();
-  await page.locator('#panel-tab-options').click();
+  await page.locator('#panel-options-button').click();
   await page.locator('label[for="option-ssp-ssp126"]').click();
-  await expect(page.locator('#panel-tab-options')).toContainText('1');
+  await expect(page.locator('#panel-options-button')).toHaveAttribute(
+    'aria-label',
+    'Other options, 1 changed',
+  );
+  await expect(page.locator('#panel-options-button')).toContainText('1');
+  await expect(page.locator('#options-dialog')).toBeVisible();
+  await page.locator('[data-action="close-options"]').click();
+  await expect(page.locator('#options-dialog')).toHaveCount(0);
+  await expect(page.locator('#panel-options-button')).toBeFocused();
   await noHorizontalScroll(page);
 });
 
@@ -1764,7 +1780,8 @@ test('a cause’s pair sets every group under it, and the all-levers pair every 
   await expect.poll(() => new URL(page.url()).search).toBe('?data=fixtures');
   expect(await pressed(page, 'all')).toBe('zero');
   await expect(page.locator('.panel details.group[open]')).toHaveCount(0);
-  await expect(page.locator('#panel-panel-options .quick')).toHaveCount(0);
+  await page.locator('#panel-options-button').click();
+  await expect(page.locator('#options-dialog .quick')).toHaveCount(0);
   await noHorizontalScroll(page);
 });
 
@@ -2052,6 +2069,16 @@ test('every slider and switch of the panel has a note behind an (i)', async ({ p
   );
 });
 
+/** How many UN population switches Other options holds: none while a number replaces them. */
+const populationOption = async (page: Page): Promise<number> => {
+  await page.locator('#panel-options-button').click();
+  await expect(page.locator('#options-dialog')).toBeVisible();
+  const count = await page.locator('label[for="option-population-low"]').count();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#options-dialog')).toHaveCount(0);
+  return count;
+};
+
 test('a number of people on Earth can replace the UN projection', async ({ page }) => {
   await open(page);
   const follow = page.locator('[data-control="people"] .people-follow input');
@@ -2059,7 +2086,7 @@ test('a number of people on Earth can replace the UN projection', async ({ page 
   await expect(follow).toBeChecked();
   await expect(slider).toHaveCount(0);
   await expect(page).not.toHaveURL(/ppl=/);
-  await expect(page.locator('label[for="option-population-low"]')).toHaveCount(1);
+  await expect(populationOption(page)).resolves.toBe(1);
   const baseline = () => page.locator('.temperature-chart .baseline-line').getAttribute('d');
   const area = () => page.locator('.temperature-chart .population-area').getAttribute('d');
   await expect(page.locator('.population-chart')).toHaveCount(0);
@@ -2067,7 +2094,7 @@ test('a number of people on Earth can replace the UN projection', async ({ page 
   await follow.uncheck();
   await expect(slider).toBeVisible();
   await expect(page).toHaveURL(/ppl=/);
-  await expect(page.locator('label[for="option-population-low"]')).toHaveCount(0);
+  await expect(populationOption(page)).resolves.toBe(0);
   const medium = page.locator('[data-control="people"] .people-marks button', {
     hasText: 'UN medium',
   });
@@ -2306,4 +2333,44 @@ test('an (i) button at the right of a phone keeps its popover wide and inside th
     expect(box.x + box.width).toBeLessThanOrEqual(width - 15);
     await page.keyboard.press('Escape');
   }
+});
+
+test('the Goals view finds three scenarios at the horizon, and one of them sets the levers', async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator('#panel-tab-goals').click();
+  await expect(page).toHaveURL(/panel=goals/);
+  const answers = page.locator('.goal-answer');
+  await expect(answers).toHaveCount(3);
+  await expect(answers.first()).toContainText('in 2050');
+  const levers = answers.first().locator('[data-action="answer-levers"]');
+  await expect(levers).toHaveAttribute('aria-expanded', 'false');
+  await answers.first().locator('p').first().click();
+  await expect(levers).toHaveAttribute('aria-expanded', 'true');
+  await expect(answers.first().locator('#goal-levers-effort li').first()).toBeVisible();
+  await answers.nth(1).locator('[data-action="answer-levers"]').click();
+  await expect(levers).toHaveAttribute('aria-expanded', 'false');
+  await expect(answers.nth(1)).toHaveAttribute('data-open', 'true');
+  await page.locator('details[data-control="goal-holds"] > summary').click();
+  await page.locator('[data-hold="flyLess"] select').selectOption('exclude');
+  await expect(page).toHaveURL(/gwithout=fl/);
+  await page.locator('[data-hold="shift"] select').selectOption('lock');
+  await expect(page).toHaveURL(/glock=shift/);
+  await page.locator('[data-action="holds-reset"]').click();
+  await expect(page).not.toHaveURL(/glock|gwithout/);
+  await expect(page.locator('[data-action="holds-reset"]')).toHaveCount(0);
+  await page.locator('[data-hold="flyLess"] select').selectOption('exclude');
+  await expect(page).toHaveURL(/gwithout=fl/);
+  await expect(page.locator('.goal-answers')).toHaveAttribute('aria-busy', 'false');
+  await page.locator('label[for="horizon-2100"]').click();
+  await expect(answers.first()).toContainText('in 2100');
+  await expect(page.locator('.goal-answers')).toHaveAttribute('aria-busy', 'false');
+  const use = answers.first().locator('[data-action="use-answer"]');
+  await use.click();
+  await expect(use).toBeDisabled();
+  await expect(page).toHaveURL(/t\.\w+=20\d\d/);
+  expect(page.url()).not.toMatch(/[?&]fl=/);
+  await page.locator('#panel-tab-levers').click();
+  await expect(page).not.toHaveURL(/panel=goals/);
 });

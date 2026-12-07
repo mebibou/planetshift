@@ -161,6 +161,21 @@ If a gas still has no split, it takes the first split found in this order:
 
 `world[item]` is each item's split over all countries, weighted by their emissions of it (intensity × production less processing). To keep the file small, a country's item is left out when the country does not produce it, or when its split equals the world's. The app then reads the world's. Shares are rounded to three decimals and add up to 1.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Feed additives | 25% | *2035* | *USD 50–100* | physical |
+| Breeding and better feed | 25% | *2050* | *USD 0–20* | physical |
+| Manure management | 33% | *2040* | *USD 50–100* | physical |
+| Rice paddies drained | 67% | *2040* | *USD 0–20* | physical |
+| Less nitrogen, better used | 67% | *2040* | *USD 0–20* | physical |
+| Clean farm energy | *80%* | *2050* | *USD 50–100* | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf); [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [IEA Net Zero Roadmap, 2023 update](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Assumptions
 
 - One reduction per practice applies to every source and gas it targets. The N₂O increase of drained paddies is netted into the methane cut in CO₂-equivalents over 100 years.

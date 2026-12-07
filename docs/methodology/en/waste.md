@@ -117,6 +117,17 @@ The map's Waste layer and the Waste chart show three measures. Only the first ch
 - **Weights.** The Index weighs food as it is thrown away (bread, cooked food), while the Food Balance Sheets count primary equivalents (grain, carcass weight). The waste share w mixes the two, which slightly misstates it.
 - **Waste is not free to avoid.** Halving waste is a target, not a measure with a known cost or a known rate of adoption.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Food wasted after shops | 50% | *2040* | not costed | behaviour, can be passed |
+| Losses before shops | *50%* | *2040* | *USD 20–50* | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [SDG target 12.3](https://unstats.un.org/sdgs/metadata/?Text=&Goal=12&Target=12.3); [UNEP Food Waste Index 2024](https://wedocs.unep.org/20.500.11822/45230).
+
 ## Assumptions
 
 - Waste after shops comes from the Food Waste Index Report 2024 (2022), with Eurostat's 2022 figures for European countries as published in the UN SDG Global Database.

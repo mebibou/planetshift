@@ -1,0 +1,81 @@
+import { formatPercent, formatTemperature } from '../i18n/format';
+import type { T } from '../i18n/i18n';
+import { LEVERS } from '../levers/registry';
+import { SHIFT_TIMING, type Scenario } from '../model/api';
+import type { Goal } from '../model/goals';
+import { adoptionIn, PERSONAL, type GoalAnswer } from '../model/goalSearch';
+
+/** A lever's name, the diet shift's included. */
+export const leverName = (t: T, id: string): string => {
+  const lever = LEVERS.find((l) => l.id === id);
+  return id === SHIFT_TIMING ? t('diet.title') : lever ? t(lever.ui.label) : id;
+};
+
+/** What an answer reaches at the goal's year. */
+export const reachedText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string =>
+  t('goals.reached', { value: formatTemperature(locale, a.reached, 2), year: goal.year });
+
+/** An answer's chance of staying below the goal, for its gauge; null without a climate range. */
+export const chanceText = (t: T, locale: string, a: GoalAnswer): string | null =>
+  a.likelihood === null ? null : t('goals.chance', { value: formatPercent(locale, a.likelihood) });
+
+/** An answer's headline: what it reaches, or plainly that the goal is out of its reach. */
+export const headlineText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string =>
+  a.met
+    ? reachedText(t, locale, goal, a)
+    : t('goals.outOfReach', { level: formatTemperature(locale, goal.level, 2), year: goal.year });
+
+/** Under a missed goal's headline: the closest the answer gets. */
+export const closestText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string | null =>
+  a.met ? null : t('goals.closest', { reached: reachedText(t, locale, goal, a) });
+
+/** Shares below this are left out of an answer's list: half a percent. */
+const SHOWN_FROM = 0.005;
+
+export interface Side {
+  ids: string[];
+  /** Each lever's adoption, largest first. */
+  levers: { id: string; adoption: number }[];
+}
+
+/** An answer's levers in two columns: what people choose, and what firms and governments do. */
+export const sidesOf = (a: GoalAnswer): { people: Side; firms: Side } => {
+  const on = Object.entries(a.adoption)
+    .filter(([, v]) => v >= SHOWN_FROM)
+    .sort((x, y) => y[1] - x[1])
+    .map(([id, adoption]) => ({ id, adoption }));
+  const side = (personal: boolean): Side => {
+    const levers = on.filter((l) => PERSONAL.includes(l.id) === personal);
+    return { ids: levers.map((l) => l.id), levers };
+  };
+  return { people: side(true), firms: side(false) };
+};
+
+/** Whether the scenario is the answer's: each lever within half a percent of its adoption. */
+export const inUse = (s: Scenario, a: GoalAnswer): boolean =>
+  Object.entries(a.adoption).every(([id, v]) => Math.abs(adoptionIn(s, id) - v) < SHOWN_FROM) &&
+  Object.entries(s.levers).every(([id, v]) => (v ?? 0) < SHOWN_FROM || id in a.adoption);
+
+/** A share as a whole percent, at least 1% when above 0. */
+export const shareText = (locale: string, v: number): string =>
+  formatPercent(locale, Math.max(0.01, Math.round(v * 100) / 100));
+
+/**
+ * The words an answer's effort is shown in, each up to its upper bound, as a share of the effort
+ * of every lever at its plausible share; every lever at half its share is 0.375.
+ */
+export const EFFORT_LEVELS = [
+  { level: 'low', upTo: 0.25 },
+  { level: 'moderate', upTo: 0.6 },
+  { level: 'high', upTo: 1 },
+  { level: 'veryHigh', upTo: Infinity },
+] as const;
+
+export type EffortLevel = (typeof EFFORT_LEVELS)[number]['level'];
+
+export const effortLevel = (difficulty: number): EffortLevel =>
+  (EFFORT_LEVELS.find((e) => difficulty <= e.upTo) ?? EFFORT_LEVELS[3]).level;
+
+/** An answer's effort in words. */
+export const effortText = (t: T, a: GoalAnswer): string =>
+  t('goals.effort', { value: t(`goals.effortLevel.${effortLevel(a.difficulty)}`) });

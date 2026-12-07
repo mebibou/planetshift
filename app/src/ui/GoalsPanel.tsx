@@ -1,0 +1,442 @@
+import { useEffect, useState, type MouseEvent } from 'react';
+import { GOAL_LEVERS, goalOf, holdsOf, withHold, type GoalUi } from '../app/goalState';
+import type { Horizon } from '../app/url';
+import {
+  inUse,
+  leverName,
+  chanceText,
+  closestText,
+  effortText,
+  headlineText,
+  shareText,
+  sidesOf,
+  type Side,
+} from '../controls/goalCards';
+import { formatPercent, formatTemperature } from '../i18n/format';
+import type { T } from '../i18n/i18n';
+import type { Options, Scenario } from '../model/api';
+import type { ModelClient } from '../model/client';
+import { GOAL_LEVEL, type Goal } from '../model/goals';
+import {
+  adoptionIn,
+  ANSWERS,
+  type AnswerKind,
+  type GoalAnswer,
+  type GoalSearch,
+  type Hold,
+  type Holds,
+} from '../model/goalSearch';
+import { Slider } from './Slider';
+import { useLatest } from './useLatest';
+import { FOLD, FOLD_SUMMARY, HINT, LINK_BUTTON, OUTLINE_BUTTON, SMALL_NOTE } from './classes';
+import { Icon } from './Icon';
+import { Info } from './Info';
+
+export interface GoalsPanelProps {
+  t: T;
+  locale: string;
+  ui: GoalUi;
+  setUi: (change: (u: GoalUi) => GoalUi) => void;
+  /** The page's "Results up to" year, which the goal is read at. */
+  horizon: Horizon;
+  scenario: Scenario;
+  setScenario: (change: (s: Scenario) => Scenario) => void;
+  options: Options;
+  model: ModelClient;
+  currentYear: number;
+  /** Goes up each time a deferred lever file arrives: a search before it is out of date. */
+  dataVersion: number;
+  /** Loads every deferred lever file, so the search can use every lever. */
+  loadAll: () => void;
+}
+
+type Found = { key: string; goal: Goal; search: GoalSearch | null };
+
+/** What a search depends on: a result for another key is out of date. */
+const searchKey = (p: GoalsPanelProps, goal: Goal, holds: Holds): string =>
+  JSON.stringify([
+    goal,
+    holds,
+    Object.keys(holds).map((id) => adoptionIn(p.scenario, id)),
+    p.scenario.basis,
+    p.scenario.replacement,
+    p.scenario.where,
+    p.options,
+    p.dataVersion,
+  ]);
+
+/** How long the goal, the horizon and the holds must stay put before a search starts, ms. */
+const SETTLE_MS = 500;
+
+/**
+ * Searches once the inputs have settled, and again whenever they change. `current` is false
+ * from a change until its answers arrive.
+ */
+const useGoalSearch = (p: GoalsPanelProps, goal: Goal, holds: Holds) => {
+  const [found, setFound] = useState<Found | null>(null);
+  const key = searchKey(p, goal, holds);
+  const latest = useLatest({ p, goal, holds });
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const { p, goal, holds } = latest.current;
+      p.loadAll();
+      void p.model
+        .goals(goal, holds, p.scenario, p.options, p.currentYear)
+        .then((search) => setFound({ key, goal, search }));
+    }, SETTLE_MS);
+    return () => clearTimeout(timer);
+  }, [key, latest]);
+  return { found, current: found?.key === key };
+};
+
+const GoalLevel = ({ t, locale, ui, setUi, horizon }: GoalsPanelProps) => {
+  const goal = goalOf(ui, Number(horizon));
+  return (
+    <div className="grid gap-1">
+      <Slider
+        id="goal-level"
+        label={t('goals.level', { year: horizon })}
+        min={GOAL_LEVEL.min}
+        max={GOAL_LEVEL.max}
+        step={GOAL_LEVEL.step}
+        value={goal.level}
+        format={(v) => formatTemperature(locale, v, 2)}
+        info={
+          <Info
+            label={t('controls.info', { name: t('goals.level', { year: horizon }) })}
+            text={[t('goals.intro'), t('goals.levelHint', { year: horizon })]}
+          />
+        }
+        onChange={(v) => setUi((u) => ({ ...u, goalLevel: String(v) }))}
+      />
+    </div>
+  );
+};
+
+const HOLDS = ['allow', 'lock', 'exclude'] as const;
+
+const HoldRow = ({ t, locale, ui, setUi, scenario, id }: GoalsPanelProps & { id: string }) => {
+  const hold = holdsOf(ui)[id] ?? 'allow';
+  const name = leverName(t, id);
+  return (
+    <label className="flex items-center justify-between gap-2 text-[0.85rem]" data-hold={id}>
+      <span className="min-w-0">{name}</span>
+      <select
+        className="max-w-[48%] rounded border border-rule bg-surface px-1 py-0.5 text-[0.82rem]"
+        value={hold}
+        aria-label={t('goals.holdOf', { name })}
+        onChange={(e) => {
+          const next = e.target.value as (typeof HOLDS)[number];
+          setUi((u) => withHold(u, id, next === 'allow' ? undefined : (next as Hold)));
+        }}
+      >
+        {HOLDS.map((h) => (
+          <option key={h} value={h}>
+            {t(`goals.hold.${h}`, {
+              value: formatPercent(locale, adoptionIn(scenario, id)),
+            })}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+};
+
+/** "All levers", else the counts kept and not used, each only when there is one. */
+const holdsSummary = (t: T, holds: Holds): string => {
+  const values = Object.values(holds);
+  const parts = (
+    [
+      ['lock', 'goals.holdsKept'],
+      ['exclude', 'goals.holdsUnused'],
+    ] as const
+  )
+    .map(([hold, key]) => ({ key, count: values.filter((h) => h === hold).length }))
+    .filter((p) => p.count > 0)
+    .map((p) => t(p.key, { count: p.count }));
+  return parts.length === 0 ? t('goals.holdsAll') : parts.join(', ');
+};
+
+const Holding = (p: GoalsPanelProps) => (
+  <details className={FOLD} data-control="goal-holds">
+    <summary className={FOLD_SUMMARY}>
+      <span>{p.t('goals.holds')}</span>
+      <span className={`${SMALL_NOTE} font-normal`}>{holdsSummary(p.t, holdsOf(p.ui))}</span>
+    </summary>
+    <p className={HINT}>{p.t('goals.holdsHint')}</p>
+    <div className="mt-2 grid gap-1.5">
+      {GOAL_LEVERS.map((l) => (
+        <HoldRow key={l.id} {...p} id={l.id} />
+      ))}
+    </div>
+    {Object.keys(holdsOf(p.ui)).length > 0 && (
+      <button
+        type="button"
+        className={`${LINK_BUTTON} mt-2`}
+        data-action="holds-reset"
+        onClick={() => p.setUi((u) => ({ ...u, locked: '', without: '' }))}
+      >
+        {p.t('goals.holdsReset')}
+      </button>
+    )}
+  </details>
+);
+
+const SideList = ({
+  t,
+  locale,
+  title,
+  side,
+}: {
+  t: T;
+  locale: string;
+  title: string;
+  side: Side;
+}) => (
+  <div className="min-w-0">
+    <h4 className="m-0 text-[0.8rem] font-bold">{title}</h4>
+    <ul className="m-0 mt-1 grid list-none gap-0.5 p-0 text-[0.8rem]">
+      {side.levers.length === 0 && <li className="text-muted">{t('goals.none')}</li>}
+      {side.levers.map((l) => (
+        <li key={l.id} className="flex justify-between gap-2">
+          <span className="min-w-0">{leverName(t, l.id)}</span>
+          <span className="tabular-nums">{shareText(locale, l.adoption)}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+const PastCap = ({ t, a }: { t: T; a: GoalAnswer }) =>
+  a.pastCap.length === 0 ? null : (
+    <p className={`${HINT} inline-flex items-center gap-1.5 text-ink`} data-note="past-cap">
+      {t('goals.pastCap', { count: a.pastCap.length })}
+      <Info
+        label={t('controls.info', { name: t('goals.pastCapName') })}
+        text={t('goals.pastCapHint', {
+          names: a.pastCap.map((id) => leverName(t, id)).join(', '),
+        })}
+      />
+    </p>
+  );
+
+const AnswerNotes = ({ t, a }: { t: T; a: GoalAnswer }) => (
+  <>
+    <p className={`${HINT} inline-flex items-center gap-1.5`}>
+      {effortText(t, a)}
+      <Info
+        label={t('controls.info', { name: t('goals.effortName') })}
+        text={t('goals.effortHint')}
+      />
+    </p>
+    <PastCap t={t} a={a} />
+  </>
+);
+
+/** The chance of staying below the goal: a bar filled to it, and its value. */
+const ChanceGauge = ({ t, locale, a }: { t: T; locale: string; a: GoalAnswer }) => {
+  const label = chanceText(t, locale, a);
+  return label === null || a.likelihood === null ? null : (
+    <span
+      className="inline-flex shrink-0 items-center gap-1.5 text-[0.78rem] tabular-nums text-muted"
+      role="img"
+      aria-label={label}
+      title={label}
+      data-chance={a.likelihood.toFixed(2)}
+    >
+      <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-rule">
+        <span
+          className={`block h-full rounded-full ${a.met ? 'bg-accent' : 'bg-danger'}`}
+          style={{ width: `${Math.round(a.likelihood * 100)}%` }}
+        />
+      </span>
+      {formatPercent(locale, a.likelihood)}
+    </span>
+  );
+};
+
+const BAR = 'block rounded bg-rule motion-safe:animate-pulse';
+
+const Title = ({ t, kind }: { t: T; kind: AnswerKind }) => (
+  <h3 className="m-0 inline-flex items-center gap-1.5 text-[0.95rem] font-bold">
+    {t(`goals.answers.${kind}.title`)}
+    <Info
+      label={t('controls.info', { name: t(`goals.answers.${kind}.title`) })}
+      text={t(`goals.answers.${kind}.hint`)}
+    />
+  </h3>
+);
+
+/** A card while its answer is searched for: its title, and grey bars where its figures go. */
+const SkeletonCard = ({ t, kind }: { t: T; kind: AnswerKind }) => (
+  <article
+    className="goal-answer-skeleton grid gap-2.5 rounded-lg border border-rule p-3"
+    data-answer={kind}
+  >
+    <div className="flex items-center justify-between gap-2">
+      <Title t={t} kind={kind} />
+      <span className={`${BAR} h-1.5 w-20`} />
+    </div>
+    <span className={`${BAR} h-4 w-28`} />
+    <span className={`${BAR} h-3 w-24`} />
+    <span className={`${BAR} h-3 w-52 max-w-full`} />
+    <button
+      type="button"
+      className={`${OUTLINE_BUTTON} mt-1 justify-center disabled:cursor-default disabled:opacity-70`}
+      disabled
+    >
+      {t('goals.use')}
+    </button>
+  </article>
+);
+
+/** The three cards as skeletons, and a status only screen readers hear. */
+const Searching = ({ t }: { t: T }) => (
+  <div className="goal-answers grid gap-2.5" aria-busy="true">
+    <p className="sr-only" role="status">
+      {t('goals.searching')}
+    </p>
+    {ANSWERS.map((kind) => (
+      <SkeletonCard key={kind} t={t} kind={kind} />
+    ))}
+  </div>
+);
+
+const CardHead = ({ p, goal, a }: { p: GoalsPanelProps; goal: Goal; a: GoalAnswer }) => {
+  const { t, locale } = p;
+  return (
+    <>
+      <div className="flex items-center justify-between gap-2">
+        <Title t={t} kind={a.kind} />
+        <ChanceGauge t={t} locale={locale} a={a} />
+      </div>
+      <p className={`m-0 text-[0.9rem] font-bold tabular-nums ${a.met ? '' : 'text-danger'}`}>
+        {headlineText(t, locale, goal, a)}
+      </p>
+      {!a.met && <p className="m-0 text-[0.85rem]">{closestText(t, locale, goal, a)}</p>}
+    </>
+  );
+};
+
+/** The levers' count per side, a button that shows or hides them, and the lists when shown. */
+const CardLevers = ({
+  t,
+  locale,
+  a,
+  open,
+  toggle,
+}: {
+  t: T;
+  locale: string;
+  a: GoalAnswer;
+  open: boolean;
+  toggle: () => void;
+}) => {
+  const sides = sidesOf(a);
+  const id = `goal-levers-${a.kind}`;
+  return (
+    <>
+      <button
+        type="button"
+        className="flex cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-[0.85rem] text-accent"
+        aria-expanded={open}
+        aria-controls={id}
+        data-action="answer-levers"
+        onClick={toggle}
+      >
+        {t('goals.split', {
+          people: sides.people.levers.length,
+          firms: sides.firms.levers.length,
+        })}
+        <span className={`inline-flex transition-transform ${open ? 'rotate-90' : ''}`}>
+          <Icon name="more" size={16} />
+        </span>
+      </button>
+      <div id={id} className="mt-1 grid grid-cols-2 gap-3" hidden={!open}>
+        <SideList t={t} locale={locale} title={t('goals.people')} side={sides.people} />
+        <SideList t={t} locale={locale} title={t('goals.firms')} side={sides.firms} />
+      </div>
+    </>
+  );
+};
+
+/** A click on the card, outside its buttons and popovers, shows or hides its levers. */
+const onCard = (toggle: () => void) => (e: MouseEvent<HTMLElement>) =>
+  (e.target as Element).closest('button, a, [popover]') === null && toggle();
+
+const AnswerCard = ({
+  p,
+  goal,
+  a,
+  open,
+  toggle,
+}: {
+  p: GoalsPanelProps;
+  goal: Goal;
+  a: GoalAnswer;
+  open: boolean;
+  toggle: () => void;
+}) => {
+  const used = inUse(p.scenario, a);
+  return (
+    <article
+      className={`goal-answer grid cursor-pointer gap-1.5 rounded-lg border p-3 hover:bg-surface-2 ${a.met ? (open ? 'border-accent' : 'border-rule') : 'border-danger'}`}
+      data-answer={a.kind}
+      data-met={a.met}
+      data-open={open}
+      onClick={onCard(toggle)}
+    >
+      <CardHead p={p} goal={goal} a={a} />
+      <AnswerNotes t={p.t} a={a} />
+      <CardLevers t={p.t} locale={p.locale} a={a} open={open} toggle={toggle} />
+      <button
+        type="button"
+        className={`${OUTLINE_BUTTON} mt-1 justify-center hover:bg-accent-soft disabled:cursor-default disabled:opacity-70`}
+        data-action="use-answer"
+        disabled={used}
+        onClick={() => p.setScenario(() => a.scenario)}
+      >
+        {p.t(used ? 'goals.inUse' : 'goals.use')}
+      </button>
+    </article>
+  );
+};
+
+const Results = ({ p, found, current }: { p: GoalsPanelProps; found: Found; current: boolean }) => {
+  const { search, goal } = found;
+  const [open, setOpen] = useState<AnswerKind | null>(null);
+  return !current ? (
+    <Searching t={p.t} />
+  ) : search === null || search.answers.length === 0 ? (
+    <p className={HINT} role="status">
+      {p.t('goals.failed')}
+    </p>
+  ) : (
+    <div className="goal-answers grid gap-2.5" aria-busy="false">
+      {search.answers.map((a) => (
+        <AnswerCard
+          key={a.kind}
+          p={p}
+          goal={goal}
+          a={a}
+          open={open === a.kind}
+          toggle={() => setOpen((k) => (k === a.kind ? null : a.kind))}
+        />
+      ))}
+    </div>
+  );
+};
+
+/** The Goals view: warming below a level at the horizon, the levers held, and three answers. */
+export const GoalsPanel = (p: GoalsPanelProps) => {
+  const goal = goalOf(p.ui, Number(p.horizon));
+  const holds = holdsOf(p.ui);
+  const { found, current } = useGoalSearch(p, goal, holds);
+  return (
+    <div className="goals grid gap-[18px]">
+      <GoalLevel {...p} />
+      <Holding {...p} />
+      {found ? <Results p={p} found={found} current={current} /> : <Searching t={p.t} />}
+    </div>
+  );
+};

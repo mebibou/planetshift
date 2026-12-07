@@ -79,6 +79,16 @@ Le CO₂ retiré en 2050, net de l'énergie des usines, est de 0,44 milliard de 
 
 Peu de CO₂ est stocké avant 2050 : peu de réchauffement est donc évité d'ici là. En 2100, environ 107 milliards de tonnes ont été stockées. Pour vérifier, la réponse transitoire du climat aux émissions cumulées (TCRE) est de 0,45 °C par 1 000 milliards de tonnes de CO₂. Sur SSP2-4.5, les usines retirent 4,5 milliards de tonnes d'ici 2050 et 91,5 milliards d'ici 2100, net de leur énergie. La TCRE en fait 0,0020 °C en 2050 et 0,041 °C en 2100. FaIR donne moins, car l'océan et les terres renvoient vers l'air une partie du CO₂ retiré.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Captage direct dans l'air | *50 %* | *2060* | plus de 200 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [AIE, Net Zero Roadmap, mise à jour 2023](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Hypothèses et limites
 
 - À 100 %, le levier suit le scénario Net Zero de l'AIE jusqu'en 2050, puis son cas d'action retardée. Il dépasse de loin la médiane des trajectoires du GIEC en 2050 (0,02 milliard de tonnes par an). Il est aussi des dizaines de milliers de fois supérieur au captage actuel (environ 0,01 million de tonnes par an).

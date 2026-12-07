@@ -246,6 +246,20 @@ Some industries have no lever of their own. Either the scenarios give no traject
 - **Textiles and clothing**: 0.944 billion tonnes of CO₂e in 2023, 55% of it from making the materials (Apparel Impact Institute, *Taking Stock* 2025). Most of it is the electricity and heat of mills in Asia. The scenarios give textiles no trajectory and there is no open base year for them. The mills' heat is in the rest of industry.
 - **Construction**: its embodied emissions are mostly those of steel and cement, which Clean industry already covers.
 
+## How far and how fast
+
+The model can take each lever to 100%, its technical maximum. The table gives the share of that maximum the sources find plausible and the year it could be reached. It also gives the cost per tonne of CO₂e avoided, in IPCC AR6 WGIII's cost bands. A figure in italics is inferred from a source rather than given by one. A placeholder has no source yet. A physical limit comes from stock turnover or build-out. A behaviour change's limit can be passed, at a cost that rises steeply. [Levers](#method-levers) explains how these figures are read.
+
+| Lever | Plausible share of 100% | Reached by | Cost per tonne of CO₂e | Limit |
+| --- | --- | --- | --- | --- |
+| Efficient buildings | 80% | 2050 | *USD 20–50* | physical |
+| Clean heating | *70%* | *2050* | *USD 50–100* | physical |
+| Clean industry | 90% | 2050 | USD 50–100 | physical |
+| Other industry | *80%* | *2050* | USD 20–50 | physical |
+| Nitric and adipic acid N₂O | *100%* | *2030* | USD 0–20 | physical |
+
+Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf); [IEA Net Zero Roadmap, 2023 update](https://iea.blob.core.windows.net/assets/9a698da4-4002-4e53-8ef3-631d8971bf84/NetZeroRoadmap_AGlobalPathwaytoKeepthe1.5CGoalinReach-2023Update.pdf).
+
 ## Assumptions
 
 - Buildings' direct CO₂ follows its scenario's shape, scaled to CEDS's 2.68 billion tonnes in 2022. Industry's follows its scenario's shape, scaled to the IEA's 9.0 billion tonnes in 2023.

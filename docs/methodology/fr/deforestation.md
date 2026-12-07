@@ -101,6 +101,17 @@ Des totaux plus larges comptent davantage :
 - Le Global Carbon Budget 2025 situe l'ensemble des émissions nettes d'usage des terres à 5,0 ± 2,6 Gt de CO₂ par an sur 2015–2024, dont environ 7,0 de déforestation brute, sylviculture et autres causes comprises.
 - L'Évaluation des ressources forestières mondiales 2025 de la FAO fait état d'environ 10,9 millions d'hectares de forêt perdus par an sur 2015–2025. Our World in Data présente la déforestation de la FAO par demi-décennie, 8,5 millions d'hectares par an autour de 2020 ([graphique](https://ourworldindata.org/grapher/annual-deforestation)). Les deux comptent toute la forêt perdue, là où Planetshift compte le défrichement que DeDuCE attribue aux aliments du modèle.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Déforestation arrêtée | 75 % | *2035* | 0 à 20 USD | physique |
+| Tourbières drainées remouillées | 50 % | *2050* | 50 à 100 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf) ; [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [Forest Declaration Assessment 2025](https://forestdeclaration.org/press-release-forest-pledges-2025/).
+
 ## Hypothèses
 
 - Les émissions de chaque année sont celles, amorties, de DeDuCE, moyennées sur 2019–2023 : les émissions du défrichement réparties sur les cinq années de récolte qui le suivent.

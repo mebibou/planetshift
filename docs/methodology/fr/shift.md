@@ -204,6 +204,18 @@ Les substituts suivent la même chaîne que les aliments ajoutés par le changem
 - La demande supplémentaire de substituts n'augmente ni leurs rendements ni leurs prix. Elle ne change pas non plus l'endroit où ils sont cultivés, en dehors de l'option de commerce.
 - Les huiles de son de riz et de germe de maïs, sous-produits de la mouture, sont des substituts comme les autres.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Des aliments animaux aux végétaux | *35 %* | *2050* | non chiffré | comportement, dépassable |
+| Riz vers d'autres céréales | 10 % (provisoire) | *2050* | non chiffré | comportement, dépassable |
+| Huile de palme vers d'autres huiles végétales | 20 % (provisoire) | *2040* | non chiffré | comportement, dépassable |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 7](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter07.pdf) ; [EAT-Lancet 2025, résumé par Carbon Brief](https://www.carbonbrief.org/eat-lancet-report-three-key-takeaways-on-climate-and-diet-change/).
+
 ## Hypothèses
 
 - Les régimes changent par parts des disponibilités actuelles de chaque groupe animal ; le mélange au sein d'un groupe ne change pas.

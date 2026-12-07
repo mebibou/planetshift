@@ -1,5 +1,6 @@
 import { GROUP_CHOICES } from './groups';
 import { NET_GASES, type NetGas } from '../model/netZero';
+import { readKeys, readLevel, type GoalUi } from './goalState';
 import { LEVER_PAGE_IDS, type LeverPageId } from './leverPages';
 import { CAUSE_GASES, type CauseGas } from '../chart/series';
 import {
@@ -50,8 +51,11 @@ export type AvoidedView = (typeof AVOIDED_VIEWS)[number];
 /** The Emissions chart's gases: every greenhouse gas as CO₂e, or net CO₂. */
 export const EMISSIONS_GASES = NET_GASES;
 export type EmissionsGas = NetGas;
+/** The side panel's views: the levers moved by hand, or a goal to reach. */
+export const PANEL_VIEWS = ['levers', 'goals'] as const;
+export type PanelView = (typeof PANEL_VIEWS)[number];
 
-export interface UiState {
+export interface UiState extends GoalUi {
   view: View;
   /** The lever group the Levers view shows. */
   topic: LeverPageId;
@@ -70,6 +74,7 @@ export interface UiState {
   avoidedView: AvoidedView;
   emissionsGas: EmissionsGas;
   firesOf: FiresOf;
+  panel: PanelView;
 }
 
 export const DEFAULT_UI: UiState = {
@@ -90,6 +95,10 @@ export const DEFAULT_UI: UiState = {
   avoidedView: 'total',
   emissionsGas: 'co2e',
   firesOf: 'burned',
+  panel: 'levers',
+  goalLevel: '',
+  locked: '',
+  without: '',
 };
 
 /** Query parameters the interface owns; everything else belongs to the model's state. */
@@ -111,6 +120,10 @@ const UI_KEYS = {
   avoidedView: 'avoidedview',
   emissionsGas: 'emgas',
   firesOf: 'fire',
+  panel: 'panel',
+  goalLevel: 'glevel',
+  locked: 'glock',
+  without: 'gwithout',
 };
 const KEPT_KEYS = ['data'];
 const OWN_KEYS = [...Object.values(UI_KEYS), ...KEPT_KEYS];
@@ -142,6 +155,10 @@ export const parseUi = (query: string): UiState => {
     avoidedView: oneOf(AVOIDED_VIEWS, p.get(UI_KEYS.avoidedView), DEFAULT_UI.avoidedView),
     emissionsGas: oneOf(EMISSIONS_GASES, p.get(UI_KEYS.emissionsGas), DEFAULT_UI.emissionsGas),
     firesOf: oneOf(FIRES_OF, p.get(UI_KEYS.firesOf), DEFAULT_UI.firesOf),
+    panel: oneOf(PANEL_VIEWS, p.get(UI_KEYS.panel), DEFAULT_UI.panel),
+    goalLevel: readLevel(p.get(UI_KEYS.goalLevel)),
+    locked: readKeys(p.get(UI_KEYS.locked)),
+    without: readKeys(p.get(UI_KEYS.without)),
   };
 };
 

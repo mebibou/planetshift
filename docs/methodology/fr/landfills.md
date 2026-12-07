@@ -67,6 +67,17 @@ Sur SSP1-2.6, les deux leviers évitent 0,030 °C en 2050 et 0,056 °C en 2100, 
 
 Les 28,4 Mt évitées par an en 2035 font environ 0,77 Gt CO₂e avec le PRG à 100 ans du méthane, 27. L'évaluation du GIEC situe le potentiel à 0,69 Gt CO₂e par an pour les déchets solides et 0,22 Gt pour les eaux usées (AR6 WGIII, tableau 12.SM.1.1). L'effet sur le réchauffement est plus faible qu'une première estimation qui maintenait la source à son niveau de 2022, et donnait 0,03–0,04 °C en 2050 et 0,05–0,07 °C en 2100. Il y a trois raisons. Le méthane des déchets de SSP2-4.5 tombe en 2100 à 40 % de celui d'aujourd'hui. Celui de PRIMAP-hist est d'un cinquième inférieur à celui de CEDS. Et le détournement met des décennies à produire tout son effet.
 
+## Jusqu'où et à quel rythme
+
+Le modèle peut pousser chaque levier jusqu'à 100 %, son maximum technique. Le tableau donne la part de ce maximum que les sources jugent plausible et l'année où elle pourrait être atteinte. Il donne aussi le coût par tonne de CO₂e évitée, dans les tranches de coût du GT3 de l'AR6 du GIEC. Un chiffre en italique est déduit d'une source plutôt que donné par elle. Un chiffre provisoire n'a pas encore de source. Une limite physique vient du renouvellement des équipements ou du rythme de construction. La limite d'un changement de comportement peut être dépassée, à un coût qui monte vite. [Leviers](#method-levers) explique comment lire ces chiffres.
+
+| Levier | Part plausible des 100 % | Atteinte en | Coût par tonne de CO₂e | Limite |
+| --- | --- | --- | --- | --- |
+| Décharges | *85 %* | *2040* | moins de 0 (fait économiser) | physique |
+| Eaux usées | 50 % | *2050* | 100 à 200 USD | physique |
+
+Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter12.pdf) ; [Cible 6.3 des ODD](https://unstats.un.org/sdgs/metadata/?Text=&Goal=6&Target=6.3).
+
 ## Hypothèses
 
 - Le méthane des décharges et des eaux usées de chaque pays est sa part du méthane des déchets de CEDS en 2022, fois le méthane des déchets du scénario chaque année.
