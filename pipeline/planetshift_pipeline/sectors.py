@@ -65,11 +65,12 @@ RCMIP_SHAPE = {
 # 9 L/100 km) at the low end.
 PETROL_KG_PER_L = 2.33
 DIESEL_KG_PER_L = 2.63
+PETROL_L_PER_KM = {"median": 0.07, "low": 0.09, "high": 0.055}
 EV_KWH_PER_KG = {
     "passenger": {
-        "median": 0.20 / (0.07 * PETROL_KG_PER_L),
-        "low": 0.16 / (0.09 * PETROL_KG_PER_L),
-        "high": 0.24 / (0.055 * PETROL_KG_PER_L),
+        "median": 0.20 / (PETROL_L_PER_KM["median"] * PETROL_KG_PER_L),
+        "low": 0.16 / (PETROL_L_PER_KM["low"] * PETROL_KG_PER_L),
+        "high": 0.24 / (PETROL_L_PER_KM["high"] * PETROL_KG_PER_L),
     },
     "freight": {
         "median": 1.1 / (0.33 * DIESEL_KG_PER_L),
@@ -82,6 +83,9 @@ EV_KWH_PER_KG = {
 # 2030 and about 1,200 in 2035; Headwinds about 700 and Lift-Off about 1,700 in 2035 (executive
 # summary). The report gives nothing after 2035, where demand is held flat, an assumption. Only
 # the growth beyond 2024 is added to the SSPs, which already supply 2024's.
+# The km a petrol car drives per kg of tailpipe CO₂, which an electric one drives without it.
+EV_KM_PER_KG = {k: 1 / (litres * PETROL_KG_PER_L) for k, litres in PETROL_L_PER_KM.items()}
+
 DATA_CENTRES_2024 = 415.0
 DATA_CENTRES = {
     "median": {2024: 415.0, 2030: 945.0, 2035: 1200.0},
@@ -318,6 +322,7 @@ def build(cache_dir: Path, members: int | None = None) -> tuple[dict, dict]:
         },
         "gridIntensity": {ssp: series(years, intensity[ssp]) for ssp in SSPS},
         "evKwhPerKgCo2": {kind: range3(values) for kind, values in EV_KWH_PER_KG.items()},
+        "evKmPerKgCo2": range3(EV_KM_PER_KG),
         "dataCentresTwh": {"years": [int(y) for y in years]}
         | {k: rounded(v) for k, v in centres.items()},
         "aviationNonCo2": aviation_non_co2(),

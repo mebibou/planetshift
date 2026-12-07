@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { dietKgLess, readingsOf, wasteKgLess } from '../../src/controls/readings';
+import {
+  carKmElectric,
+  dietKgLess,
+  fullYearOf,
+  heatKwhFromPumps,
+  readingsOf,
+  wasteKgLess,
+  type Readings,
+} from '../../src/controls/readings';
+import { aboutText, leverReadingText } from '../../src/controls/readingText';
+import { translator } from '../../src/i18n/i18n';
+import { EFFICIENCY } from '../../src/levers/industry/model';
 import { ANIMAL_GROUPS } from '../../src/data/types';
 import { BASE_SCENARIO } from '../../src/model/scenarios';
 import { populationIn } from '../../src/model/prepare';
@@ -53,5 +64,56 @@ describe('what the diet and food waste levers mean per person', () => {
     expect(w.dietKg.highIncome.ruminantMeat).toBeGreaterThan(w.dietKg.world.ruminantMeat);
     expect(w.wasteKg).toBeGreaterThan(50);
     expect(w.wasteKg).toBeLessThan(130);
+  });
+});
+
+const flat = (v: number) => ({ years: [2023, 2100], values: [v, v] });
+const R: Readings = {
+  dietKg: { world: {} as never, highIncome: {} as never },
+  wasteKg: 0,
+  carKm: { ssp245: { years: [2023, 2100], values: [1000, 3000] } },
+  heatKwh: { ssp245: flat(800) },
+};
+const t = translator('en');
+
+describe('what electric cars and clean heating mean per person', () => {
+  it('reads the cars in their own full year, else the scenario’s', () => {
+    const s = { ...BASE_SCENARIO, rampEnd: 2050, levers: { electricCars: 0.5 } };
+    expect(fullYearOf(s, 'electricCars')).toBe(2050);
+    const own = { ...s, timing: { electricCars: { end: 2100 } } };
+    expect(carKmElectric(R, own, 'ssp245')).toBeCloseTo(1500, 6);
+    expect(carKmElectric(R, s, 'ssp370')).toBe(0);
+  });
+  it('puts heat pumps on the boilers that efficient buildings leave', () => {
+    const s = { ...BASE_SCENARIO, levers: { cleanHeating: 1, efficientBuildings: 0.5 } };
+    expect(heatKwhFromPumps(R, s, 'ssp245')).toBeCloseTo(800 * (1 - 0.5 * EFFICIENCY.potential), 6);
+  });
+  it('writes large figures to two significant digits, and nothing for a lever left out', () => {
+    expect([aboutText('en-GB', 2287), aboutText('en-GB', 87.4), aboutText('en-GB', 0.4)]).toEqual([
+      '2,300',
+      '87',
+      '0',
+    ]);
+    const s = { ...BASE_SCENARIO, rampEnd: 2050, levers: { cleanHeating: 1 } };
+    expect(leverReadingText(t, 'en-GB', R, s, 'ssp245', 'cleanHeating')).toBe(
+      'About 800 kWh of heat a person a year from heat pumps instead of boilers, in 2050.',
+    );
+    expect(leverReadingText(t, 'en-GB', R, s, 'ssp245', 'electricCars')).toBeNull();
+    expect(leverReadingText(t, 'en-GB', R, s, 'ssp245', 'flyLess')).toBeNull();
+  });
+  it('gives plausible figures on the real data', () => {
+    const real = loadRealData();
+    if (!real) {
+      return;
+    }
+    const w = readingsOf(real);
+    const year = 2050;
+    const full = { ...BASE_SCENARIO, rampEnd: year, levers: { electricCars: 1, cleanHeating: 1 } };
+    const km = carKmElectric(w, full, 'ssp245');
+    const kwh = heatKwhFromPumps(w, full, 'ssp245');
+    expect(km).toBeGreaterThan(1000);
+    expect(km).toBeLessThan(5000);
+    expect(kwh).toBeGreaterThan(500);
+    expect(kwh).toBeLessThan(3000);
   });
 });

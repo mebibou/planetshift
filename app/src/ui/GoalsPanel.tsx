@@ -24,6 +24,7 @@ import {
 import { formatPercent, formatTemperature } from '../i18n/format';
 import type { T } from '../i18n/i18n';
 import type { Options, Scenario } from '../model/api';
+import type { Ssp } from '../data/types';
 import type { ModelClient } from '../model/client';
 import { GOAL_LEVEL, type Goal } from '../model/goals';
 import {
@@ -40,6 +41,7 @@ import { useLatest } from './useLatest';
 import { FOLD, FOLD_SUMMARY, HINT, LINK_BUTTON, OUTLINE_BUTTON, SMALL_NOTE } from './classes';
 import { Icon } from './Icon';
 import { Info } from './Info';
+import { AnyReading } from './Readings';
 
 export interface GoalsPanelProps {
   t: T;
@@ -202,20 +204,27 @@ const SideList = ({
   locale,
   title,
   side,
+  scenario,
+  ssp,
 }: {
   t: T;
   locale: string;
   title: string;
   side: Side;
+  scenario: Scenario;
+  ssp: Ssp;
 }) => (
   <div className="min-w-0">
     <h4 className="m-0 text-[0.8rem] font-bold">{title}</h4>
-    <ul className="m-0 mt-1 grid list-none gap-0.5 p-0 text-[0.8rem]">
+    <ul className="m-0 mt-1 grid list-none gap-1.5 p-0 text-[0.8rem]">
       {side.levers.length === 0 && <li className="text-muted">{t('goals.none')}</li>}
       {side.levers.map((l) => (
-        <li key={l.id} className="flex justify-between gap-2">
-          <span className="min-w-0">{leverName(t, l.id)}</span>
-          <span className="tabular-nums">{shareText(locale, l.adoption)}</span>
+        <li key={l.id}>
+          <span className="flex justify-between gap-2">
+            <span className="min-w-0">{leverName(t, l.id)}</span>
+            <span className="tabular-nums">{shareText(locale, l.adoption)}</span>
+          </span>
+          <AnyReading t={t} locale={locale} scenario={scenario} ssp={ssp} id={l.id} />
         </li>
       ))}
     </ul>
@@ -337,12 +346,14 @@ const CardHead = ({ p, goal, a }: { p: GoalsPanelProps; goal: Goal; a: GoalAnswe
 const CardLevers = ({
   t,
   locale,
+  ssp,
   a,
   open,
   toggle,
 }: {
   t: T;
   locale: string;
+  ssp: Ssp;
   a: GoalAnswer;
   open: boolean;
   toggle: () => void;
@@ -367,9 +378,18 @@ const CardLevers = ({
           <Icon name="more" size={16} />
         </span>
       </button>
-      <div id={id} className="mt-1 grid grid-cols-2 gap-3" hidden={!open}>
-        <SideList t={t} locale={locale} title={t('goals.people')} side={sides.people} />
-        <SideList t={t} locale={locale} title={t('goals.firms')} side={sides.firms} />
+      <div id={id} className="mt-1 grid gap-3" hidden={!open}>
+        {(['people', 'firms'] as const).map((side) => (
+          <SideList
+            key={side}
+            t={t}
+            locale={locale}
+            title={t(`goals.${side}`)}
+            side={sides[side]}
+            scenario={a.scenario}
+            ssp={ssp}
+          />
+        ))}
       </div>
     </>
   );
@@ -403,7 +423,7 @@ const AnswerCard = ({
     >
       <CardHead p={p} goal={goal} a={a} />
       <AnswerNotes t={p.t} a={a} />
-      <CardLevers t={p.t} locale={p.locale} a={a} open={open} toggle={toggle} />
+      <CardLevers t={p.t} locale={p.locale} ssp={p.options.ssp} a={a} open={open} toggle={toggle} />
       <button
         type="button"
         className={`${OUTLINE_BUTTON} mt-1 justify-center hover:bg-accent-soft disabled:cursor-default disabled:opacity-70`}

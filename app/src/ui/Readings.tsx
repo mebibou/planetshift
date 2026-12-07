@@ -1,9 +1,10 @@
 import { createContext, useContext } from 'react';
 import { dietKgLess, wasteKgLess, type Readings } from '../controls/readings';
+import { leverReadingText } from '../controls/readingText';
 import { formatNumber } from '../i18n/format';
 import type { T } from '../i18n/i18n';
-import type { AnimalGroup } from '../data/types';
-import type { Scenario } from '../model/api';
+import type { AnimalGroup, Ssp } from '../data/types';
+import { SHIFT_TIMING, type Scenario } from '../model/api';
 import { sum } from '../model/util';
 import { HINT_TEXT } from './classes';
 
@@ -74,3 +75,44 @@ export const WasteReading = ({
   const kg = readings ? wasteKgLess(readings, adoption) : 0;
   return kg >= SHOWN ? <Line text={t('readings.foodWaste', { kg: kgText(locale, kg) })} /> : null;
 };
+
+/** A lever's reading per person, for the levers that have one under an SSP. */
+export const LeverReading = ({
+  t,
+  locale,
+  scenario,
+  ssp,
+  id,
+}: {
+  t: T;
+  locale: string;
+  scenario: Scenario;
+  ssp: Ssp | undefined;
+  id: string;
+}) => {
+  const readings = useContext(ReadingsContext);
+  const text = readings && ssp ? leverReadingText(t, locale, readings, scenario, ssp, id) : null;
+  return text ? <Line text={text} /> : null;
+};
+
+/** Any lever's reading, the diet shift's and food waste's included, for a scenario's lists. */
+export const AnyReading = ({
+  t,
+  locale,
+  scenario,
+  ssp,
+  id,
+}: {
+  t: T;
+  locale: string;
+  scenario: Scenario;
+  ssp: Ssp | undefined;
+  id: string;
+}) =>
+  id === SHIFT_TIMING ? (
+    <DietReading t={t} locale={locale} scenario={scenario} />
+  ) : id === 'foodWaste' ? (
+    <WasteReading t={t} locale={locale} adoption={scenario.levers.foodWaste ?? 0} />
+  ) : (
+    <LeverReading t={t} locale={locale} scenario={scenario} ssp={ssp} id={id} />
+  );

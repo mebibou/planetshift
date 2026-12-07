@@ -305,6 +305,11 @@ def heat_pump_kwh(case: dict) -> float:
     return case["boiler"] / (case["cop"] * KG_PER_KWH[case["fuel"]])
 
 
+def heat_kwh(case: dict) -> float:
+    """kWh of heat a heat pump delivers per kg of fossil CO₂ the boiler it replaces emitted."""
+    return case["boiler"] / KG_PER_KWH[case["fuel"]]
+
+
 def range3(values: dict[str, float]) -> dict[str, float]:
     return {k: rounded([values[k]])[0] for k in ("median", "low", "high")}
 
@@ -333,6 +338,7 @@ def document(rcmip_df: pd.DataFrame, cement: pd.DataFrame, buildings: float) -> 
             for ssp in SSPS
         },
         "heatPumpKwhPerKgCo2": range3({k: heat_pump_kwh(c) for k, c in HEAT_PUMP.items()}),
+        "heatKwhPerKgCo2": range3({k: heat_kwh(c) for k, c in HEAT_PUMP.items()}),
         "industryParts": parts(process),
         "industryRest": rest(shares(process)),
         "cementProcessCo2": {"year": BASE_YEAR, "kg": rounded([process])[0]},
