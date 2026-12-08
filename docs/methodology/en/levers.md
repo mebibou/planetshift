@@ -176,33 +176,48 @@ The sliders still go to 100%, and these figures do not change a run of the lever
 
 ## Scenarios that reach a goal
 
-The panel's Goals tab works in the opposite direction to the Levers tab. The visitor sets a goal, and the search builds scenarios that reach it. The code is in `app/src/model/goals.ts` and `app/src/model/goalSearch.ts`, and the search runs in the model's worker.
+The panel's Goals tab works in the opposite direction to the Levers tab. You set a goal, and the search builds scenarios that reach it. The code is in `app/src/model/goals.ts` and `app/src/model/goalSearch.ts`, and the search runs in the model's worker.
 
-**The goal.** Warming below a level at the year chosen under *Results up to*, 2050 or 2100. It is the 20-year mean of the median warming around that year, above 1850–1900, as under *What the warming means*: 2040–2059 for 2050, and 2090–2100 for 2100, the years the run has. Changing that year, the level or the levers held starts a new search half a second later.
+**The goal.** You pick one of four. The search reads each one as a single number on a run.
+
+- **In 2050 or 2100**: warming below a level in the year chosen under *Results up to*. The search reads the 20-year mean of the median warming around that year, above 1850–1900, as *What the warming means* does. For 2050 that is 2040–2059. For 2100 it is 2090–2100, the years the run has.
+- **Peak**: the highest median warming in any year up to 2100 stays below a level, and the peak is over by 2090. If warming in 2100 is more than 0.005 °C above its highest up to 2090, it is still rising. The run then misses the goal by at least that rise.
+- **Pace**: from 2040, warming rises no faster than a set number of °C a decade. The search reads the fastest median warming over any 20 years, from 2040–2059 to 2081–2100. The warming over each 20 years is the slope of a least-squares line fitted to each year's value.
+- **Net zero**: the world's net CO₂ emissions, fossil and land use as under *Emissions*, stay at or below zero from a chosen year to 2100. The search reads the highest they reach from that year on, in Gt a year. Other greenhouse gases are left out. Under SSP2-4.5, with every lever at its plausible share and pace, net CO₂ reaches zero in 2073. All greenhouse gases together don't reach zero by 2100.
+
+Changing the goal, the year under *Results up to* or the levers held starts a new search half a second later.
 
 **Which levers the search can use.** The search can set each lever to any value, keep it at the value it has in the Levers tab, or not use it. The diet's basis, replacement and where, and the method options, come from the current scenario.
 
-**How far and how fast.** A technology goes no further than its plausible share (see "How far each lever can go"). A behaviour change can go past its share, up to 100%. Beyond its share, its effort rises five times as steeply, and the answer names the behaviour change. Each lever rises to its value at its plausible pace, in a straight line from 2026. It is at its share in its full-adoption year, and at half its share halfway there.
+**How far and how fast.** A technology goes no further than its plausible share (see "How far each lever can go"). A behaviour change can go past its share, up to 100%. Beyond its share, its effort rises five times as steeply. The answer names the behaviour change. Each lever rises to its value at its plausible pace, in a straight line from 2026. It reaches its share in its full-adoption year, and half its share halfway to that year.
 
-**Effort.** A lever's effort is w × T × (x + x²). Here x is its adoption divided by its plausible share, w is its cost band's weight, and T is the Gt of CO₂e a year it avoids at that share. For a behaviour change past its share, 4 × (x − 1)² is added. The squared term makes the last part of a lever the hardest, so the search spreads the effort over several levers. An answer's effort is its share of the effort of every lever at its plausible share, shown in words: low up to 25%, moderate up to 60%, high up to 100%, and very high beyond. Every lever at half its share is 37.5%.
+**Effort.** A lever's effort is w × T × (x + x²). Here x is its adoption divided by its plausible share, w is its cost band's weight, and T is the Gt of CO₂e a year it avoids at that share. For a behaviour change past its share, 4 × (x − 1)² is added. The squared term makes the last part of a lever the hardest. The search therefore spreads the effort over several levers. An answer's effort is its share of the effort of every lever at its plausible share. The card shows it in words: low up to 25%, moderate up to 60%, high up to 100%, and very high beyond. With every lever at half its share, the effort is 37.5%.
 
 **The search.**
 
-1. The search runs the scenario with only the kept levers, then each lever it can set alone at its plausible share. That is about 35 runs. Each run gives the lever's gain, the change in the goal's measure per unit of adoption, and the tonnes it avoids.
+1. The search runs the scenario with only the kept levers, then each lever it can set alone at its plausible share. That is about 35 runs. Each run gives the lever's gain, which is the change in the goal's measure per unit of adoption. It also gives the tonnes the lever avoids.
 2. If the levers' effects added up as they do alone, the least effort that closes the gap would set each lever so that its effort's slope divided by its gain is the same for all. The search finds that slope by bisection.
-3. Levers overlap, so the sum overstates what they do together, by 0.03 °C on average. The search runs the scenario, measures how far the result is from the goal, and corrects the gap it aims for with a secant step. It stops once a run lands on the goal: at most half a tolerance over it, and less than one tolerance under it. The tolerance is 0.01 °C. The search stops after five runs at most.
+3. Levers overlap, so their combined effect is smaller than the sum of their effects alone, by 0.03 °C on average. The search runs the scenario and measures how far the result is from the goal. It then corrects the gap it aims for with a secant step. It stops once a run is on the goal: at most half a tolerance over it, and less than one tolerance under it. The tolerance is 0.01 °C for a level or a peak, 0.002 °C a decade for a pace, and 0.1 Gt a year for net zero. For net zero, the search aims half a tolerance below zero, so a run on the goal reaches net zero by the chosen year. The search stops after five runs at most.
 
-Each run computes the warming, the first part of a full run, without the breakdown by family. A search takes about 40 runs and one to three seconds.
+Each run computes the warming, the first part of a full run, without the breakdown by family. A search makes about 40 runs and takes one to three seconds.
 
 **Three answers.**
 
 - **Lowest cost**: as above.
-- **Most personal choices**: the diet, food waste, flying, the rice and palm oil swaps, electric cars, building efficiency and clean heating count for one twentieth of their effort, so the search uses them first.
+- **Most personal choices**: the diet, food waste, flying, the rice and palm oil swaps, electric cars, building efficiency and clean heating each count for one twentieth of their effort. The search therefore uses them first.
 - **Most technology**: those levers stay at 20% at most.
 
-A lever the visitor keeps or does not use is the same in every answer. Each answer aims at the median, so it has about an even chance of meeting the goal. That chance comes from the climate range, taken as a normal spread around the median. The 5–95% range is 1.645 standard deviations on each side of the median. When no mix of the allowed levers reaches the goal, each answer shows the nearest run the search found. When the kept levers already meet the goal, the answers add no lever.
+A lever you keep or don't use is the same in every answer.
 
-Each answer splits its levers into what people choose and what firms and governments make possible. Choosing an answer sets the levers and their timings, and the Levers tab then shows them.
+**Likelihood.** A goal on the warming is aimed at a likelihood you set: 50%, 66% or 90%. The default is 66%. The likelihood comes from the climate range, taken as a normal spread around the median. The 5–95% range is 1.645 standard deviations on each side of the median. For 66%, the search puts the median warming 0.41 standard deviations below the level, in the year the goal reads. For 90%, it puts the median 1.28 standard deviations below the level. For 50%, the median sits on the level. Around 2050 under SSP2-4.5, 66% puts the median about 0.1 °C below the level. When no mix reaches the goal at that likelihood, the card's headline gives the likelihood.
+
+For a pace, the spread comes from the slopes of the 5% and 95% lines over the 20 years in which the median rises fastest. Those slopes are again taken as 1.645 standard deviations on each side of the median's slope. This is an approximation. The app keeps the 5% and 95% lines, not the climate runs that produce them. Those lines mostly follow the least and most sensitive runs. Their slopes therefore approximate the range of the runs' own slopes.
+
+Net zero has no likelihood. The model treats the emissions the levers cut as certain. The climate range only covers the warming those emissions cause.
+
+When no mix of the allowed levers reaches the goal, each answer shows the run the search found that came closest. When the kept levers already meet the goal, the answers add no lever.
+
+Each answer separates the levers people choose from the levers firms and governments make possible. Choosing an answer sets the levers and their timings. The Levers tab then shows them.
 
 ## Assumptions
 

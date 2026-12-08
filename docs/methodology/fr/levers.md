@@ -176,33 +176,48 @@ Les curseurs vont toujours jusqu'à 100 %, et ces chiffres ne changent pas un ca
 
 ## Des scénarios qui atteignent un objectif
 
-L'onglet Objectifs du panneau prend le chemin inverse de l'onglet Leviers. Le visiteur fixe un objectif, et la recherche construit des scénarios qui l'atteignent. Le code est dans `app/src/model/goals.ts` et `app/src/model/goalSearch.ts`, et la recherche tourne dans le worker du modèle.
+L'onglet Objectifs du panneau fonctionne à l'inverse de l'onglet Leviers. Vous fixez un objectif, et la recherche construit des scénarios qui l'atteignent. Le code est dans `app/src/model/goals.ts` et `app/src/model/goalSearch.ts`, et la recherche tourne dans le worker du modèle.
 
-**L'objectif.** Un réchauffement sous un niveau à l'année choisie sous *Résultats jusqu'en*, 2050 ou 2100. C'est la moyenne sur 20 ans du réchauffement médian autour de cette année, par rapport à 1850–1900, comme sous *Ce que signifie le réchauffement* : 2040–2059 pour 2050, et 2090–2100 pour 2100, les années que le calcul a. Changer cette année, le niveau ou les leviers tenus relance la recherche une demi-seconde plus tard.
+**L'objectif.** Vous en choisissez un parmi quatre. La recherche lit chacun comme un seul nombre sur un calcul.
+
+- **En 2050 ou 2100** : un réchauffement sous un niveau l'année choisie sous *Résultats jusqu'en*. La recherche lit la moyenne sur 20 ans du réchauffement médian autour de cette année, par rapport à 1850–1900, comme sous *Ce que signifie le réchauffement*. Pour 2050, ce sont 2040–2059. Pour 2100, ce sont 2090–2100, les dernières années que le calcul couvre.
+- **Pic** : le réchauffement médian le plus haut sur une année jusqu'en 2100 reste sous un niveau. Le pic est passé en 2090. Si le réchauffement de 2100 dépasse de plus de 0,005 °C son maximum jusqu'en 2090, il monte encore. Le calcul manque alors l'objectif d'au moins cette hausse.
+- **Rythme** : à partir de 2040, le réchauffement ne monte pas plus vite qu'un nombre de °C par décennie. La recherche lit le réchauffement médian le plus rapide sur 20 ans, de 2040–2059 à 2081–2100. Le réchauffement sur 20 ans est la pente d'une droite des moindres carrés ajustée aux valeurs de chaque année.
+- **Zéro net** : les émissions nettes mondiales de CO₂, fossiles et usage des terres comme sous *Émissions*, restent à zéro ou en dessous d'une année choisie jusqu'en 2100. La recherche lit la valeur la plus haute qu'elles atteignent à partir de cette année, en Gt par an. Les autres gaz à effet de serre ne sont pas pris en compte. Dans SSP2-4.5, avec chaque levier à sa part et à son rythme plausibles, le CO₂ net atteint zéro en 2073. L'ensemble des gaz à effet de serre n'atteint pas zéro d'ici 2100.
+
+Changer l'objectif, l'année sous *Résultats jusqu'en* ou les leviers tenus relance la recherche une demi-seconde plus tard.
 
 **Les leviers que la recherche peut utiliser.** La recherche peut donner toute valeur à chaque levier, le garder à la valeur qu'il a dans l'onglet Leviers, ou ne pas l'utiliser. La base, le remplacement et le lieu du changement d'alimentation, et les options de méthode, viennent du scénario en cours.
 
-**Jusqu'où et à quel rythme.** Une technologie ne va pas au-delà de sa part plausible (voir « Jusqu'où chaque levier peut aller »). Un changement de comportement peut dépasser sa part, jusqu'à 100 %. Au-delà de sa part, son effort monte cinq fois plus vite, et la réponse nomme ce changement. Chaque levier monte jusqu'à sa valeur à son rythme plausible, en ligne droite à partir de 2026. Il est à sa part l'année de son adoption complète, et à la moitié de sa part à mi-chemin.
+**Jusqu'où et à quel rythme.** Une technologie ne va pas au-delà de sa part plausible (voir « Jusqu'où chaque levier peut aller »). Un changement de comportement peut dépasser sa part, jusqu'à 100 %. Au-delà de sa part, son effort monte cinq fois plus vite. La réponse nomme ce changement. Chaque levier monte jusqu'à sa valeur à son rythme plausible, en ligne droite à partir de 2026. Il atteint sa part l'année de son adoption complète, et la moitié de sa part à mi-chemin.
 
-**L'effort.** L'effort d'un levier est w × T × (x + x²). Ici x est son adoption divisée par sa part plausible, w le poids de sa tranche de coût, et T les Gt de CO₂e par an qu'il évite à cette part. Pour un changement de comportement au-delà de sa part, 4 × (x − 1)² s'ajoute. Le carré rend la fin d'un levier la plus difficile : la recherche répartit donc l'effort sur plusieurs leviers. L'effort d'une réponse est sa part de l'effort de tous les leviers à leur part plausible, donnée en mots : faible jusqu'à 25 %, modéré jusqu'à 60 %, élevé jusqu'à 100 %, et très élevé au-delà. Tous les leviers à la moitié de leur part font 37,5 %.
+**L'effort.** L'effort d'un levier est w × T × (x + x²). Ici x est son adoption divisée par sa part plausible, w le poids de sa tranche de coût, et T les Gt de CO₂e par an qu'il évite à cette part. Pour un changement de comportement au-delà de sa part, 4 × (x − 1)² s'ajoute. Le carré rend les dernières étapes d'un levier les plus difficiles. La recherche répartit donc l'effort sur plusieurs leviers. L'effort d'une réponse est sa part de l'effort de tous les leviers à leur part plausible. La carte le donne en mots : faible jusqu'à 25 %, modéré jusqu'à 60 %, élevé jusqu'à 100 %, et très élevé au-delà. Tous les leviers à la moitié de leur part font 37,5 %.
 
 **La recherche.**
 
-1. Elle calcule le scénario avec les seuls leviers gardés, puis chaque levier qu'elle peut régler seul à sa part plausible : une trentaine de calculs. Chacun donne le gain du levier, la variation de la mesure de l'objectif par unité d'adoption, et les tonnes qu'il évite.
-2. Si les leviers s'additionnaient comme ils agissent seuls, le moindre effort qui comble l'écart placerait chaque levier là où la pente de son effort divisée par son gain est la même pour tous. La recherche trouve cette pente par dichotomie.
-3. Les leviers se recouvrent : la somme surestime ce qu'ils font ensemble, de 0,03 °C en moyenne. La recherche calcule le scénario, mesure l'écart à l'objectif, et corrige l'écart visé par un pas de sécante. Elle s'arrête dès qu'un calcul tombe sur l'objectif : au plus une demi-tolérance au-dessus, et moins d'une tolérance en dessous. La tolérance est de 0,01 °C. Elle s'arrête au plus tard après cinq calculs.
+1. La recherche calcule d'abord le scénario avec les seuls leviers gardés. Elle calcule ensuite chaque levier qu'elle peut régler, seul et à sa part plausible : une trentaine de calculs. Chacun donne le gain du levier, la variation de la mesure de l'objectif par unité d'adoption, et les tonnes qu'il évite.
+2. Si les effets des leviers s'additionnaient comme lorsqu'ils agissent seuls, le moindre effort qui comble l'écart placerait chaque levier au point où la pente de son effort, divisée par son gain, est la même pour tous. La recherche trouve cette pente par dichotomie.
+3. Les leviers se recouvrent. En moyenne, leur effet commun est inférieur de 0,03 °C à la somme de leurs effets séparés. La recherche calcule le scénario et mesure l'écart à l'objectif. Elle corrige ensuite l'écart visé par un pas de sécante. Elle s'arrête dès qu'un calcul atteint l'objectif : au plus une demi-tolérance au-dessus, et moins d'une tolérance en dessous. La tolérance est de 0,01 °C pour un niveau ou un pic, de 0,002 °C par décennie pour un rythme et de 0,1 Gt par an pour le zéro net. Pour le zéro net, la recherche vise une demi-tolérance sous zéro. Un calcul qui atteint l'objectif atteint donc le zéro net l'année choisie. Elle s'arrête au plus tard après cinq calculs.
 
 Chaque calcul est la première partie d'un calcul complet, le réchauffement sans la répartition par famille. Une recherche fait une quarantaine de calculs, en une à trois secondes.
 
 **Trois réponses.**
 
 - **Le moindre coût** : comme ci-dessus.
-- **Le plus de choix personnels** : l'alimentation, le gaspillage alimentaire, l'avion, le remplacement du riz et de l'huile de palme, la voiture électrique, l'efficacité des bâtiments et le chauffage propre comptent pour un vingtième de leur effort, et passent donc en premier.
+- **Le plus de choix personnels** : l'alimentation, le gaspillage alimentaire, l'avion, le remplacement du riz et de l'huile de palme, la voiture électrique, l'efficacité des bâtiments et le chauffage propre comptent chacun pour un vingtième de leur effort. La recherche les utilise donc en premier.
 - **Le plus de technologie** : ces leviers restent à 20 % au plus.
 
-Un levier que le visiteur garde ou n'utilise pas est le même dans toutes les réponses. Chaque réponse vise la médiane : elle a donc environ une chance sur deux d'atteindre l'objectif. Cette chance vient de la fourchette climatique, prise comme une loi normale autour de la médiane. La fourchette à 5–95 % s'étend sur 1,645 écart-type de chaque côté de la médiane. Quand aucun mélange des leviers permis n'atteint l'objectif, chaque réponse montre le calcul le plus proche que la recherche a trouvé. Quand les leviers gardés atteignent déjà l'objectif, les réponses n'ajoutent aucun levier.
+Un levier que vous gardez ou n'utilisez pas est le même dans toutes les réponses.
 
-Chaque réponse sépare ses leviers entre ce que les gens choisissent et ce que les entreprises et les États rendent possible. Choisir une réponse règle les leviers et leur calendrier, que l'onglet Leviers montre alors.
+**Probabilité.** Un objectif sur le réchauffement vise une probabilité que vous choisissez : 50 %, 66 % ou 90 %. Elle est de 66 % au départ. Elle vient de la fourchette climatique, prise comme une loi normale autour de la médiane. La fourchette à 5–95 % s'étend sur 1,645 écart-type de chaque côté de la médiane. Pour 66 %, la recherche place le réchauffement médian 0,41 écart-type sous le niveau, l'année que lit l'objectif. Pour 90 %, elle le place 1,28 écart-type sous le niveau. Pour 50 %, la médiane est sur le niveau. Vers 2050 dans SSP2-4.5, 66 % place la médiane environ 0,1 °C sous le niveau. Quand aucun mélange n'atteint l'objectif avec cette probabilité, le titre de la carte indique cette probabilité.
+
+Pour un rythme, l'écart-type vient des pentes des courbes à 5 % et à 95 % sur les 20 ans où la médiane monte le plus vite. Là aussi, ces pentes sont prises à 1,645 écart-type de chaque côté de la pente de la médiane. C'est une approximation. L'application garde les courbes à 5 % et à 95 %, pas les calculs climatiques qui les produisent. Ces courbes suivent surtout les calculs les moins et les plus sensibles. Leurs pentes donnent donc une approximation de la fourchette des pentes des calculs eux-mêmes.
+
+Le zéro net n'a pas de probabilité. Le modèle traite comme certaines les émissions que les leviers retirent. La fourchette climatique ne porte que sur le réchauffement que ces émissions causent.
+
+Quand aucun mélange des leviers permis n'atteint l'objectif, chaque réponse montre le calcul trouvé par la recherche qui s'en approche le plus. Quand les leviers gardés atteignent déjà l'objectif, les réponses n'ajoutent aucun levier.
+
+Chaque réponse sépare ses leviers entre ce que les gens choisissent et ce que les entreprises et les États rendent possible. Choisir une réponse règle les leviers et leur calendrier. L'onglet Leviers montre alors ces réglages.
 
 ## Hypothèses
 

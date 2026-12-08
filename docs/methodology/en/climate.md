@@ -350,7 +350,7 @@ Some options change the baseline's warming without changing these emissions: the
 
 Everything on this page and on the levers' pages is FaIR's arithmetic with its calibrated ensemble, except in a few places. There, Planetshift adds what FaIR leaves out, or replaces one of FaIR's coefficients with the literature's.
 
-Each departure is a named switch in `planetshift.config.json`, the file a fork of Planetshift sets (see `docs/app.md`). The website uses the values below, and a fork can set each back to plain FaIR. Visitors do not see these switches.
+Each departure is a named switch in `planetshift.config.json`, the file a fork of Planetshift sets (see `docs/app.md`). The website uses the values below, and a fork can set each back to plain FaIR (the switches are not visible on the website).
 
 | Departure | On this website | Plain FaIR | Explained in |
 | --- | --- | --- | --- |

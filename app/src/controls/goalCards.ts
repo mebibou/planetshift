@@ -2,7 +2,7 @@ import { formatPercent, formatTemperature } from '../i18n/format';
 import type { T } from '../i18n/i18n';
 import { LEVERS } from '../levers/registry';
 import { SHIFT_TIMING, type Scenario } from '../model/api';
-import type { Goal } from '../model/goals';
+import { AIM, type Goal, type GoalKind } from '../model/goals';
 import { adoptionIn, PERSONAL, type AnswerKind, type GoalAnswer } from '../model/goalSearch';
 
 /** A lever's name, the diet shift's included. */
@@ -11,9 +11,29 @@ export const leverName = (t: T, id: string): string => {
   return id === SHIFT_TIMING ? t('diet.title') : lever ? t(lever.ui.label) : id;
 };
 
-/** What an answer reaches at the goal's year. */
+/** A goal's value, as its slider shows it: °C, °C a decade, or a year. */
+export const valueText = (t: T, locale: string, kind: GoalKind, v: number): string =>
+  kind === 'rate'
+    ? t('goals.perDecade', { value: formatTemperature(locale, v, 2) })
+    : kind === 'netZero'
+      ? String(v)
+      : formatTemperature(locale, v, 2);
+
+/** A goal in words, after "below" or its kind's own start. */
+export const goalText = (t: T, locale: string, goal: Goal): string =>
+  t(`goals.kinds.${goal.kind}.goal`, {
+    level: valueText(t, locale, goal.kind, goal.level),
+    year: goal.year,
+  });
+
+/** What an answer reaches, as its goal reads it. */
 export const reachedText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string =>
-  t('goals.reached', { value: formatTemperature(locale, a.reached, 2), year: goal.year });
+  a.reached === null
+    ? t(`goals.kinds.${goal.kind}.notReached`)
+    : t(`goals.kinds.${goal.kind}.reached`, {
+        value: valueText(t, locale, goal.kind, a.reached),
+        year: a.reachedYear ?? goal.year,
+      });
 
 /** An answer's chance of staying below the goal, for its gauge; null without a climate range. */
 export const chanceText = (t: T, locale: string, a: GoalAnswer): string | null =>
@@ -23,11 +43,18 @@ export const chanceText = (t: T, locale: string, a: GoalAnswer): string | null =
 export const headlineText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string =>
   a.met
     ? reachedText(t, locale, goal, a)
-    : t('goals.outOfReach', { level: formatTemperature(locale, goal.level, 2), year: goal.year });
+    : goal.kind !== 'netZero'
+      ? t('goals.outOfReachChance', {
+          goal: goalText(t, locale, goal),
+          chance: formatPercent(locale, goal.aim ?? AIM),
+        })
+      : t('goals.outOfReach', { goal: goalText(t, locale, goal) });
 
-/** Under a missed goal's headline: the closest the answer gets. */
+const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
+
+/** Under a missed goal's headline: the closest the answer gets, mid-sentence. */
 export const closestText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string | null =>
-  a.met ? null : t('goals.closest', { reached: reachedText(t, locale, goal, a) });
+  a.met ? null : t('goals.closest', { reached: lowerFirst(reachedText(t, locale, goal, a)) });
 
 /** Shares below this are left out of an answer's list: half a percent. */
 const SHOWN_FROM = 0.005;

@@ -54,7 +54,7 @@ const setup = (goal: Goal, holds: Holds = {}, base: Scenario = BASE_SCENARIO): S
   currentYear: YEAR,
 });
 
-const GOAL: Goal = { year: 2050, level: 1.85 };
+const GOAL: Goal = { kind: 'level', year: 2050, level: 1.85 };
 
 describe('the scenarios that reach a goal', () => {
   const found = searchGoal(fakeRun, setup(GOAL));
@@ -65,10 +65,10 @@ describe('the scenarios that reach a goal', () => {
     found.answers.forEach((a) => {
       expect(a.met).toBe(true);
       const excess = excessOf(GOAL, fakeRun(a.scenario));
-      expect(excess).toBeLessThanOrEqual(TOLERANCE / 2);
-      expect(excess).toBeGreaterThan(-TOLERANCE);
-      expect(a.likelihood).toBeGreaterThan(0.4);
-      expect(a.likelihood).toBeLessThan(0.6);
+      expect(excess).toBeLessThanOrEqual(TOLERANCE.level / 2);
+      expect(excess).toBeGreaterThan(-TOLERANCE.level);
+      expect(a.likelihood).toBeGreaterThan(0.6);
+      expect(a.likelihood).toBeLessThan(0.72);
     });
   });
 
@@ -101,13 +101,13 @@ describe('the scenarios that reach a goal', () => {
   });
 
   it('needs no lever for a goal already met', () => {
-    const easy = searchGoal(fakeRun, setup({ year: 2050, level: 2.2 }));
+    const easy = searchGoal(fakeRun, setup({ kind: 'level', year: 2050, level: 2.2 }));
     expect(easy.metAlready).toBe(true);
     easy.answers.forEach((a) => expect(Object.values(a.adoption).every((v) => v === 0)).toBe(true));
   });
 
   it('shows the nearest when no mix reaches the goal', () => {
-    const far = searchGoal(fakeRun, setup({ year: 2050, level: 1.5 }));
+    const far = searchGoal(fakeRun, setup({ kind: 'level', year: 2050, level: 1.5 }));
     far.answers.forEach((a) => {
       expect(a.met).toBe(false);
       expect(a.reached).toBeGreaterThan(1.5);

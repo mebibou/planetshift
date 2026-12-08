@@ -16,9 +16,14 @@ import { OPTIONS } from '../../src/model/options';
 
 describe('the goal in the URL', () => {
   it('reads the goal at the horizon, at its first level until one is set', () => {
-    expect(goalOf(DEFAULT_UI, 2050)).toEqual({ year: 2050, level: 1.8 });
-    expect(goalOf(DEFAULT_UI, 2100)).toEqual({ year: 2100, level: 2 });
-    expect(goalOf({ ...DEFAULT_UI, goalLevel: '1.65' }, 2100)).toEqual({ year: 2100, level: 1.65 });
+    expect(goalOf(DEFAULT_UI, 2050)).toEqual({ kind: 'level', year: 2050, level: 1.8, aim: 0.66 });
+    expect(goalOf(DEFAULT_UI, 2100)).toEqual({ kind: 'level', year: 2100, level: 2, aim: 0.66 });
+    expect(goalOf({ ...DEFAULT_UI, goalLevel: '1.65' }, 2100)).toEqual({
+      kind: 'level',
+      year: 2100,
+      level: 1.65,
+      aim: 0.66,
+    });
   });
 
   it('holds a lever one way at a time, and frees it again', () => {
@@ -50,14 +55,17 @@ describe('the Goals card in use', () => {
     levers: { electricCars: 0.31234, flyLess: 0 },
     timing: { electricCars: { end: 2042 } },
   };
-  const ui = { ...DEFAULT_UI, chosen: chosenKey('effort', { level: 1.8, year: 2050 }, used) };
+  const ui = {
+    ...DEFAULT_UI,
+    chosen: chosenKey('effort', { kind: 'level', level: 1.8, year: 2050 }, used),
+  };
 
   it('stays in use while the scenario is the one it set, read back from a link too', () => {
     const fromLink = { ...used, shift: 0.412, levers: { electricCars: 0.312 } };
     expect(printOf(fromLink)).toBe(printOf(used));
     expect(chosenOf(ui, fromLink)).toEqual({
       kind: 'effort',
-      goal: { level: 1.8, year: 2050 },
+      goal: { kind: 'level', level: 1.8, year: 2050 },
       print: printOf(used),
     });
   });
@@ -74,7 +82,7 @@ describe('the Goals card in use', () => {
     expect(inScenario(DEFAULT_UI, used)).toBe(true);
     const none = {
       ...DEFAULT_UI,
-      chosen: chosenKey('effort', { level: 2, year: 2050 }, BASE_SCENARIO),
+      chosen: chosenKey('effort', { kind: 'level', level: 2, year: 2050 }, BASE_SCENARIO),
     };
     expect(inScenario(none, BASE_SCENARIO)).toBe(true);
     expect(inScenario(none, { ...BASE_SCENARIO, levers: { flyLess: 0.2 } })).toBe(false);

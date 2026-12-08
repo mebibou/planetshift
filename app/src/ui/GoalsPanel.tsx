@@ -1,9 +1,11 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import {
   chosenKey,
+  aimOf,
   chosenOf,
   GOAL_LEVERS,
   goalOf,
+  goalValueOf,
   holdsOf,
   withHold,
   type Chosen,
@@ -18,15 +20,17 @@ import {
   effortText,
   headlineText,
   shareText,
+  goalText,
   sidesOf,
+  valueText,
   type Side,
 } from '../controls/goalCards';
-import { formatPercent, formatTemperature } from '../i18n/format';
+import { formatPercent } from '../i18n/format';
 import type { T } from '../i18n/i18n';
 import type { Options, Scenario } from '../model/api';
 import type { Ssp } from '../data/types';
 import type { ModelClient } from '../model/client';
-import { GOAL_LEVEL, type Goal } from '../model/goals';
+import { AIM, AIMS, GOAL_KINDS, GOAL_RANGE, type Goal, type GoalKind } from '../model/goals';
 import {
   adoptionIn,
   ANSWERS,
@@ -36,6 +40,7 @@ import {
   type Hold,
   type Holds,
 } from '../model/goalSearch';
+import { Segmented } from './Segmented';
 import { Slider } from './Slider';
 import { useLatest } from './useLatest';
 import { FOLD, FOLD_SUMMARY, HINT, LINK_BUTTON, OUTLINE_BUTTON, SMALL_NOTE } from './classes';
@@ -106,25 +111,61 @@ const useGoalSearch = (p: GoalsPanelProps, goal: Goal, holds: Holds) => {
   return { found, current: found?.key === key };
 };
 
-const GoalLevel = ({ t, locale, ui, setUi, horizon }: GoalsPanelProps) => {
-  const goal = goalOf(ui, Number(horizon));
+/** The goal: its kind, then its slider, a level, a pace or a year. */
+const GoalSetting = ({ t, locale, ui, setUi, horizon }: GoalsPanelProps) => {
+  const kind = ui.goalKind;
+  const range = GOAL_RANGE[kind];
+  const label = t(`goals.kinds.${kind}.slider`, { year: horizon });
   return (
-    <div className="grid gap-1 border-b border-rule pb-3">
-      <Slider
-        id="goal-level"
-        label={t('goals.level', { year: horizon })}
-        min={GOAL_LEVEL.min}
-        max={GOAL_LEVEL.max}
-        step={GOAL_LEVEL.step}
-        value={goal.level}
-        format={(v) => formatTemperature(locale, v, 2)}
+    <div className="grid gap-2 border-b border-rule pb-3">
+      <Segmented<GoalKind>
+        name="goal-kind"
+        legend={t('goals.kindLegend')}
+        options={GOAL_KINDS.map((k) => ({
+          value: k,
+          label: t(`goals.kinds.${k}.name`, { year: horizon }),
+        }))}
+        value={kind}
         info={
           <Info
-            label={t('controls.info', { name: t('goals.level', { year: horizon }) })}
-            text={[t('goals.intro'), t('goals.levelHint', { year: horizon })]}
+            label={t('controls.info', { name: t('goals.kindLegend') })}
+            text={t('goals.intro')}
+          />
+        }
+        onChange={(k) => setUi((u) => ({ ...u, goalKind: k, goalLevel: '' }))}
+      />
+      <Slider
+        id="goal-level"
+        label={label}
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        value={goalValueOf(ui, Number(horizon))}
+        format={(v) => valueText(t, locale, kind, v)}
+        info={
+          <Info
+            label={t('controls.info', { name: label })}
+            text={t(`goals.kinds.${kind}.hint`, { year: horizon })}
           />
         }
         onChange={(v) => setUi((u) => ({ ...u, goalLevel: String(v) }))}
+      />
+      <Segmented<string>
+        name="goal-aim"
+        legend={t('goals.aim')}
+        options={AIMS.map((a) => ({
+          value: String(Math.round(a * 100)),
+          label: formatPercent(locale, a),
+        }))}
+        value={String(Math.round(aimOf(ui) * 100))}
+        hidden={kind === 'netZero'}
+        compact
+        info={
+          <Info label={t('controls.info', { name: t('goals.aim') })} text={t('goals.aimHint')} />
+        }
+        onChange={(a) =>
+          setUi((u) => ({ ...u, goalAim: a === String(Math.round(AIM * 100)) ? '' : a }))
+        }
       />
     </div>
   );
@@ -505,14 +546,14 @@ const Results = ({ p, found, current }: { p: GoalsPanelProps; found: Found; curr
   );
 };
 
-/** The Goals view: warming below a level at the horizon, the levers held, and three answers. */
+/** The Goals view: the goal, the levers held, and three answers. */
 export const GoalsPanel = (p: GoalsPanelProps) => {
   const goal = goalOf(p.ui, Number(p.horizon));
   const holds = holdsOf(p.ui);
   const { found, current } = useGoalSearch(p, goal, holds);
   return (
     <div className="goals grid gap-[18px]">
-      <GoalLevel {...p} />
+      <GoalSetting {...p} />
       <Holding {...p} />
       {found ? <Results p={p} found={found} current={current} /> : <Searching t={p.t} />}
     </div>
@@ -524,8 +565,7 @@ const ScenarioTitle = ({ t, locale, chosen }: { t: T; locale: string; chosen: Ch
     {chosen
       ? t('goals.chosen', {
           title: t(`goals.answers.${chosen.kind}.title`),
-          level: formatTemperature(locale, chosen.goal.level, 2),
-          year: chosen.goal.year,
+          goal: goalText(t, locale, chosen.goal),
         })
       : t('goals.chosenChanged')}
   </span>

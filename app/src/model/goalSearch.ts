@@ -1,6 +1,14 @@
 import { COST_WEIGHT, FEASIBILITY, PACE_FROM, type Feasibility } from '../levers/feasibility';
 import { SHIFT_TIMING, type Scenario, type Timing } from './api';
-import { excessOf, likelihoodOf, reachedOf, TOLERANCE, type Goal, type Outcome } from './goals';
+import {
+  excessOf,
+  likelihoodOf,
+  reachedOf,
+  reachedYearOf,
+  TOLERANCE,
+  type Goal,
+  type Outcome,
+} from './goals';
 import { clamp, END_YEAR, sum } from './util';
 
 /** The answers a search gives: the least effort, the most personal choices, the most technology. */
@@ -50,8 +58,10 @@ export interface GoalAnswer {
   /** Each lever's adoption, 0..1, the diet shift's under `SHIFT_TIMING`. */
   adoption: Record<string, number>;
   met: boolean;
-  /** The warming the goal reads in the run, °C. */
-  reached: number;
+  /** What the goal reads in the run, in its unit; null for net zero not reached by 2100. */
+  reached: number | null;
+  /** The year it reads it at, for a goal on the warming. */
+  reachedYear: number | null;
   /** The chance the warming stays below the goal. */
   likelihood: number | null;
   /** The effort, as a share of every lever's at its plausible share. */
@@ -260,7 +270,7 @@ const refine = (
 ): Try[] => {
   const last = tries[tries.length - 1] as Try;
   const done =
-    onGoal(last, TOLERANCE) ||
+    onGoal(last, TOLERANCE[setup.goal.kind]) ||
     tries.length >= MAX_RUNS ||
     (last.excess > 0 && last.need >= reductionAt(levers, Infinity));
   return done
@@ -286,8 +296,9 @@ const answerOf = (
   kind,
   scenario: scenarioOf(setup, t.adoption),
   adoption: t.adoption,
-  met: isMet(t, TOLERANCE),
+  met: isMet(t, TOLERANCE[setup.goal.kind]),
   reached: reachedOf(setup.goal, t.out),
+  reachedYear: reachedYearOf(setup.goal, t.out),
   likelihood: likelihoodOf(setup.goal, t.out),
   difficulty:
     allEffort > 0 ? sum(levers.map((l) => effortAt(l, t.adoption[l.id] ?? l.lo))) / allEffort : 0,
@@ -309,7 +320,7 @@ const answer = (
     setup,
     kind,
     plain,
-    chosen(tries, TOLERANCE),
+    chosen(tries, TOLERANCE[setup.goal.kind]),
     sum(plain.map((l) => effortAt(l, l.cap))),
   );
 };

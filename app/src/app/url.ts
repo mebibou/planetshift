@@ -1,6 +1,6 @@
 import { GROUP_CHOICES } from './groups';
 import { NET_GASES, type NetGas } from '../model/netZero';
-import { readChosen, readKeys, readLevel, type GoalUi } from './goalState';
+import { readAim, readChosen, readGoalKind, readKeys, readLevel, type GoalUi } from './goalState';
 import { LEVER_PAGE_IDS, type LeverPageId } from './leverPages';
 import { CAUSE_GASES, type CauseGas } from '../chart/series';
 import {
@@ -96,7 +96,9 @@ export const DEFAULT_UI: UiState = {
   emissionsGas: 'co2e',
   firesOf: 'burned',
   panel: 'levers',
+  goalKind: 'level',
   goalLevel: '',
+  goalAim: '',
   locked: '',
   without: '',
   chosen: '',
@@ -122,7 +124,9 @@ const UI_KEYS = {
   emissionsGas: 'emgas',
   firesOf: 'fire',
   panel: 'panel',
+  goalKind: 'gkind',
   goalLevel: 'glevel',
+  goalAim: 'gaim',
   locked: 'glock',
   without: 'gwithout',
   chosen: 'gused',
@@ -158,7 +162,9 @@ export const parseUi = (query: string): UiState => {
     emissionsGas: oneOf(EMISSIONS_GASES, p.get(UI_KEYS.emissionsGas), DEFAULT_UI.emissionsGas),
     firesOf: oneOf(FIRES_OF, p.get(UI_KEYS.firesOf), DEFAULT_UI.firesOf),
     panel: oneOf(PANEL_VIEWS, p.get(UI_KEYS.panel), DEFAULT_UI.panel),
+    goalKind: readGoalKind(p.get(UI_KEYS.goalKind)),
     goalLevel: readLevel(p.get(UI_KEYS.goalLevel)),
+    goalAim: readAim(p.get(UI_KEYS.goalAim)),
     locked: readKeys(p.get(UI_KEYS.locked)),
     without: readKeys(p.get(UI_KEYS.without)),
     chosen: readChosen(p.get(UI_KEYS.chosen)),

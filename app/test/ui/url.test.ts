@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildQuery, DEFAULT_UI, modelQuery, parseUi } from '../../src/app/url';
+import { goalOf, goalValueOf } from '../../src/app/goalState';
 import { encodeState, decodeState } from '../../src/model/state';
 import { DEFAULT_OPTIONS } from '../../src/model/api';
 import { SAMPLES } from '../model/samples';
@@ -29,7 +30,9 @@ describe('url', () => {
       emissionsGas: 'co2e',
       firesOf: 'burned',
       panel: 'levers',
+      goalKind: 'level',
       goalLevel: '',
+      goalAim: '',
       locked: '',
       without: '',
       chosen: '',
@@ -65,7 +68,19 @@ describe('url', () => {
       locked: 'shift,fl',
       without: 're',
     });
-    expect(parseUi('?glevel=9')).toMatchObject({ goalLevel: '' });
+    expect(goalValueOf(parseUi('?glevel=9'), 2050)).toBe(1.8);
+    expect(parseUi('?glevel=x')).toMatchObject({ goalLevel: '' });
+    expect(parseUi('?gkind=netZero&glevel=2060')).toMatchObject({ goalKind: 'netZero' });
+    expect(goalOf(parseUi('?gkind=netZero&glevel=2060'), 2050)).toEqual({
+      kind: 'netZero',
+      year: 2060,
+      level: 0,
+    });
+    expect(goalOf(parseUi('?gkind=rate'), 2100)).toEqual({ kind: 'rate', year: 2040, level: 0.1 });
+    expect(parseUi('?gkind=nope')).toMatchObject({ goalKind: 'level' });
+    expect(goalOf(parseUi('?gaim=90'), 2050)).toMatchObject({ kind: 'level', aim: 0.9 });
+    expect(goalOf(parseUi('?gaim=77'), 2050)).toMatchObject({ aim: 0.66 });
+    expect(goalOf(parseUi('?gkind=netZero&gaim=90'), 2050).aim).toBeUndefined();
     expect(parseUi('?gused=effort~1.8~2050~abc')).toMatchObject({ chosen: 'effort~1.8~2050~abc' });
     expect(parseUi('?gused=nope~1.8~2050~abc')).toMatchObject({ chosen: '' });
     const ui = parseUi('?panel=goals&glevel=1.7&glock=fl&gused=personal~1.7~2100~x1');
