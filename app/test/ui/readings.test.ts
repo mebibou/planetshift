@@ -2,13 +2,16 @@ import { describe, expect, it } from 'vitest';
 import {
   carKmElectric,
   dietKgLess,
+  floorM2Improved,
   fullYearOf,
   heatKwhFromPumps,
   readingsOf,
+  returnTripsFewer,
   wasteKgLess,
   type Readings,
 } from '../../src/controls/readings';
 import { aboutText, leverReadingText } from '../../src/controls/readingText';
+import { formatPercent } from '../../src/i18n/format';
 import { translator } from '../../src/i18n/i18n';
 import { EFFICIENCY } from '../../src/levers/industry/model';
 import { ANIMAL_GROUPS } from '../../src/data/types';
@@ -73,6 +76,8 @@ const R: Readings = {
   wasteKg: 0,
   carKm: { ssp245: { years: [2023, 2100], values: [1000, 3000] } },
   heatKwh: { ssp245: flat(800) },
+  tripsPerFlier: 2.5,
+  floorM2: 30,
   needs: { carKm: {}, fossilKwh: {}, heatKwh: {}, factors: null, heatPumpKwhPerYear: null },
 };
 const t = translator('en');
@@ -102,6 +107,24 @@ describe('what electric cars and clean heating mean per person', () => {
     expect(leverReadingText(t, 'en-GB', R, s, 'ssp245', 'electricCars')).toBeNull();
     expect(leverReadingText(t, 'en-GB', R, s, 'ssp245', 'flyLess')).toBeNull();
   });
+  it('reads less flying as return flights for each person who flies, and buildings as m²', () => {
+    const at = (levers: Record<string, number>, id: string) =>
+      leverReadingText(t, 'en-GB', R, { ...BASE_SCENARIO, levers }, 'ssp245', id);
+    expect(at({ flyLess: 0.6 }, 'flyLess')).toBe(
+      'About 1.5 fewer return flights a year for each person who flies today.',
+    );
+    expect(at({ flyLess: 0.2 }, 'flyLess')).toBe(
+      'One fewer return flight every 2 years for each person who flies today.',
+    );
+    expect(at({ flyLess: 0.001 }, 'flyLess')).toBeNull();
+    expect(at({ efficientBuildings: 0.5 }, 'efficientBuildings')).toBe(
+      `About 15 m² per person of today's buildings renovated to use ${formatPercent('en-GB', EFFICIENCY.potential)} less energy.`,
+    );
+    expect(
+      returnTripsFewer({ ...R, tripsPerFlier: null }, { ...BASE_SCENARIO, levers: { flyLess: 1 } }),
+    ).toBe(0);
+    expect(floorM2Improved(R, { ...BASE_SCENARIO, levers: {} })).toBe(0);
+  });
   it('gives plausible figures on the real data', () => {
     const real = loadRealData();
     if (!real) {
@@ -116,5 +139,8 @@ describe('what electric cars and clean heating mean per person', () => {
     expect(km).toBeLessThan(5000);
     expect(kwh).toBeGreaterThan(500);
     expect(kwh).toBeLessThan(3000);
+    expect(w.tripsPerFlier).toBeCloseTo(2.28, 2);
+    expect(w.floorM2).toBeGreaterThan(30);
+    expect(w.floorM2).toBeLessThan(40);
   });
 });

@@ -40,6 +40,8 @@ export interface Industry {
   heatPumpMakingKgPerKgCo2?: Range3;
   /** kWh of heat a heat pump delivers a year; absent from older files. */
   heatPumpHeatKwhPerYear?: number;
+  /** The world's buildings' floor area in a year, m²; absent from older files. */
+  floorArea?: { year: number; m2: number };
   industryParts: Record<IndustryPart, PartDef>;
   industryRest: RestDef;
   cementProcessCo2: { year: number; kg: number };

@@ -1078,7 +1078,10 @@
     "group": "About {kg} kg less a person a year.",
     "foodWaste": "About {kg} kg less food wasted a person a year.",
     "electricCars": "About {km} km a person a year driven electric instead of on petrol, in {year}.",
-    "cleanHeating": "About {kwh} kWh of heat a person a year from heat pumps instead of boilers, in {year}."
+    "cleanHeating": "About {kwh} kWh of heat a person a year from heat pumps instead of boilers, in {year}.",
+    "flyLess": "About {trips} fewer return flights a year for each person who flies today.",
+    "flyLessYears": "One fewer return flight every {years} years for each person who flies today.",
+    "efficientBuildings": "About {m2} m² per person of today's buildings renovated to use {share} less energy."
   },
   "needs": {
     "title": "What it takes",

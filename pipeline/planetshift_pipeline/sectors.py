@@ -204,6 +204,11 @@ def rounded_tree(value):
     )
 
 
+# Return trips a year per person who flies, for the less flying lever's reading: 4,233 million
+# passengers flew in 2018 and 845 million people flew at least once (Gössling and Humpe 2020,
+# table 2). 4.378 billion passengers make at most 1.99 billion trips (section 4.1).
+RETURN_TRIPS_PER_FLIER = 4_233 * (1.99 / 4.378) / 845.2
+
 DATA_CENTRES_2024 = 415.0
 DATA_CENTRES = {
     "median": {2024: 415.0, 2030: 945.0, 2035: 1200.0},
@@ -446,6 +451,7 @@ def build(cache_dir: Path, members: int | None = None) -> tuple[dict, dict]:
             kind: range3(values) for kind, values in EV_MAKING_KG_PER_KG.items()
         },
         "needs": rounded_tree(NEEDS),
+        "returnTripsPerFlier": rounded([RETURN_TRIPS_PER_FLIER])[0],
         "dataCentresTwh": {"years": [int(y) for y in years]}
         | {k: rounded(v) for k, v in centres.items()},
         "aviationNonCo2": aviation_non_co2(),

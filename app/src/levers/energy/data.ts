@@ -38,6 +38,8 @@ export interface Sectors {
   renewableMakingKgPerKgCo2?: Range3;
   /** What electric cars and wind and solar need, shown beside a scenario (sectors.md). */
   needs?: SectorNeeds;
+  /** Return trips a year per person who flies; absent from older files. */
+  returnTripsPerFlier?: number;
   dataCentresTwh: { years: number[]; median: number[]; low: number[]; high: number[] };
   aviationNonCo2: Range3;
   forcingResponse: { median: number[]; p05: number[]; p95: number[] };
