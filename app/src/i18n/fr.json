@@ -616,6 +616,16 @@
     "title": "Méthodologie",
     "toc": "Sur cette page",
     "empty": "Les pages de méthodologie ne sont pas disponibles dans cette version.",
+    "search": {
+      "label": "Rechercher dans la méthodologie",
+      "placeholder": "Rechercher dans les pages",
+      "loading": "Chargement de la recherche…",
+      "one": "1 résultat",
+      "many": "{count} résultats",
+      "first": "Les {shown} premiers résultats sur {count}",
+      "none": "Aucune section ne correspond à « {query} »",
+      "results": "Résultats de la recherche"
+    },
     "sections": {
       "overview": "Vue d'ensemble",
       "data": "Données",

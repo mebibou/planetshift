@@ -361,6 +361,57 @@ test('a link to a Methodology section opens on its heading, below the header', a
   await expect(page.locator('.methodology')).toBeVisible();
 });
 
+/** The Methodology's search box, the contents opened first on a phone. */
+const methodSearch = async (page: Page, name: string) => {
+  await expect(page.locator('.method-section').first()).toBeVisible();
+  if (await page.locator('.toc-toggle').isVisible()) {
+    await page.locator('.toc-toggle').click();
+  }
+  return page.getByRole('searchbox', { name });
+};
+
+test('a Methodology search opens the section that holds the words', async ({ page }) => {
+  await page.goto(`${START}&view=methodology`);
+  const box = await methodSearch(page, 'Search the Methodology');
+  await box.fill('Kigali');
+  await expect(page.locator('#method-search-status')).toHaveText(/^\d+ results?$/);
+  await expect(page.locator('#toc-list')).toBeHidden();
+  const first = page.locator('#method-search-results a').first();
+  await expect(first).toContainText('HFC phase-down');
+  await expect(first.locator('mark').first()).toHaveText('Kigali');
+  const href = (await first.getAttribute('href')) ?? '';
+  expect(href).toMatch(/^#method-hfc-/);
+  await box.press('ArrowDown');
+  await expect(first).toBeFocused();
+  await first.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`view=methodology&data=fixtures${href}$`));
+  await expect(page.locator(href)).toBeInViewport();
+  await noHorizontalScroll(page);
+});
+
+test('a French Methodology search ignores accents and says when nothing matches', async ({
+  page,
+}) => {
+  await page.goto('/fr/methodology/?data=fixtures');
+  const box = await methodSearch(page, 'Rechercher dans la méthodologie');
+  await expect(async () => {
+    await box.fill('PERGELISOL');
+    await expect(page.locator('#method-search-results a').first()).toHaveAttribute(
+      'href',
+      '#method-climate-pergelisol',
+      { timeout: 2000 },
+    );
+  }).toPass();
+  await expect(page.locator('#method-search-results mark').first()).toHaveText(/pergélisol/i);
+  await box.fill('zzzqx');
+  await expect(page.locator('#method-search-status')).toHaveText(
+    'Aucune section ne correspond à « zzzqx »',
+  );
+  await box.press('Escape');
+  await expect(box).toHaveValue('');
+  await expect(page.locator('#toc-list')).toBeVisible();
+});
+
 test('on a phone the contents open from a bar, reach the last link and close on it', async ({
   page,
   isMobile,

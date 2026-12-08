@@ -612,6 +612,16 @@
     "title": "Methodology",
     "toc": "On this page",
     "empty": "The methodology pages are not available in this build.",
+    "search": {
+      "label": "Search the Methodology",
+      "placeholder": "Search the pages",
+      "loading": "Loading the search…",
+      "one": "1 result",
+      "many": "{count} results",
+      "first": "The first {shown} of {count} results",
+      "none": "No section matches “{query}”",
+      "results": "Search results"
+    },
     "sections": {
       "overview": "Overview",
       "data": "Data",

@@ -14,6 +14,8 @@ import { leverPageClicked, withLeverPageLinks } from './leverLinks';
 import { leverPageHref } from '../app/leverPageLink';
 import type { LeverPageId } from '../app/leverPages';
 import { renderMarkdown } from './markdown';
+import { Search } from './Search';
+import { queryTerms } from './matching';
 import { SECTIONS, sectionTitleKey } from './sections';
 import { indexFiles, pickSections } from './select';
 import { activeIndex } from './spy';
@@ -185,12 +187,21 @@ const TocEntry = ({ section, on, sub }: { section: Section; on: boolean; sub: nu
 
 interface TocProps {
   t: T;
+  lang: Lang;
   sections: readonly Section[];
   open: boolean;
   setOpen: (open: boolean) => void;
 }
 
-const Toc = ({ t, sections, open, setOpen }: TocProps) => {
+/** The contents list, shown when the contents are open and no search is under way. */
+const listClass = (open: boolean, searching: boolean): string =>
+  open && !searching
+    ? 'max-md:max-h-[calc(100dvh-var(--header-h)-120px)] max-md:overflow-y-auto max-md:pb-3'
+    : 'hidden';
+
+const Toc = ({ t, lang, sections, open, setOpen }: TocProps) => {
+  const [query, setQuery] = useState('');
+  const searching = queryTerms(query).length > 0;
   const { active, sub } = useReading(sections);
   const nav = useRef<HTMLElement>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -244,10 +255,20 @@ const Toc = ({ t, sections, open, setOpen }: TocProps) => {
           {sections[active]?.title ?? ''}
         </span>
       </button>
+      <div className="max-md:pt-1" hidden={!open}>
+        <Search
+          t={t}
+          lang={lang}
+          pages={sections}
+          query={query}
+          setQuery={setQuery}
+          onPick={() => isPhone() && setOpen(false)}
+        />
+      </div>
       <ol
         ref={list}
         id="toc-list"
-        className={`toc-list m-0 list-none border-l-2 border-rule p-0 [counter-reset:toc] ${open ? 'max-md:max-h-[calc(100dvh-var(--header-h)-64px)] max-md:overflow-y-auto max-md:pb-3' : 'hidden'}`}
+        className={`toc-list m-0 list-none border-l-2 border-rule p-0 [counter-reset:toc] ${listClass(open, searching)}`}
         onClick={(e) => (e.target as Element).closest('a') && isPhone() && setOpen(false)}
       >
         {sections.map((s, i) => (
@@ -282,7 +303,7 @@ const Methodology = ({ t, lang, openPage }: MethodologyProps) => {
     <div
       className={`methodology mx-auto grid max-w-[1400px] items-start gap-12 max-md:block ${open ? 'grid-cols-[260px_minmax(0,1fr)]' : 'grid-cols-[auto_minmax(0,1fr)]'}`}
     >
-      <Toc t={t} sections={sections} open={open} setOpen={setOpen} />
+      <Toc t={t} lang={lang} sections={sections} open={open} setOpen={setOpen} />
       <article className="method-body" onClick={onClick}>
         <h1>{t('methodology.title')}</h1>
         {sections.length ? (
