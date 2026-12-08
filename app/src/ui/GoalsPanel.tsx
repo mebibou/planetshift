@@ -47,6 +47,8 @@ import { FOLD, FOLD_SUMMARY, HINT, LINK_BUTTON, OUTLINE_BUTTON, SMALL_NOTE } fro
 import { Icon } from './Icon';
 import { Info } from './Info';
 import { AnyReading } from './Readings';
+import { ScenarioConsequences } from './Consequences';
+import { ScenarioNeeds } from './Needs';
 
 export interface GoalsPanelProps {
   t: T;
@@ -388,6 +390,7 @@ const CardLevers = ({
   t,
   locale,
   ssp,
+  now,
   a,
   open,
   toggle,
@@ -395,6 +398,7 @@ const CardLevers = ({
   t: T;
   locale: string;
   ssp: Ssp;
+  now: number;
   a: GoalAnswer;
   open: boolean;
   toggle: () => void;
@@ -431,6 +435,12 @@ const CardLevers = ({
             ssp={ssp}
           />
         ))}
+        <ScenarioNeeds t={t} locale={locale} scenario={a.scenario} ssp={ssp} now={now} />
+        <ScenarioConsequences
+          t={t}
+          locale={locale}
+          ids={[...sides.people.levers, ...sides.firms.levers].map((l) => l.id)}
+        />
       </div>
     </>
   );
@@ -464,7 +474,15 @@ const AnswerCard = ({
     >
       <CardHead p={p} goal={goal} a={a} />
       <AnswerNotes t={p.t} a={a} />
-      <CardLevers t={p.t} locale={p.locale} ssp={p.options.ssp} a={a} open={open} toggle={toggle} />
+      <CardLevers
+        t={p.t}
+        locale={p.locale}
+        ssp={p.options.ssp}
+        now={p.currentYear}
+        a={a}
+        open={open}
+        toggle={toggle}
+      />
       <button
         type="button"
         className={`${OUTLINE_BUTTON} mt-1 justify-center hover:bg-accent-soft disabled:cursor-default disabled:opacity-70`}

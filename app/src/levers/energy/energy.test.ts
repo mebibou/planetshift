@@ -102,6 +102,49 @@ describe('energy levers', () => {
     expect(carsOnCleanGrid.electricity).toBeLessThan(0);
   });
 
+  it('making electric vehicles adds industry CO₂ in proportion to the tailpipe CO₂ they avoid', () => {
+    const making = {
+      passenger: { median: 0.06, low: 0.05, high: 0.08 },
+      freight: { median: 0.08, low: 0.06, high: 0.1 },
+    };
+    const ctx = { ssp: 'ssp245' as const, dataCentres: 'ssp' as const };
+    const sources = (sectors: typeof data.sectors, band: 'median' | 'p05' | 'p95') =>
+      energyCo2BySource({ ...ctx, sectors, band }, 2040, {
+        ...energyAdoption(() => 0, 1),
+        electricCars: 1,
+        electricTrucks: 0.5,
+      });
+    const withMaking = { ...data.sectors, evMakingKgPerKgCo2: making };
+    const median = sources(withMaking, 'median');
+    expect(median.industry).toBeCloseTo(
+      -median.roadPassenger * 0.06 - median.roadFreight * 0.08,
+      0,
+    );
+    expect(sources(withMaking, 'p05').industry).toBeGreaterThan(median.industry);
+    expect(sources(withMaking, 'p95').industry).toBeLessThan(median.industry);
+    expect(sources({ ...data.sectors, evMakingKgPerKgCo2: undefined }, 'median').industry).toBe(0);
+  });
+
+  it('making wind turbines and solar panels adds industry CO₂ in proportion to the power CO₂ avoided', () => {
+    const ctx = { ssp: 'ssp245' as const, dataCentres: 'ssp' as const, band: 'median' as const };
+    const sectors = {
+      ...data.sectors,
+      evMakingKgPerKgCo2: undefined,
+      renewableMakingKgPerKgCo2: { median: 0.04, low: 0.01, high: 0.1 },
+    };
+    const re = energyCo2BySource({ ...ctx, sectors }, 2040, {
+      ...energyAdoption(() => 0, 1),
+      renewableElectricity: 0.5,
+    });
+    expect(re.industry).toBeCloseTo(-re.electricity * 0.04, 0);
+    const withCars = energyCo2BySource({ ...ctx, sectors }, 2040, {
+      ...energyAdoption(() => 0, 1),
+      renewableElectricity: 0.5,
+      electricCars: 1,
+    });
+    expect(withCars.industry).toBeGreaterThan(re.industry);
+  });
+
   it('less flying cuts CO₂ and non-CO₂ forcing; clean fuel leaves the non-CO₂ forcing, so less', () => {
     const fly = lever('flyLess');
     const fuel = lever('cleanAviationFuel');

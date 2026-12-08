@@ -36,6 +36,10 @@ export interface Industry {
   heatPumpKwhPerKgCo2: Range3;
   /** kWh of heat a boiler delivers per kg of the CO₂ it emits; absent from older files. */
   heatKwhPerKgCo2?: Range3;
+  /** kg CO₂e of making heat pumps, refrigerant leaks included, per kg of boiler CO₂ avoided. */
+  heatPumpMakingKgPerKgCo2?: Range3;
+  /** kWh of heat a heat pump delivers a year; absent from older files. */
+  heatPumpHeatKwhPerYear?: number;
   industryParts: Record<IndustryPart, PartDef>;
   industryRest: RestDef;
   cementProcessCo2: { year: number; kg: number };

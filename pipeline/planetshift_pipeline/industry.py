@@ -62,6 +62,19 @@ HEAT_PUMP = {
     "high": {"fuel": "gas", "boiler": 0.95, "cop": 2.5},
 }
 
+# Making a heat pump, with its refrigerant leaks over 15 years, kg CO₂e per unit: Mitsubishi
+# Electric's CIBSE TM65 figures for its monobloc air-to-water units (Embodied Carbon in the Built
+# Environment, 2024, residential heat pumps). It runs 2,000 full-load hours a year (Sevindik et
+# al. 2021). Median: 8.5 kW on R32 against a gas boiler. Low end: 8 kW on R290 against an oil
+# boiler. High end: 5 kW on R32 against a condensing gas boiler.
+HEAT_PUMP_UNITS = {
+    "median": {"kw": 8.5, "kg": 1362},
+    "low": {"kw": 8.0, "kg": 808},
+    "high": {"kw": 5.0, "kg": 1294},
+}
+HEAT_PUMP_HOURS = 2000
+HEAT_PUMP_YEARS = 15
+
 # Share of each part's direct CO₂ gone at full adoption, and electricity per kg avoided; the
 # derivations are in docs/methodology/en/industry.md. Steel: IEA 2020, Iron and Steel Technology
 # Roadmap (pp. 42, 54, 92, 107), and Vogl et al. 2018 for the electricity. Cement, capture on
@@ -310,6 +323,12 @@ def heat_kwh(case: dict) -> float:
     return case["boiler"] / KG_PER_KWH[case["fuel"]]
 
 
+def heat_pump_making(unit: dict, case: dict) -> float:
+    """kg CO₂e of making a heat pump per kg of fossil CO₂ the boiler it replaces would emit."""
+    heat = unit["kw"] * HEAT_PUMP_HOURS * HEAT_PUMP_YEARS
+    return unit["kg"] / (heat / heat_kwh(case))
+
+
 def range3(values: dict[str, float]) -> dict[str, float]:
     return {k: rounded([values[k]])[0] for k in ("median", "low", "high")}
 
@@ -339,6 +358,10 @@ def document(rcmip_df: pd.DataFrame, cement: pd.DataFrame, buildings: float) -> 
         },
         "heatPumpKwhPerKgCo2": range3({k: heat_pump_kwh(c) for k, c in HEAT_PUMP.items()}),
         "heatKwhPerKgCo2": range3({k: heat_kwh(c) for k, c in HEAT_PUMP.items()}),
+        "heatPumpHeatKwhPerYear": HEAT_PUMP_UNITS["median"]["kw"] * HEAT_PUMP_HOURS,
+        "heatPumpMakingKgPerKgCo2": range3(
+            {k: heat_pump_making(HEAT_PUMP_UNITS[k], c) for k, c in HEAT_PUMP.items()}
+        ),
         "industryParts": parts(process),
         "industryRest": rest(shares(process)),
         "cementProcessCo2": {"year": BASE_YEAR, "kg": rounded([process])[0]},

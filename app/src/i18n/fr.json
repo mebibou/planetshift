@@ -785,6 +785,7 @@
     "outOfReach": "Hors d'atteinte avec les leviers permis : {goal}",
     "outOfReachChance": "Hors d'atteinte avec les leviers permis : {goal}, avec {chance} de chances",
     "closest": "Le plus proche : {reached}.",
+    "closestChance": "Le plus proche : {chance} de chances de rester sous l'objectif. Réchauffement médian : {reached}.",
     "effortName": "Effort",
     "effortHint": "L'effort additionne le coût par tonne évitée de chaque levier. Il monte plus vite qu'en ligne droite à mesure qu'un levier approche de sa part plausible. Faible va jusqu'au quart de l'effort de tous les leviers à leur part plausible. Modéré va jusqu'à 60 % de cet effort, et élevé jusqu'à sa totalité. Très élevé le dépasse, le plus souvent parce qu'un changement de comportement dépasse sa part plausible.",
     "holdsKept": "gardés : {count}",
@@ -1082,5 +1083,214 @@
     "foodWaste": "Environ {kg} kg de nourriture gaspillée en moins par personne et par an.",
     "electricCars": "Environ {km} km par personne et par an parcourus à l'électricité plutôt qu'à l'essence, en {year}.",
     "cleanHeating": "Environ {kwh} kWh de chaleur par personne et par an venant de pompes à chaleur plutôt que de chaudières, en {year}."
+  },
+  "needs": {
+    "title": "Ce qu'il faut",
+    "electricCars": "Environ {cars} voitures électriques en circulation en {year}, avec {lithium} de lithium et {copper} de cuivre de plus que des voitures à essence.",
+    "retired": "Environ {cars} voitures à essence par an retirées avant la fin de leur vie pour y parvenir.",
+    "renewableElectricity": "Environ {twh} TWh par an d'éolien et de solaire en {year}. Les centrales solaires occupent {solar} de terres et les parcs éoliens {wind}, dont {footprint} sous les éoliennes et leurs chemins. Leurs installations contiennent {copper} de cuivre.",
+    "cleanHeating": "Environ {pumps} pompes à chaleur en {year}."
+  },
+  "consequences": {
+    "title": "Conséquences",
+    "status": {
+      "counted": "Compté dans le réchauffement",
+      "sized": "Chiffré, hors réchauffement",
+      "named": "Non compté"
+    },
+    "notEstimated": "Les coûts, les emplois et la plupart des effets rebond ne sont pas estimés.",
+    "shared": {
+      "landFreed": "Produire moins de nourriture libère des cultures et des pâturages.",
+      "regrowth": "Les terres libérées peuvent redevenir forêt et capter du CO₂, si la repousse est activée.",
+      "lessClearing": "On défriche moins de forêt pour l'agriculture, dans le pays et à l'étranger.",
+      "cropsReplacing": "D'autres cultures prennent le relais, avec leurs émissions, leurs terres et leurs défrichements.",
+      "livelihoods": "Les revenus des agriculteurs changent. Les prix et le commerce ne sont pas modélisés.",
+      "additiveSafety": "La sécurité de l'additif et son acceptation varient selon les pays.",
+      "energyRecovered": "Le méthane capté peut être brûlé pour produire de l'énergie, ce qui n'est pas compté.",
+      "ammonia": "Les pertes d'ammoniac peuvent augmenter et annuler une partie du gain.",
+      "yields": "Les rendements peuvent changer, ce qui n'est pas compté.",
+      "waterSaved": "On utilise moins d'eau d'irrigation.",
+      "nutrition": "Ce que l'on mange change, et les nutriments que l'on en tire aussi.",
+      "gridPower": "L'électricité utilisée vient du réseau de chaque année : un réseau très carboné réduit le gain.",
+      "airPollution": "Brûler moins de combustible pollue moins l'air. Le refroidissement que donnait une partie de cette pollution disparaît.",
+      "fuelSupply": "Produire moins de combustible, c'est moins de méthane qui fuit des champs pétroliers, des réseaux de gaz et des mines.",
+      "making": "Fabriquer l'équipement ajoute du CO₂ en usine.",
+      "minerals": "L'équipement contient du lithium et du cuivre.",
+      "land": "Il occupe des terres.",
+      "contrails": "Les traînées des avions réchauffent la planète à court terme.",
+      "permanence": "Le carbone reste stocké un siècle ou plus.",
+      "reversal": "Le carbone repart dans l'air si la pratique cesse ou si le sol est labouré.",
+      "saturation": "Le carbone stocké cesse d'augmenter au bout d'une vingtaine d'années.",
+      "yieldsAndN2o": "Les effets sur les rendements et sur le protoxyde d'azote du sol ne sont pas comptés.",
+      "albedo": "Les arbres absorbent plus de soleil qu'un terrain nu. Ce léger réchauffement n'est pas compté.",
+      "biodiversity": "Les espèces sauvages gardent ou retrouvent leur habitat.",
+      "infrastructure": "Il faut construire les installations et les réseaux, ce qui n'est pas compté.",
+      "ozone": "Moins de méthane, c'est moins d'ozone au sol, nocif pour la santé et les cultures.",
+      "co2FromMethane": "Le méthane qui ne s'échappe plus ne se transforme jamais en CO₂ dans l'air."
+    },
+    "levers": {
+      "shift": {
+        "landFreed": "Moins d'animaux demandent moins de pâturages et d'aliments, ce qui libère des terres.",
+        "lessClearing": "Moins de bœuf et d'aliments pour le bétail, c'est moins de forêt défrichée, dans le pays et à l'étranger.",
+        "cropsReplacing": "On cultive plus d'aliments végétaux pour garder autant de protéines, avec leurs émissions et leurs terres.",
+        "nutrition": "Les protéines restent les mêmes et les calories augmentent un peu. Les effets sur la santé ne sont pas évalués.",
+        "livelihoods": "Les éleveurs et les exportateurs perdent des revenus. Les prix et le commerce ne sont pas modélisés."
+      },
+      "feedAdditives": {
+        "needsIncentive": "Il n'augmente pas les rendements : les éleveurs ont besoin d'une aide ou d'un prix pour l'adopter.",
+        "effectFades": "La baisse de méthane peut s'atténuer avec le temps, selon certains essais."
+      },
+      "breedingAndFeed": {
+        "herdRebound": "Si les troupeaux gardent leur taille et produisent plus, les émissions totales ne baissent pas.",
+        "moreFeedCrops": "Plus de céréales dans la ration, c'est plus de cultures, avec leurs propres émissions.",
+        "animalWelfare": "Sélectionner pour une croissance plus rapide ou plus de lait peut nuire au bien-être des animaux."
+      },
+      "manureManagement": {
+        "digesterLeaks": "Les méthaniseurs laissent fuir un peu de méthane, ce qui réduit le gain.",
+        "ammonia": "Couvrir les fosses réduit l'ammoniac, mais l'épandage du digestat peut en perdre davantage.",
+        "energyRecovered": "Les méthaniseurs transforment le méthane en énergie pour la ferme, ce qui n'est pas compté."
+      },
+      "riceWater": {
+        "n2oRise": "Assécher les rizières augmente le protoxyde d'azote, qui compense une partie de la baisse du méthane.",
+        "yields": "Assécher les champs trop longtemps fait baisser les rendements du riz.",
+        "waterSaved": "Il utilise moins d'eau d'irrigation que l'inondation continue des champs."
+      },
+      "nitrogenEfficiency": {
+        "fertiliserMaking": "Acheter moins d'engrais, c'est moins de CO₂ pour le fabriquer.",
+        "ammonia": "Les inhibiteurs peuvent augmenter les pertes d'ammoniac et annuler une partie de leur effet.",
+        "additiveSafety": "Des résidus d'inhibiteur trouvés dans du lait néo-zélandais ont fait arrêter leur usage dans ce pays.",
+        "waterQuality": "Moins d'azote perdu, ce sont des rivières et des nappes plus propres."
+      },
+      "farmEnergy": {
+        "gridPower": "Passer à l'électricité ajoute le CO₂ du réseau, qui peut dépasser le gain.",
+        "heavyMachinery": "Les gros engins sont difficiles à électrifier. Certains passeraient aux biocarburants.",
+        "airPollution": "Brûler moins de gazole à la ferme réduit la pollution de l'air locale, ce qui n'est pas compté."
+      },
+      "rice": {
+        "cropsReplacing": "D'autres céréales sont cultivées à la place, avec leurs émissions, leurs terres et leurs défrichements.",
+        "waterSaved": "Les autres céréales demandent souvent moins d'eau d'irrigation.",
+        "nutrition": "Le mil, le sorgho ou le maïs peuvent apporter plus de fer et de zinc que le riz.",
+        "culture": "Le riz est au cœur de nombreuses cuisines. Les goûts et les prix ne sont pas modélisés."
+      },
+      "palmOil": {
+        "lessClearing": "On défriche moins de forêt et on draine moins de tourbières en Indonésie et en Malaisie.",
+        "cropsReplacing": "Les autres huiles rendent moins à l'hectare et prennent donc plus de terres.",
+        "nonFood": "L'huile de palme des biocarburants, des savons et des cosmétiques n'est pas remplacée.",
+        "livelihoods": "Les petits planteurs et les ouvriers du palmier à huile perdent des revenus."
+      },
+      "foodWaste": {
+        "rebound": "L'argent économisé est dépensé ailleurs, ce qui pourrait annuler 53 à 71 % du gain."
+      },
+      "supplyLosses": {
+        "landFreed": "Moins de nourriture perdue avant les magasins, c'est moins à produire et des terres libérées.",
+        "coldChain": "Le stockage au froid et la transformation demandent de l'énergie et des équipements, qui ne sont pas comptés.",
+        "livelihoods": "Les agriculteurs vendent une plus grande part de leur récolte."
+      },
+      "landfills": {
+        "legacyWaste": "Les déchets déjà enfouis continuent d'émettre du méthane pendant des décennies.",
+        "airQuality": "Moins d'odeurs, d'incendies et de fumées près des décharges."
+      },
+      "wastewater": {
+        "nitrousOxide": "Traiter les eaux usées avec de l'air réduit le méthane mais peut augmenter le protoxyde d'azote. Le modèle laisse le protoxyde d'azote inchangé.",
+        "health": "Un meilleur assainissement et des rivières plus propres améliorent la santé."
+      },
+      "deforestation": {
+        "forestSaved": "Environ 4,2 millions d'hectares de forêt par an ne sont plus défrichés pour l'alimentation.",
+        "albedo": "La forêt absorbe plus de soleil qu'un terrain défriché, un petit effet laissé de côté.",
+        "livelihoods": "Les petits paysans qui défrichent pour cultiver ont besoin d'autres revenus.",
+        "leakage": "Le défrichement peut se déplacer ailleurs."
+      },
+      "peatRewetting": {
+        "methane": "La tourbe remise en eau émet du méthane, ce qui retarde le gain.",
+        "lessFarming": "L'agriculture cesse sur ces terres ou passe à des cultures adaptées aux sols humides.",
+        "biodiversity": "Les espèces des zones humides peuvent revenir."
+      },
+      "coverCrops": {
+        "soilHealth": "Moins d'érosion et un sol en meilleure santé entre les récoltes."
+      },
+      "agroforestry": {
+        "reversal": "L'abattage, les incendies ou la sécheresse renvoient le carbone stocké dans l'air.",
+        "yields": "Les arbres font de l'ombre aux cultures, ce qui peut changer les rendements."
+      },
+      "biochar": {
+        "permanence": "Environ 80 % du carbone du biochar est encore dans le sol au bout d'un siècle.",
+        "feedstock": "Les résidus de culture disponibles limitent les surfaces qu'il peut couvrir.",
+        "making": "Fabriquer le biochar consomme de l'énergie, ce qui n'est pas compté."
+      },
+      "enhancedWeathering": {
+        "permanence": "Le carbone rejoint l'océan et y reste des milliers d'années.",
+        "mining": "Broyer et transporter la roche peut annuler jusqu'à 30 % du CO₂ qu'elle capte.",
+        "rockSupply": "Fournir plus de 3 milliards de tonnes de roche broyée par an le limite à un dixième des cultures.",
+        "unproven": "Il n'a été testé que dans de petits essais au champ.",
+        "yields": "La roche peut améliorer les sols et les rendements, ce qui n'est pas compté."
+      },
+      "electricCars": {
+        "making": "Fabriquer les voitures et leurs batteries ajoute du CO₂ en usine.",
+        "minerals": "La flotte électrique contient du lithium et plus de cuivre que les voitures à essence.",
+        "carsRetired": "Une transition rapide retire des voitures à essence avant la fin de leur vie."
+      },
+      "electricTrucks": {
+        "making": "Fabriquer les camions et leurs grosses batteries ajoute du CO₂ en usine."
+      },
+      "flyLess": {
+        "contrails": "Moins de vols, c'est aussi moins de traînées, ce qui réduit le réchauffement tout de suite."
+      },
+      "cleanAviationFuel": {
+        "contrails": "Les avions volent toujours, donc leurs traînées réchauffent toujours.",
+        "cleanerContrails": "Un carburant plus propre pourrait affaiblir les traînées, ce qui n'est pas compté."
+      },
+      "cleanShipping": {
+        "airPollution": "Les navires cessent d'émettre soufre et suie : un peu de refroidissement disparaît.",
+        "noxKept": "Les moteurs à ammoniac ou à méthanol émettent toujours des oxydes d'azote.",
+        "ammoniaSlip": "Les navires à ammoniac pourraient rejeter un peu d'ammoniac et de protoxyde d'azote."
+      },
+      "renewableElectricity": {
+        "cleanerGrid": "Un réseau plus propre fait gagner davantage aux voitures électriques, aux pompes à chaleur et aux usines électriques.",
+        "airPollution": "Fermer les centrales à charbon supprime leur soufre : un peu de refroidissement disparaît.",
+        "making": "Fabriquer les éoliennes et les panneaux solaires ajoute un peu de CO₂ en usine.",
+        "land": "Les centrales solaires et les parcs éoliens occupent des terres.",
+        "minerals": "Les éoliennes et les centrales solaires contiennent beaucoup de cuivre.",
+        "storageGrid": "Il faut du stockage et de nouvelles lignes, qui ne sont pas comptés."
+      },
+      "efficientBuildings": {
+        "fewerHeatPumps": "Avec moins de chaleur à fournir, les pompes à chaleur consomment moins."
+      },
+      "cleanHeating": {
+        "making": "Fabriquer les pompes à chaleur, et le fluide frigorigène qu'elles laissent fuir, ajoute un peu de CO₂e.",
+        "heatPumps": "Il faut installer des centaines de millions de pompes à chaleur."
+      },
+      "cleanIndustry": {
+        "gridPower": "Produire de l'hydrogène demande tant d'électricité qu'avec un réseau au charbon le gain diminue.",
+        "making": "Construire les électrolyseurs, les fours électriques et les unités de captage n'est pas compté.",
+        "hydrogenLeak": "L'hydrogène qui fuit des aciéries propres réchauffe lui aussi la planète."
+      },
+      "otherIndustry": {
+        "gridPower": "Chauffer les usines à l'électricité du réseau actuel peut émettre plus que le combustible remplacé.",
+        "land": "Les terres pour cultiver sa bioénergie ne sont pas comptées.",
+        "making": "Fabriquer ses pompes à chaleur et ses nouvelles machines n'est pas compté."
+      },
+      "acidN2o": {
+        "destructionFuel": "Brûler le gaz résiduaire consomme un peu de combustible, ce qui n'est pas compté."
+      },
+      "directAirCapture": {
+        "gridPower": "Les usines consomment beaucoup d'électricité, prise sur le réseau de chaque année.",
+        "making": "Construire les usines et leurs filtres ajoute du CO₂.",
+        "powerSupply": "À 100 %, les usines demandent environ 3 400 TWh d'électricité de plus par an en 2100.",
+        "storage": "Le CO₂ doit rester sous terre pour toujours. Les fuites ne sont pas comptées."
+      },
+      "oilGasMethane": {
+        "flaring": "Arrêter le torchage de routine réduit aussi la suie et le CO₂ du gaz brûlé, ce qui n'est pas compté."
+      },
+      "coalMineMethane": {
+        "energyRecovered": "Le méthane capté peut être brûlé pour produire chaleur ou électricité, ce qui n'est pas compté.",
+        "mineSafety": "Capter le méthane rend les explosions dans les mines moins probables."
+      },
+      "hfcPhaseDown": {
+        "refrigerants": "Réfrigérateurs et climatiseurs passent à l'ammoniac, au CO₂, aux hydrocarbures ou aux HFO.",
+        "flammable": "Certains nouveaux gaz sont inflammables ou toxiques et demandent un matériel plus sûr.",
+        "coolingPower": "Le nouveau matériel de froid peut consommer moins d'électricité.",
+        "endOfLife": "Il faut récupérer et détruire les gaz des vieux appareils."
+      }
+    }
   }
 }

@@ -102,7 +102,7 @@ No lever in Planetshift targets air pollution. The energy, heating and industry 
 
 So when those levers act, the air-pollution band's cooling shrinks after today. That change is the warming air pollution no longer masks. The levers also cut the CO₂ emitted and the methane leaked while producing the fuel, which shrinks the fossil band.
 
-With every energy, heating and industry lever in full on SSP2-4.5, the cooling lost about equals the gains around 2030. After that, the gains are larger. In 2050, −0.08 °C of cooling is lost. Against it, the fuel's supply, methane and N₂O give +0.12 °C, and the levers' own CO₂ gives +0.26 °C (see [Energy and transport](#method-sectors)). In the breakdown under the chart, these levers show under *air pollution* with the warming they add there.
+With every energy, heating and industry lever in full on SSP2-4.5, the cooling lost about equals the gains around 2030. After that, the gains are larger. In 2050, −0.08 °C of cooling is lost. Against it, the fuel's supply, methane and N₂O give +0.12 °C, and the levers' own CO₂ gives +0.25 °C (see [Energy and transport](#method-sectors)). In the breakdown under the chart, these levers show under *air pollution* with the warming they add there.
 
 ## How each cause is computed
 

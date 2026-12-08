@@ -1,5 +1,5 @@
 import type { Departures } from '../../config';
-import type { Ssp } from '../../data/types';
+import type { Range3, Ssp } from '../../data/types';
 import { towards } from '../../model/bands';
 import type { Band } from '../../model/climate';
 import { dataValueAt, recordFrom } from '../../model/util';
@@ -65,14 +65,20 @@ export interface YearContext {
 
 /** The sectors whose fossil CO₂ the energy levers change. */
 export type EnergySource =
-  'roadPassenger' | 'roadFreight' | 'aviation' | 'shipping' | 'electricity';
+  'roadPassenger' | 'roadFreight' | 'aviation' | 'shipping' | 'electricity' | 'industry';
+
+/** kg of CO₂e making the equipment adds per kg of CO₂ it avoids; 0 without the data. */
+export const makingOf = (r: Range3 | undefined, band: Band): number =>
+  r ? towards(r, band, false) : 0;
 
 /**
  * Change in fossil CO₂ in a year by the sector that emits it, kg (negative when avoided). An
  * electric vehicle saves its tailpipe CO₂ and draws electricity on the grid left after renewable
  * electricity; less flying and clean fuel combine on aviation's CO₂, each acting on what the
  * other leaves; data centres' extra demand (option 'iea') changes from its baseline emissions to
- * those on the grid renewable electricity leaves.
+ * those on the grid renewable electricity leaves. Making the electric vehicles, their batteries
+ * and the wind turbines and solar panels is industry's, spread over their life as a share of the
+ * CO₂ they avoid.
  */
 export const energyCo2BySource = (
   ctx: YearContext,
@@ -85,18 +91,25 @@ export const energyCo2BySource = (
   const cleanGrid = grid * (1 - a.renewableElectricity);
   const passenger = a.electricCars * co2('roadPassenger');
   const freight = a.electricTrucks * co2('roadFreight');
-  const drawn =
-    (passenger * towards(sectors.evKwhPerKgCo2.passenger, band, false) +
-      freight * towards(sectors.evKwhPerKgCo2.freight, band, false)) *
-    cleanGrid;
+  const drawnKwh =
+    passenger * towards(sectors.evKwhPerKgCo2.passenger, band, false) +
+    freight * towards(sectors.evKwhPerKgCo2.freight, band, false);
+  const drawn = drawnKwh * cleanGrid;
   const dataCentres =
     ctx.dataCentres === 'iea' ? dataCentreKwh(sectors, year, band) * (grid - cleanGrid) : 0;
+  const renewables =
+    a.renewableElectricity * co2('electricity') + dataCentres + drawnKwh * (grid - cleanGrid);
+  const making = sectors.evMakingKgPerKgCo2;
   return {
     roadPassenger: -passenger,
     roadFreight: -freight,
     aviation: -co2('aviation') * (1 - (1 - a.flyLess) * (1 - a.cleanAviationFuel)),
     shipping: -a.cleanShipping * co2('shipping'),
     electricity: drawn - a.renewableElectricity * co2('electricity') - dataCentres,
+    industry:
+      passenger * makingOf(making?.passenger, band) +
+      freight * makingOf(making?.freight, band) +
+      renewables * makingOf(sectors.renewableMakingKgPerKgCo2, band),
   };
 };
 

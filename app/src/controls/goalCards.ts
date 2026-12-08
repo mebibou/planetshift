@@ -52,9 +52,19 @@ export const headlineText = (t: T, locale: string, goal: Goal, a: GoalAnswer): s
 
 const lowerFirst = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
 
-/** Under a missed goal's headline: the closest the answer gets, mid-sentence. */
-export const closestText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string | null =>
-  a.met ? null : t('goals.closest', { reached: lowerFirst(reachedText(t, locale, goal, a)) });
+/**
+ * Under a missed goal's headline: the closest the answer gets. With a climate range, its chance
+ * first, as the goal is judged on it, then the median, which may sit below the goal all the same.
+ */
+export const closestText = (t: T, locale: string, goal: Goal, a: GoalAnswer): string | null => {
+  const reached = lowerFirst(reachedText(t, locale, goal, a));
+  const chance = a.likelihood === null ? null : formatPercent(locale, a.likelihood);
+  return a.met
+    ? null
+    : chance === null
+      ? t('goals.closest', { reached })
+      : t('goals.closestChance', { chance, reached });
+};
 
 /** Shares below this are left out of an answer's list: half a percent. */
 const SHOWN_FROM = 0.005;

@@ -86,6 +86,124 @@ EV_KWH_PER_KG = {
 # The km a petrol car drives per kg of tailpipe CO₂, which an electric one drives without it.
 EV_KM_PER_KG = {k: 1 / (litres * PETROL_KG_PER_L) for k, litres in PETROL_L_PER_KM.items()}
 
+# Making an electric vehicle and its battery, beyond making the one it replaces, spread over its
+# lifetime km: kg CO₂e per kg of tailpipe CO₂ it avoids. A battery's CO₂e per kWh: ICCT's 58 to 68
+# kg (Bieker 2021, table 2.4; ICCT 2023, table 4) at the low end, the literature's typical 100 kg
+# as the median, and ADEME's 140 kg for an NMC811 pack made in China in 2025 at the high end
+# (ADEME 2026, Empreinte carbone des batteries de véhicules électriques, section 4.1).
+BATTERY_KG_PER_KWH = {"median": 100.0, "high": 140.0}
+# Cars (Bieker 2021, ICCT): each segment's battery kWh and ICCT's CO₂e per kWh (table 2.4), mass
+# (appendix A.1) and lifetime km (appendix, Lifetime mileage), less a glider and powertrain 0.5 t
+# CO₂e per tonne lighter to make (5.2 against 4.7, table A.1); the lowest segment at ICCT's factor,
+# the median one at the median factor and the highest at ADEME's, at 6.13 km per kg.
+CAR_SEGMENTS = {
+    "europe-small": (45.0, 60.0, 1.155, 198_000),
+    "europe-lower-medium": (45.0, 60.0, 1.382, 243_000),
+    "europe-suv": (70.0, 60.0, 1.537, 270_000),
+    "us-car": (70.0, 60.0, 1.593, 314_000),
+    "us-suv": (92.0, 60.0, 1.935, 337_000),
+    "china-a0": (37.2, 68.0, 1.112, 256_500),
+    "china-a": (52.9, 68.0, 1.281, 285_000),
+    "china-suv": (52.3, 68.0, 1.545, 285_000),
+}
+GLIDER_SAVED_T_PER_T = 5.2 - 4.7
+# Trucks (ICCT 2023, European heavy-duty vehicles, tables 2 to 5): one battery replacement and the
+# same glider; the 40 t tractor-trailer (900 kWh, 1,243,000 km, 33.05 L of diesel per 100 km) and
+# the 12 t truck (300 kWh, 856,000 km, 25.97 L) at ICCT's 58 kg per kWh, the median factor on
+# their mean and ADEME's on the tractor-trailer.
+TRUCK_KG_PER_KWH = 58.0
+TRUCK_BATTERIES = 2
+TRUCKS = {"tractor-trailer": (900, 1_243_000, 0.3305), "rigid-12t": (300, 856_000, 0.2597)}
+
+
+def car_making_g_per_km(kwh: float, kg_per_kwh: float, mass_t: float, km: int) -> float:
+    return (kwh * kg_per_kwh / 1000 - GLIDER_SAVED_T_PER_T * mass_t) * 1e6 / km
+
+
+def truck_making_kg_per_kg(
+    kwh: float, km: int, litres_per_km: float, kg_per_kwh: float = TRUCK_KG_PER_KWH
+) -> float:
+    return TRUCK_BATTERIES * kwh * kg_per_kwh / km / (litres_per_km * DIESEL_KG_PER_L)
+
+
+def car_g_per_km(factor: float | None) -> list[float]:
+    return [
+        car_making_g_per_km(kwh, own if factor is None else factor, mass, km)
+        for kwh, own, mass, km in CAR_SEGMENTS.values()
+    ]
+
+
+def truck_kg_per_kg(factor: float) -> list[float]:
+    return [truck_making_kg_per_kg(*truck, factor) for truck in TRUCKS.values()]
+
+
+CAR_G_PER_KM = {
+    "median": float(np.median(car_g_per_km(BATTERY_KG_PER_KWH["median"]))),
+    "low": min(car_g_per_km(None)),
+    "high": max(car_g_per_km(BATTERY_KG_PER_KWH["high"])),
+}
+EV_MAKING_KG_PER_KG = {
+    "passenger": {k: g / 1000 * EV_KM_PER_KG["median"] for k, g in CAR_G_PER_KM.items()},
+    "freight": {
+        "median": float(np.mean(truck_kg_per_kg(BATTERY_KG_PER_KWH["median"]))),
+        "low": min(truck_kg_per_kg(TRUCK_KG_PER_KWH)),
+        "high": max(truck_kg_per_kg(BATTERY_KG_PER_KWH["high"])),
+    },
+}
+
+# Making wind turbines and solar panels, per kg of fossil power CO₂ the renewable electricity
+# they make avoids. Life-cycle g CO₂e per kWh: the midpoint of the IPCC's medians for onshore wind
+# (11) and utility-scale solar (48) (Schlömer et al. 2014), from UNECE's lowest for onshore wind
+# (7.8) to its highest for solar PV (83) (UNECE 2022, key findings). A renewable kWh replaces a
+# fossil one: 14,153 Mt of power CO₂ over 17,854 TWh of coal (10,434), gas (6,634) and other
+# fossil (786) generation in 2023 (Ember Global Electricity Review 2024). Storage and grid are left
+# out.
+RENEWABLE_G_PER_KWH = {"median": (11.0 + 48.0) / 2, "low": 7.8, "high": 83.0}
+FOSSIL_GENERATION_2023_TWH = 10_434 + 6_634 + 786
+FOSSIL_KG_PER_KWH = INVENTORY["electricity"] / (FOSSIL_GENERATION_2023_TWH * KWH_PER_TWH)
+RENEWABLE_MAKING_KG_PER_KG = {
+    k: g / 1000 / FOSSIL_KG_PER_KWH for k, g in RENEWABLE_G_PER_KWH.items()
+}
+
+# What the levers need, shown beside a scenario and not turned into warming. A car drives 13,500
+# km a year over 18 years, a lower-medium car in Europe (Bieker 2021, section 3.1). An electric
+# car holds 8.9 kg of lithium and 53.2 kg of copper, a conventional one 22.3 kg of copper (IEA
+# 2021, The Role of Critical Minerals, chart data). Wind and solar share their 2025 generation,
+# 2,704 and 2,874 TWh, and run at it over the mean of their 2024 and 2025 capacity, 1,212 and
+# 2,136 GW (Ember yearly electricity data). Copper per MW: onshore wind 2,900 kg, solar PV
+# 2,822 kg (IEA 2021). Land per TWh a year: ground-mounted PV 2,000 ha, wind 12,000 ha with the
+# spacing between turbines and 130 ha under them and their roads (Lovering et al. 2022, table 1).
+WIND_SOLAR_2025_TWH = {"wind": 2_703.986, "solar": 2_874.245}
+WIND_SOLAR_GW = {"wind": (1_132.55 + 1_291.23) / 2, "solar": (1_880.37 + 2_391.47) / 2}
+HOURS_PER_YEAR = 8_760
+
+
+def capacity_factor(source: str) -> float:
+    return WIND_SOLAR_2025_TWH[source] * 1e3 / (WIND_SOLAR_GW[source] * HOURS_PER_YEAR)
+
+
+NEEDS = {
+    "carKmPerYear": 13_500,
+    "carYears": 18,
+    "carLithiumKg": 8.9,
+    "carCopperKg": 53.2 - 22.3,
+    "fossilKgCo2PerKwh": FOSSIL_KG_PER_KWH,
+    "solarShare": WIND_SOLAR_2025_TWH["solar"] / sum(WIND_SOLAR_2025_TWH.values()),
+    "capacityFactor": {s: capacity_factor(s) for s in WIND_SOLAR_2025_TWH},
+    "copperKgPerMw": {"wind": 2_900.0, "solar": 2_822.1},
+    "haPerTwh": {"wind": 12_000.0, "windFootprint": 130.0, "solar": 2_000.0},
+}
+
+
+def rounded_tree(value):
+    """Every number in a nested dict rounded like the rest of the document."""
+    return (
+        {k: rounded_tree(v) for k, v in value.items()}
+        if isinstance(value, dict)
+        else rounded([value])[0]
+    )
+
+
 DATA_CENTRES_2024 = 415.0
 DATA_CENTRES = {
     "median": {2024: 415.0, 2030: 945.0, 2035: 1200.0},
@@ -323,6 +441,11 @@ def build(cache_dir: Path, members: int | None = None) -> tuple[dict, dict]:
         "gridIntensity": {ssp: series(years, intensity[ssp]) for ssp in SSPS},
         "evKwhPerKgCo2": {kind: range3(values) for kind, values in EV_KWH_PER_KG.items()},
         "evKmPerKgCo2": range3(EV_KM_PER_KG),
+        "renewableMakingKgPerKgCo2": range3(RENEWABLE_MAKING_KG_PER_KG),
+        "evMakingKgPerKgCo2": {
+            kind: range3(values) for kind, values in EV_MAKING_KG_PER_KG.items()
+        },
+        "needs": rounded_tree(NEEDS),
         "dataCentresTwh": {"years": [int(y) for y in years]}
         | {k: rounded(v) for k, v in centres.items()},
         "aviationNonCo2": aviation_non_co2(),

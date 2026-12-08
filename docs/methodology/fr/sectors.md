@@ -81,7 +81,7 @@ Remplacer une voiture à essence ou un camion diesel par un véhicule électriqu
 
 CO₂ d'échappement × (1 − `evKwhPerKgCo2` × l'intensité du réseau)
 
-Véhicules électriques et électricité renouvelable vont donc ensemble, et chacun rend l'autre plus utile. La fabrication des véhicules et de leurs batteries n'est pas comptée (voir *Ce qu'ajoute la fabrication des équipements* plus bas).
+Véhicules électriques et électricité renouvelable vont donc ensemble, et chacun rend l'autre plus utile. La fabrication des véhicules et de leurs batteries est comptée, répartie sur leur durée de vie (voir *Ce qu'ajoute la fabrication des équipements* plus bas).
 
 Le CO₂ des carburants est le facteur 2023 du gouvernement britannique pour un carburant 100 % minéral : 2,33 kg par litre d'essence et 2,63 kg par litre de diesel.
 
@@ -112,7 +112,7 @@ Le **carburant d'aviation propre** est fabriqué à partir de déchets, de cultu
 
 ### L'électricité renouvelable
 
-L'**électricité renouvelable** retire une part du CO₂ du secteur électrique. L'intensité du réseau baisse de la même part. Les véhicules électriques et les centres de données profitent ensuite de ce réseau plus propre.
+L'**électricité renouvelable** réduit d'une part le CO₂ du secteur électrique. L'intensité du réseau baisse de la même part. Les véhicules électriques et les centres de données utilisent ensuite ce réseau plus propre. La fabrication des éoliennes et des panneaux est comptée (voir *Ce qu'ajoute la fabrication des équipements* plus bas).
 
 ### Les centres de données de l'IA
 
@@ -161,7 +161,7 @@ FaIR tourne sur le CO₂ et le méthane des leviers : leur réchauffement n'est 
 
 ## Le méthane et la pollution de l'air qui accompagnent le combustible
 
-Brûler du charbon, du pétrole et du gaz émet plus que du CO₂. Un levier qui réduit le combustible réduit toutes ces émissions avec le CO₂. Le compter augmente le réchauffement qu'évitent les leviers d'énergie. Les six au maximum évitent 0,246 °C en 2050 en le comptant, contre 0,204 °C pour le CO₂ seul. De tous les leviers d'énergie, de chauffage et d'industrie, seules l'industrie propre et les autres industries, sur la page [Bâtiments et industrie](#method-industry), évitent moins en le comptant (0,016 °C au lieu de 0,028 en 2050, et −0,001 au lieu de 0,005).
+Brûler du charbon, du pétrole et du gaz émet plus que du CO₂. Un levier qui réduit le combustible réduit toutes ces émissions avec le CO₂. Le compter augmente le réchauffement qu'évitent les leviers d'énergie. Les six au maximum évitent 0,237 °C en 2050 en le comptant, contre 0,193 °C pour le CO₂ seul. De tous les leviers d'énergie, de chauffage et d'industrie, seules l'industrie propre et les autres industries, sur la page [Bâtiments et industrie](#method-industry), évitent moins en le comptant (0,016 °C au lieu de 0,028 en 2050, et −0,001 au lieu de 0,005).
 
 Ce qui accompagne le combustible :
 
@@ -329,29 +329,29 @@ Réchauffement évité en °C, médiane (fourchette probable). Chaque levier est
 
 | Leviers | 2050, CO₂ seul | 2050, avec | 2100, CO₂ seul | 2100, avec |
 | --- | --- | --- | --- | --- |
-| Voitures électriques | 0,019 (0,010–0,034) | 0,038 (−0,015 à 0,113) | 0,068 (0,037–0,119) | 0,100 (0,022–0,205) |
-| Camions électriques | 0,013 (0,006–0,019) | 0,025 (−0,011 à 0,074) | 0,045 (0,023–0,074) | 0,066 (0,013–0,130) |
+| Voitures électriques | 0,016 (0,005–0,032) | 0,035 (−0,021 à 0,113) | 0,058 (0,023–0,112) | 0,089 (0,007–0,199) |
+| Camions électriques | 0,010 (0,002–0,018) | 0,023 (−0,015 à 0,074) | 0,037 (0,014–0,068) | 0,057 (0,002–0,125) |
 | Moins d'avion | 0,050 (0,014–0,123) | 0,055 (0,018–0,132) | 0,105 (0,037–0,260) | 0,124 (0,049–0,290) |
 | Carburant d'aviation propre | 0,009 (0,007–0,012) | 0,014 (0,011–0,021) | 0,040 (0,027–0,062) | 0,059 (0,039–0,092) |
 | Transport maritime propre | 0,007 (0,005–0,009) | 0,009 (0,007–0,015) | 0,023 (0,015–0,035) | 0,033 (0,022–0,052) |
-| Électricité renouvelable | 0,093 (0,072–0,130) | 0,096 (0,060–0,187) | 0,236 (0,148–0,379) | 0,286 (0,180–0,464) |
-| Les six | 0,204 (0,134–0,339) | 0,246 (0,094–0,533) | 0,524 (0,305–0,919) | 0,666 (0,344–1,199) |
-| Les six avec chauffage propre et industrie propre | 0,259 (0,176–0,420) | 0,295 (0,121–0,646) | 0,718 (0,439–1,232) | 0,886 (0,498–1,574) |
+| Électricité renouvelable | 0,090 (0,065–0,129) | 0,093 (0,051–0,187) | 0,228 (0,132–0,375) | 0,277 (0,163–0,460) |
+| Les six | 0,193 (0,114–0,333) | 0,237 (0,073–0,532) | 0,494 (0,261–0,901) | 0,634 (0,294–1,182) |
+| Les six avec chauffage propre et industrie propre | 0,247 (0,156–0,414) | 0,287 (0,099–0,644) | 0,686 (0,391–1,212) | 0,853 (0,445–1,555) |
 
 Avec tous les leviers d'énergie, de chauffage et d'industrie au maximum, deux effets s'annulent à peu près au début. L'approvisionnement et le méthane du combustible ne sont plus émis, ce qui est un gain. Le refroidissement que masquait la pollution est perdu. Ensuite, les gains sont plus grands (médiane, °C, SSP2-4.5) :
 
 | Année | Réchauffement évité, CO₂ seul | Gain du CO₂, du méthane et du N₂O de l'approvisionnement | Perte due à la pollution de l'air | Réchauffement évité, avec |
 | --- | --- | --- | --- | --- |
-| 2030 | 0,012 | +0,006 | −0,017 | 0,001 |
-| 2040 | 0,129 | +0,056 | −0,075 | 0,110 |
-| 2050 | 0,259 | +0,118 | −0,082 | 0,295 |
-| 2100 | 0,718 | +0,218 | −0,049 | 0,886 |
+| 2030 | 0,012 | +0,005 | −0,015 | 0,002 |
+| 2040 | 0,129 | +0,055 | −0,070 | 0,109 |
+| 2050 | 0,259 | +0,116 | −0,076 | 0,287 |
+| 2100 | 0,718 | +0,213 | −0,046 | 0,853 |
 
 **Le CO₂ de l'approvisionnement** est ce qui change le plus les chiffres. Il ajoute environ un dixième au CO₂ de chaque levier sur le pétrole, chaque année : 0,150 kg par kg pour la route, 0,153 pour l'aviation et le transport maritime. Il ajoute 8 % à l'électricité qu'un levier réduit ou consomme.
 
 **Le CO et les COV** ajoutent un peu de réchauffement évité : leur ozone et leur méthane suivent le combustible. Le petit refroidissement de l'ammoniac va en sens inverse.
 
-**L'électricité renouvelable** perd le refroidissement du SO₂ des centrales à charbon, qui sont la plus grande source de SO₂. Mais elle gagne l'ozone et le méthane de leurs NOx, et l'approvisionnement de leur combustible. Elle évite 0,096 °C au lieu de 0,093 en 2050, et 0,286 contre 0,236 en 2100.
+**L'électricité renouvelable** perd le refroidissement du SO₂ des centrales à charbon, qui sont la plus grande source de SO₂. Mais elle gagne l'ozone et le méthane de leurs NOx, et l'approvisionnement de leur combustible. Elle évite 0,093 °C au lieu de 0,090 en 2050, et 0,277 contre 0,228 en 2100.
 
 **Moins d'avion, le carburant d'aviation propre et le chauffage propre** gagnent dès le départ : l'approvisionnement de leur combustible l'emporte sur le peu de SO₂ qu'ils retirent.
 
@@ -359,16 +359,16 @@ Avec tous les leviers d'énergie, de chauffage et d'industrie au maximum, deux e
 
 **Les véhicules électriques** gagnent. Leur suie, l'ozone de leurs NOx et l'approvisionnement de leur carburant disparaissent aussitôt. Le méthane que leurs NOx ne détruisent plus, environ la moitié de celui de FaIR sur terre, s'accumule lentement sur des décennies. Les voitures électriques évitent, en 2050 et 2100 :
 
-- SSP1-2.6 : 0,031 et 0,053 °C (CO₂ seul 0,015 et 0,038) ;
-- SSP2-4.5 : 0,038 et 0,100 (CO₂ seul 0,019 et 0,068).
+- SSP1-2.6 : 0,029 et 0,048 °C (CO₂ seul 0,013 et 0,033) ;
+- SSP2-4.5 : 0,035 et 0,089 (CO₂ seul 0,016 et 0,058).
 
-Dans SSP3-7.0, le réseau reste sale et les NOx et le méthane sont élevés. Ce méthane reprend une partie du gain. Les véhicules électriques évitent plus que leur seul CO₂ en 2050, mais moins que lui d'ici 2100. Les voitures électriques évitent 0,017 °C en 2050 et 0,018 °C en 2100 (CO₂ seul 0,011 et 0,030). Les camions électriques évitent 0,011 et 0,011 (CO₂ seul 0,007 et 0,019). Avec le coefficient unique de FaIR pour toutes les sources, ils ajouteraient 0,035 et 0,025 °C d'ici 2100. Avec ce coefficient partagé entre terre et mer, ils ajouteraient 0,025 et 0,018 (voir [Limites](#method-limitations)).
+Dans SSP3-7.0, le réseau reste sale et les NOx et le méthane sont élevés. Ce méthane reprend une partie du gain. Les véhicules électriques évitent plus que leur seul CO₂ en 2050, mais moins que lui d'ici 2100. Les voitures électriques évitent 0,015 °C en 2050 et 0,010 °C en 2100 (CO₂ seul 0,008 et 0,021). Les camions électriques évitent 0,010 et 0,005 (CO₂ seul 0,004 et 0,011). Avec le coefficient unique de FaIR pour toutes les sources, ils ajouteraient 0,041 et 0,029 °C d'ici 2100. Avec ce coefficient partagé entre terre et mer, ils ajouteraient 0,032 et 0,023 (voir [Limites](#method-limitations)).
 
 ### Comparé aux sorties publiées des combustibles fossiles
 
 Shindell et Smith (2019, *Nature* 573, 408–411) ont fait tourner FaIR sur les 42 trajectoires du rapport du GIEC sur 1,5 °C. Celles-ci réduisent le CO₂ fossile et le SO₂ de 75 à 85 % d'ici 2050. Ils trouvent que « les effets sur la température des baisses de CO₂, de SO₂ et de CH₄ s'équilibrent à peu près jusque vers 2040 ». Ensuite, le refroidissement dû au CO₂ domine. En comptant toutes les émissions liées aux combustibles fossiles, toute brève pénalité climatique n'est « pas supérieure à 0,05 °C » (0,19 °C au 95e centile). Avec le CO₂ et le SO₂ seuls, elle est de 0,02 à 0,10 °C.
 
-Planetshift concorde. Ses leviers au maximum sont une sortie plus rapide, complète en 2035 pour les secteurs qu'ils couvrent. Ils ne donnent de réchauffement net aucune année (+0,001 °C évité en 2030). Vers 2030, les gains de méthane et de CO₂ égalent à peu près le refroidissement perdu. Ensuite, ils le dépassent. La montée plus rapide amène l'équilibre une décennie plus tôt que dans leurs trajectoires.
+Planetshift concorde. Ses leviers au maximum sont une sortie plus rapide, complète en 2035 pour les secteurs qu'ils couvrent. Ils ne donnent de réchauffement net aucune année (+0,002 °C évité en 2030). Vers 2030, les gains de méthane et de CO₂ égalent à peu près le refroidissement perdu. Ensuite, ils le dépassent. La montée plus rapide amène l'équilibre une décennie plus tôt que dans leurs trajectoires.
 
 Shindell et Smith comptent le méthane des NOx avec le coefficient unique de FaIR. Planetshift prend les chiffres des modèles de chimie, environ la moitié de celui de FaIR sur terre et 85 % en mer. Cela rend les co-émissions plus favorables, surtout celles des secteurs terrestres.
 
@@ -395,18 +395,44 @@ Un forçage dix fois plus grand donne la même réponse par W/m², à 0,1 % prè
 
 ## Ce qu'ajoute la fabrication des équipements
 
-Les leviers d'énergie comptent le combustible et l'électricité qu'un secteur cesse ou commence d'utiliser. Ils ne comptent pas les émissions de la fabrication de ce qui les remplace.
+Les leviers d'énergie comptent le combustible et l'électricité qu'un secteur cesse ou commence d'utiliser. Ils comptent aussi les émissions de la fabrication de ce qui les remplace : voitures et camions électriques, éoliennes et panneaux solaires.
 
-**Les voitures électriques.** Fabriquer une voiture électrique émet plus que fabriquer une voiture à essence, surtout à cause de sa batterie. La différence est remboursée au cours de ses premières années de conduite. Les analyses de cycle de vie qui la comptent trouvent tout de même un gain important :
+**Les voitures et camions électriques.** Fabriquer un véhicule électrique émet plus que fabriquer un véhicule à essence ou diesel. L'essentiel de l'écart vient de sa batterie. Le modèle compte cet écart comme du CO₂ de l'industrie, réparti sur la durée de vie du véhicule. Chaque kg de CO₂ d'échappement qu'évite le levier des voitures électriques en ajoute 0,11 kg (0,047–0,22). Chaque kg qu'évite le levier des camions électriques en ajoute 0,13 kg (0,060–0,23). En comptant ces émissions, les voitures électriques évitent environ 7 % de réchauffement en moins d'ici 2050, et les camions électriques environ 8 % en moins.
+
+**D'où viennent les chiffres.** Fabriquer une batterie émet de 58 à 68 kg CO₂e par kWh de capacité dans les études de l'ICCT (Bieker 2021, tableau 2.4 ; O'Connell et al. 2023, tableau 4). La plupart des publications trouvent environ 100 kg. L'ADEME trouve 140 kg pour une batterie fabriquée en Chine en 2025, et explique l'écart par de nouvelles données sur la fabrication du graphite synthétique (Mir et El Jebbari 2026, section 4.1). Le modèle prend 100 kg comme médiane, les chiffres de l'ICCT comme bas de la fourchette et celui de l'ADEME comme haut.
+
+- **Les voitures.** Bieker (2021) donne huit segments en Europe, aux États-Unis et en Chine, chacun avec la taille de sa batterie (37 à 92 kWh), sa masse et son kilométrage sur sa durée de vie (198 000 à 337 000 km). Fabriquer la caisse et la motorisation d'une voiture électrique émet 0,5 t CO₂e de moins par tonne que celles d'une voiture à essence (tableau A.1). Les émissions en plus de la fabrication de la voiture sont alors de 18 g CO₂e par km pour le segment médian à 100 kg par kWh, 7,7 g pour le plus bas au facteur de l'ICCT et 35 g pour le plus haut à celui de l'ADEME. À 6,13 km par kg de CO₂ d'essence, 18 g par km font 0,11 kg par kg évité. Le haut de la fourchette correspond à l'exemple de l'ADEME. Fabriquer une voiture compacte avec une batterie de 60 kWh émet environ 8,5 t CO₂e de plus que fabriquer une hybride, et la voiture compense ces émissions après environ 70 000 de ses 240 000 km (ADEME 2026).
+- **Les camions.** O'Connell et al. (2023, tableaux 2 à 5) donnent un tracteur routier de 40 tonnes avec une batterie de 900 kWh, remplacée une fois, sur 1 243 000 km contre 33 litres de gazole aux 100 km. Leur camion de 12 tonnes a une batterie de 300 kWh, sur 856 000 km contre 26 litres de gazole aux 100 km. La médiane est la moyenne des deux camions à 100 kg par kWh. Le bas de la fourchette est le camion de 12 tonnes à 58 kg par kWh, et le haut le tracteur routier à 140.
+
+**Ce que cela laisse de côté.** Les émissions en plus de la fabrication des véhicules sont réparties également sur leur durée de vie : elles sont comptées à mesure que les véhicules roulent, pas quand ils sont fabriqués. Quand le parc se renouvelle vite, ces émissions ont lieu plus tôt que le modèle ne les compte. Le facteur reste le même chaque année. Les batteries fabriquées avec une électricité plus propre, les batteries plus grosses et le recyclage ne sont pas modélisés. Comme le CO₂ propre de l'industrie, ces émissions sont comptées avec le méthane et la pollution de l'air de son combustible.
+
+Les analyses de cycle de vie trouvent tout de même un gain important :
 
 - Pour des voitures moyennes immatriculées en 2021, Bieker (2021) trouve des émissions sur la durée de vie d'une voiture électrique à batterie inférieures de 66 à 69 % à celles d'une voiture à essence en Europe, de 60 à 68 % aux États-Unis, de 37 à 45 % en Chine et de 19 à 34 % en Inde. L'écart dépend du réseau de chaque région.
 - Le *Global EV Outlook 2024* de l'AIE trouve qu'une voiture électrique à batterie vendue en 2023 émet environ moitié moins qu'une voiture à essence comparable sur sa durée de vie.
+- L'ADEME trouve qu'une voiture électrique rechargée en France émet moins de la moitié d'une voiture à essence ou hybride sur sa durée de vie (ADEME 2026).
 
-Le gain du levier des voitures électriques est d'environ 41 % du CO₂ d'échappement sur le réseau mondial actuel. Il laisse de côté la fabrication de la voiture et de sa batterie, et il est d'autant trop grand. La comparaison avec ces chiffres est grossière, car ils comptent aussi la production du carburant et des réseaux régionaux. Un camion électrique porte une batterie plus grosse qu'une voiture, et son gain est surestimé de la même façon.
+Sur le réseau mondial actuel, le levier des voitures électriques économise environ 41 % du CO₂ d'échappement sans compter la fabrication de la voiture, et environ 30 % en la comptant (0,41 − 0,11). La comparaison avec ces études est grossière, car elles comptent aussi la production du carburant et utilisent des réseaux régionaux.
 
-**L'éolien et le solaire** ont aussi des émissions de cycle de vie, dues à la fabrication des éoliennes et des panneaux. Elles sont faibles à côté de l'électricité fossile qu'ils remplacent. Les médianes du GIEC sont de 11 g CO₂e par kWh pour l'éolien terrestre et 48 pour le solaire au sol, contre 490 pour le gaz en cycle combiné et 820 pour le charbon (Schlömer et al. 2014).
+**L'éolien et le solaire.** La fabrication des éoliennes et des panneaux émet bien moins que l'électricité fossile qu'ils remplacent. Sur leur durée de vie, l'éolien terrestre émet 7,8 à 16 g CO₂e par kWh et le solaire photovoltaïque 8,0 à 83, contre 403 à 513 pour le gaz en cycle combiné et 751 à 1 095 pour le charbon (CEE-ONU 2022). Les médianes du GIEC sont de 11 pour l'éolien terrestre et 48 pour le solaire au sol (Schlömer et al. 2014). Le modèle prend 29,5 g par kWh, le milieu des médianes du GIEC. Sa fourchette va du plus bas de la CEE-ONU pour l'éolien à son plus haut pour le solaire.
+
+Un kWh renouvelable remplace un kWh fossile. En 2023, l'électricité au charbon, au gaz et aux autres combustibles fossiles a émis 14 153 Mt de CO₂ pour 17 854 TWh, soit 0,79 kg par kWh (Ember 2024). Pour chaque kg de CO₂ qu'évite le levier de l'électricité renouvelable, la fabrication des équipements ajoute donc 0,037 kg (0,010–0,10) de CO₂ de l'industrie. Le CO₂ évité comprend celui du secteur électrique et celui de l'électricité qu'auraient consommée les véhicules électriques et les centres de données. En comptant ces émissions, l'électricité renouvelable évite environ 3 % de réchauffement en moins d'ici 2050.
+
+**Le stockage et le réseau** ne sont pas comptés. Ajouter quatre heures de batteries à une centrale solaire fait passer ses émissions de cycle de vie de 27 à 31–39 g par kWh, ou de 62 à 71–90 là où le soleil est plus faible (Raugei et Leccisi, dans CEE-ONU 2022). La part de l'électricité qui passe par le stockage dépend du réseau. Les extensions du réseau touchent surtout l'usage des terres (CEE-ONU 2022).
 
 **Sont aussi laissées de côté :** la construction des centres de données et la fabrication de leurs puces (ci-dessus), et la fabrication de nouvelles machines pour le levier de l'énergie propre à la ferme. Ce levier ne réduit que le combustible et l'électricité que les fermes utilisent (voir [Pratiques agricoles](#method-practices)).
+
+## Ce dont les leviers ont besoin
+
+Trois leviers indiquent ce dont ils ont besoin l'année où chacun est complet, en totaux mondiaux. Ces chiffres figurent sur la page de chaque levier sous sa lecture, et dans chaque carte des Objectifs sous *Ce qu'il faut*. Ils ne sont pas convertis en réchauffement.
+
+**Voitures électriques.** Le nombre de voitures électriques est le nombre de km des passagers de la route cette année-là, comme sous *Par personne* plus haut, divisé par 13 500 km par an. Une voiture compacte roule cette distance chaque année en Europe, sur une durée de vie de 18 ans (Bieker 2021, section 3.1). Les bus et les deux-roues comptent comme des voitures : ce nombre est donc un maximum. Une voiture électrique avec une batterie de 75 kWh contient 8,9 kg de lithium et 53,2 kg de cuivre. Une voiture à essence contient 22,3 kg de cuivre (AIE 2021). Le levier indique le lithium du parc et le cuivre en plus de celui que contiennent les voitures à essence. Quand le parc devient électrique plus vite que les voitures à essence n'arrivent en fin de vie, certaines sont retirées plus tôt. Chaque année, c'est le parc divisé par les années que prend le levier, moins le parc divisé par 18. À 100 % en 2035 sous SSP2-4.5, il y a environ 2,1 milliards de voitures électriques, avec 18 Mt de lithium et 64 Mt de cuivre en plus. Chaque année, 120 millions de voitures à essence sont retirées plus tôt.
+
+**Éolien et solaire.** L'électricité renouvelable remplace sa part de l'électricité fossile qui reste cette année-là : le CO₂ du secteur électrique divisé par 0,79 kg par kWh (voir *Ce qu'ajoute la fabrication des équipements*). L'éolien et le solaire se partagent cette électricité comme leur production de 2025 : 2 704 TWh d'éolien et 2 874 TWh de solaire (Ember). Divisée par leur puissance installée moyenne en 2024 et 2025, cette production donne des facteurs de charge de 25,5 % pour l'éolien et 15,4 % pour le solaire. Le solaire au sol occupe 2 000 ha par TWh par an. Les parcs éoliens occupent 12 000 ha, espace entre les éoliennes compris. Sur cette surface, 130 ha se trouvent sous les éoliennes et leurs chemins (Lovering et al. 2022, tableau 1). Les terres entre les éoliennes peuvent encore être cultivées. Un MW d'éolien terrestre contient 2 900 kg de cuivre et un MW de solaire photovoltaïque 2 822 kg (AIE 2021). À 100 % en 2035 sous SSP2-4.5, cela fait environ 17 000 TWh par an. Les centrales solaires occupent 18 Mha et les parcs éoliens 100 Mha, dont 1,1 Mha sous les éoliennes. Leurs installations contiennent 29 Mt de cuivre. L'électricité que consomment les véhicules électriques et les centres de données n'est pas comprise, pas plus que le stockage, le réseau et l'éolien en mer. Le solaire en toiture n'occuperait aucune terre.
+
+**Pompes à chaleur.** Le nombre de pompes à chaleur est la chaleur qu'elles fournissent cette année-là (voir [Bâtiments et industrie](#method-industry)) divisée par 17 000 kWh par an. C'est une pompe à chaleur de 8,5 kW qui fonctionne 2 000 heures à pleine puissance (Sevindik et al. 2021). À 100 % en 2035 sous SSP2-4.5, il y en a environ 560 millions.
+
+Leur coût, les emplois qu'ils créent ou suppriment et les effets rebond, comme rouler davantage quand cela coûte moins cher, ne sont pas estimés. Les facteurs sont dans `sectors.json` (`needs`) et `industry.json` (`heatPumpHeatKwhPerYear`). `app/src/controls/needs.ts` calcule les totaux.
 
 ## Données et code
 
@@ -434,7 +460,7 @@ Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://
 - Le transport maritime, international et intérieur, suit le transport maritime international du scénario.
 - L'électricité ne comprend que la production. La chaleur des centrales est laissée de côté. Son CO₂ et l'intensité du réseau s'arrêtent à zéro là où la bioénergie avec captage du carbone du scénario les rendrait négatifs.
 - Les modèles de scénarios sont ceux que CMIP6 a utilisés pour chaque trajectoire : IMAGE pour SSP1-2.6, MESSAGE-GLOBIOM pour SSP2-4.5, AIM/CGE pour SSP3-7.0. L'électricité suit donc le même récit que les émissions sur lesquelles tourne FaIR.
-- Un véhicule électrique demande 1,23 (voiture) ou 1,27 (camion) kWh par kg de CO₂ d'échappement évité, chaque année. Les véhicules ne deviennent pas plus efficaces avec le temps, et leur fabrication n'est pas comptée.
+- Un véhicule électrique demande 1,23 (voiture) ou 1,27 (camion) kWh par kg de CO₂ d'échappement évité, chaque année. Les véhicules ne deviennent pas plus efficaces avec le temps. Leur fabrication ajoute 0,11 (voiture) ou 0,13 (camion) kg de CO₂ par kg évité, chaque année.
 - Le forçage de l'aviation hors CO₂ est proportionnel à son CO₂ de la même année, au rapport de 2018. Le carburant propre ne le change pas.
 - Les centres de données ajoutent leur électricité au-delà des 415 TWh de 2024, en suivant les cas de l'AIE jusqu'en 2035, puis constante. Leur construction n'est pas comptée.
 - La réponse au forçage est celle de FaIR à un forçage solaire (efficacité 1) sur SSP2-4.5 en 2035, utilisée pour chaque année et chaque scénario.
@@ -452,12 +478,20 @@ Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://
 - AIE (2023–2024). Tracking Clean Energy Progress : voitures et utilitaires, camions et bus, aviation, transport maritime international, [iea.org/energy-system/transport](https://www.iea.org/energy-system/transport) ; et Global EV Outlook. Licence : CC BY 4.0.
 - Ritchie, H. (2020). Cars, planes, trains: where do CO₂ emissions from transport come from? Our World in Data, graphique du CO₂ mondial des transports en 2018 d'après les données de l'AIE (route, passagers 45,1 % ; route, marchandises 29,4 %), [ourworldindata.org/co2-emissions-from-transport](https://ourworldindata.org/co2-emissions-from-transport). Licence : CC BY 4.0.
 - OMI (2020). Fourth IMO Greenhouse Gas Study : transport maritime international 740 Mt de CO₂ en 2018 (sur la base des trajets), ensemble du transport maritime 1 056 Mt, intérieur et pêche compris.
+- AIE (2021). The Role of Critical Minerals in Clean Energy Transitions : données des graphiques *Minerals used in electric cars compared to conventional cars* et *Minerals used in clean energy technologies compared to other power generation sources*, [iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions). Licence : CC BY 4.0.
+- Ember. Yearly electricity data, production et puissance installée mondiales de l'éolien et du solaire en 2024 et 2025, [ember-energy.org](https://ember-energy.org/data/yearly-electricity-data/). Licence : CC BY 4.0.
+- Lovering, J., Swain, M., Blomqvist, L. et Hernandez, R. R. (2022). Land-use intensity of electricity production and tomorrow's energy landscape. PLOS ONE 17, e0270155, tableau 1, [doi:10.1371/journal.pone.0270155](https://doi.org/10.1371/journal.pone.0270155). Licence : CC BY 4.0.
+- Sevindik, S., Spataru, C., Domenech Aparisi, T. et Bleischwitz, R. (2021). A comparative environmental assessment of heat pumps and gas boilers towards a circular economy in the UK. Energies 14, 3027, section 2.2.1, [doi:10.3390/en14113027](https://doi.org/10.3390/en14113027). Licence : CC BY 4.0.
 - AIE (2025). Energy and AI, [iea.org/reports/energy-and-ai](https://www.iea.org/reports/energy-and-ai). Licence : CC BY 4.0.
 - Lee, D. S. et al. (2021). The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018. Atmospheric Environment 244, 117834, [doi:10.1016/j.atmosenv.2020.117834](https://doi.org/10.1016/j.atmosenv.2020.117834). Licence : CC BY 4.0.
 - ICCT (2023). A total cost of ownership comparison of truck decarbonization pathways in Europe, pour la consommation d'énergie des camions électriques à batterie et diesel.
 - Le Corguillé, J., Hacker, F., Dolinga, T. (2025). Real-world data analysis of battery electric trucks operating in Germany. Oeko-Institut, EVS38 : 1,06 kWh/km pour le tracteur eActros 600 et 1,15 pour un Scania de 38 t, [oeko.de](https://www.oeko.de/fileadmin/oekodoc/Real-world-data-analysis-of-battery-electric-trucks-operating-in-Germany.pdf).
-- Bieker, G. (2021). A global comparison of the life-cycle greenhouse gas emissions of combustion engine and electric passenger cars. ICCT white paper ; consommation réelle d'électricité des voitures à batterie immatriculées en 2019, pertes de recharge comprises, dans les tableaux A.2 (Europe), A.4 (États-Unis), A.6 (Chine) et A.8 (Inde), [theicct.org](https://theicct.org/publication/a-global-comparison-of-the-life-cycle-greenhouse-gas-emissions-of-combustion-engine-and-electric-passenger-cars/).
+- Bieker, G. (2021). A global comparison of the life-cycle greenhouse gas emissions of combustion engine and electric passenger cars. ICCT white paper ; consommation réelle d'électricité des voitures à batterie immatriculées en 2019, pertes de recharge comprises, dans les tableaux A.2 (Europe), A.4 (États-Unis), A.6 (Chine) et A.8 (Inde) ; taille des batteries et leurs émissions au tableau 2.4, émissions de la caisse et masse des voitures au tableau A.1, kilométrage sur la durée de vie en annexe, [theicct.org](https://theicct.org/publication/a-global-comparison-of-the-life-cycle-greenhouse-gas-emissions-of-combustion-engine-and-electric-passenger-cars/).
+- O'Connell, A., Pavlenko, N., Bieker, G., Searle, S. (2023). A comparison of the life-cycle greenhouse gas emissions of European heavy-duty vehicles and fuels. ICCT white paper ; consommation, taille des batteries, émissions de fabrication et kilométrage sur la durée de vie aux tableaux 2 à 5, [theicct.org](https://theicct.org/publication/lca-ghg-emissions-hdv-fuels-europe-feb23).
+- ADEME (2026). Les avis de l'ADEME : la voiture électrique et sa recharge, octobre 2026 ; fabrication d'une voiture électrique et de sa batterie, et empreinte carbone d'une voiture compacte au fil des km, pages 5 à 7, [librairie.ademe.fr](https://librairie.ademe.fr/mobilite-et-transports/9581-11491-avis-de-l-ademe-sur-la-voiture-electrique-et-sa-recharge.html).
+- Mir, C., El Jebbari, H. (2026). Empreinte carbone des batteries de véhicules électriques. ADEME, juin 2026 ; une batterie de 50 kWh fabriquée en Chine, section 4.1, [librairie.ademe.fr](https://librairie.ademe.fr/mobilite-et-transports/9583-11489-empreinte-carbone-des-batteries-de-vehicules-electriques.html).
 - AIE (2024). Global EV Outlook 2024, [iea.org/reports/global-ev-outlook-2024](https://www.iea.org/reports/global-ev-outlook-2024). Licence : CC BY 4.0.
+- CEE-ONU (2022). Carbon neutrality in the UNECE region: integrated life-cycle assessment of electricity sources. Commission économique des Nations unies pour l'Europe, Genève ; émissions de cycle de vie par technologie dans le résumé, stockage et réseau à la section 3.4.3, [unece.org](https://unece.org).
 - Schlömer, S. et al. (2014). Annex III: Technology-specific cost and performance parameters. In Climate Change 2014: Mitigation of Climate Change, contribution of Working Group III to the IPCC's Fifth Assessment Report, Cambridge University Press, table A.III.2.
 - Ministère britannique de la Sécurité énergétique et de la Neutralité carbone (DESNZ) (2023). Greenhouse gas reporting: conversion factors 2023, CO₂ par litre d'essence 100 % minérale (2,331 kg ; 2,345 kg CO₂e) et de diesel (2,626 kg ; 2,659 kg CO₂e). Licence : Open Government Licence v3.
 - Community Emissions Data System (CEDS), version v_2024_07_08, émissions mondiales par secteur et par combustible : [doi:10.5281/zenodo.12803197](https://doi.org/10.5281/zenodo.12803197) ; méthode dans Hoesly et al. (2018), Geoscientific Model Development 11, 369–408, et McDuffie et al. (2020), Earth System Science Data 12, 3413–3442. Licence : CC BY 4.0.

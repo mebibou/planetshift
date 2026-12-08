@@ -11,6 +11,7 @@ import { wasteShare } from '../levers/waste/model';
 import type { Scenario, Where } from '../model/api';
 import { populationIn } from '../model/prepare';
 import { dataValueAt, recordFrom, sum } from '../model/util';
+import { needsReadingsOf, type NeedsReadings } from './needs';
 
 const KG_PER_TONNE = 1e3;
 
@@ -26,6 +27,7 @@ export interface Readings {
   wasteKg: number;
   carKm: Partial<Record<Ssp, Series>>;
   heatKwh: Partial<Record<Ssp, Series>>;
+  needs: NeedsReadings;
 }
 
 const people = (c: Country, year: number): number => {
@@ -117,6 +119,7 @@ export const readingsOf = (data: ModelData): Readings => {
     wasteKg: wasteKgPerPerson(data, countries),
     carKm: carKmOf(data),
     heatKwh: heatKwhOf(data),
+    needs: needsReadingsOf(data),
   };
 };
 

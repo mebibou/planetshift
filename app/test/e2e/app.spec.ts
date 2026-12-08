@@ -1957,6 +1957,31 @@ test('the farming page shows what each lever is worth and opens Explore with the
   await expect(page).toHaveTitle(/^Planetshift · /);
 });
 
+test('the fossil fuels page says what electric cars, wind and solar and heat pumps take', async ({
+  page,
+}) => {
+  await page.goto('/levers/fossil-fuels/');
+  await expect(page.locator('.lever-page[data-complete]')).toBeAttached({ timeout: 60_000 });
+  const needs = (id: string) => page.locator(`.lever-page-group [data-lever="${id}"] [data-need]`);
+  await expect(needs('electricCars').first()).toContainText(/billion electric cars .* of lithium/);
+  await expect(needs('electricCars').nth(1)).toContainText(/petrol cars a year retired/);
+  await expect(needs('renewableElectricity')).toContainText(/TWh a year from wind and solar/);
+  await expect(needs('cleanHeating')).toContainText(/heat pumps in/);
+  await expect(needs('flyLess')).toHaveCount(0);
+});
+
+test('a lever page lists what each lever changes besides its emissions', async ({ page }) => {
+  await page.goto('/levers/fossil-fuels/');
+  await expect(page.locator('.lever-page[data-complete]')).toBeAttached({ timeout: 60_000 });
+  const fold = page.locator('.lever-page-group [data-lever="electricCars"] [data-consequences]');
+  await expect(fold.locator('ul').first()).toBeHidden();
+  await fold.locator('summary').click();
+  await expect(fold.locator('[data-status="counted"]')).toContainText('Counted in the warming');
+  await expect(fold.locator('[data-status="sized"]')).toContainText(/lithium/);
+  await page.goto('/levers/farming/');
+  await expect(page.locator('[data-group="diet"] [data-consequences]')).toHaveCount(1);
+});
+
 test('a pre-rendered lever page keeps its figures while the app computes them again', async ({
   page,
 }) => {
@@ -2391,6 +2416,23 @@ test('an (i) button at the right of a phone keeps its popover wide and inside th
     expect(box.x + box.width).toBeLessThanOrEqual(width - 15);
     await page.keyboard.press('Escape');
   }
+});
+
+test('a Goals card on the real data says what its levers take', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/?panel=goals');
+  const answer = page.locator('.goal-answer').first();
+  await expect(answer).toBeVisible({ timeout: 120_000 });
+  await answer.locator('[data-action="answer-levers"]').click();
+  const needs = answer.locator('[data-needs]');
+  await expect(needs).toContainText('What it takes', { timeout: 30_000 });
+  await expect(needs.locator('[data-need]').first()).toContainText(/electric cars|TWh|heat pumps/);
+  const consequences = answer.locator('[data-consequences]');
+  await consequences.locator('summary').click();
+  await expect(consequences.locator('[data-status="counted"] li').first()).toContainText(/: /);
+  await expect(consequences).toContainText(
+    'Costs, jobs and most rebound effects are not estimated.',
+  );
 });
 
 test('a goal met without any lever shows one card that says it is on track', async ({ page }) => {
