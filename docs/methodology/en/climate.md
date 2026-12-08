@@ -334,7 +334,7 @@ On FaIR's CO₂, this gives a pH of 8.08 in 2000, against Jiang et al.'s 8.07 ±
 
 The chart's observed line is the Copernicus Marine Service's global mean surface pH. It is a yearly reconstruction from observations by LSCE, from 1985 (8.108) to 2025 (8.040), with a standard uncertainty of about 0.015. The model is slightly below it, within that uncertainty: it gives 8.082 against 8.087 in 2000, and 8.034 against 8.042 in 2024. The observed line is shown as published, not shifted to match the model.
 
-In SSP2-4.5, every lever in full raises the 2100 pH from 7.94 to 8.06, near where it was in 2024 (8.03). Electric cars alone raise it by 0.012, and renewable electricity by 0.034. The full diet shift raises it by 0.011, through the forest that is no longer cleared and the warming it avoids. The pH's range comes from the CO₂'s range across the members: each end of the pH's range comes from the opposite end of the CO₂'s range.
+In SSP2-4.5, every lever in full raises the 2100 pH from 7.94 to 8.06, near where it was in 2024 (8.03). Electric cars alone raise it by 0.011, and renewable electricity by 0.033. The full diet shift raises it by 0.011, through the forest that is no longer cleared and the warming it avoids. The pH's range comes from the CO₂'s range across the members: each end of the pH's range comes from the opposite end of the CO₂'s range.
 
 ## Net zero
 
@@ -366,8 +366,8 @@ Each departure is a named switch in `planetshift.config.json`, the file a fork o
 With every switch at its plain-FaIR value, on SSP2-4.5:
 
 - less flying in full avoids 0.006 °C in 2050 and 0.043 °C in 2100, instead of 0.055 and 0.124, because most of its effect comes from contrails, which FaIR does not include;
-- electric cars avoid 0.023 and 0.086 °C instead of 0.038 and 0.100, and in SSP3-7.0 add 0.034 °C by 2100 instead of avoiding 0.018;
-- the six energy levers together avoid 0.154 and 0.538 °C instead of 0.246 and 0.666.
+- electric cars avoid 0.021 and 0.076 °C instead of 0.035 and 0.089, and in SSP3-7.0 add 0.040 °C by 2100 instead of avoiding 0.010;
+- the six energy levers together avoid 0.148 and 0.509 °C instead of 0.237 and 0.634.
 
 Without the shipping rule, the baseline is 0.037 °C cooler in 2024 and 0.069 °C cooler in 2100. The farm levers do not move.
 

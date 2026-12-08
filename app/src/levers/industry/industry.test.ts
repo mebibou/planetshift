@@ -77,6 +77,28 @@ describe('industry levers', () => {
     );
   });
 
+  it('making the heat pumps adds industry CO₂ in proportion to the boilers’ CO₂ avoided', () => {
+    const making = { median: 0.024, low: 0.011, high: 0.041 };
+    const a = {
+      efficientBuildings: 0,
+      cleanHeating: 1,
+      cleanIndustry: 0,
+      otherIndustry: 0,
+      renewableElectricity: 0,
+    };
+    const of = (industry: typeof data.industry) =>
+      industryCo2BySource(
+        { industry, sectors: data.sectors, ssp: 'ssp245', band: 'median' },
+        2035,
+        a,
+      );
+    const without = of({ ...data.industry, heatPumpMakingKgPerKgCo2: undefined });
+    const counted = of({ ...data.industry, heatPumpMakingKgPerKgCo2: making });
+    expect(without.industry).toBe(0);
+    expect(counted.industry).toBeCloseTo(-counted.buildings * making.median, 0);
+    expect(counted.buildings).toBe(without.buildings);
+  });
+
   it('clean industry cuts steel’s, cement’s and chemicals’ share of industry, less their electricity', () => {
     const r = withoutMethaneCo2('cleanIndustry');
     const g = grid2035();

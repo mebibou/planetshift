@@ -37,7 +37,12 @@ describe('the answers’ texts', () => {
     expect(headline(false)).toBe(
       'Out of reach with the levers allowed: below 1.50 °C in 2100, at a 66% chance',
     );
-    expect(closest(false)).toBe('The closest it gets: 1.86 °C in 2100.');
+    expect(closest(false)).toBe(
+      'The closest it gets: a 14% chance of staying below it. Median warming: 1.86 °C in 2100.',
+    );
+    expect(plain(closestText(t, 'en-GB', GOAL, { ...answer(false), likelihood: null }))).toBe(
+      'The closest it gets: 1.86 °C in 2100.',
+    );
     expect(headline(true)).toBe('1.50 °C in 2100');
     expect(closest(true)).toBeNull();
   });
@@ -49,7 +54,7 @@ describe('the answers’ texts', () => {
       'Out of reach with the levers allowed: peaking below 1.70 °C, over by 2090, at a 66% chance',
     );
     expect(plain(closestText(t, 'en-GB', peak, missed))).toBe(
-      'The closest it gets: peaks at 1.86 °C in 2095.',
+      'The closest it gets: a 14% chance of staying below it. Median warming: peaks at 1.86 °C in 2095.',
     );
     const rate: Goal = { kind: 'rate', year: 2040, level: 0.1 };
     expect(
@@ -59,9 +64,9 @@ describe('the answers’ texts', () => {
     expect(headlineText(t, 'en-GB', netZero, { ...answer(true), reached: 2068 })).toBe(
       'Net zero CO₂ in 2068',
     );
-    expect(closestText(t, 'en-GB', netZero, { ...answer(false), reached: null })).toBe(
-      'The closest it gets: net CO₂ still above zero in 2100.',
-    );
+    expect(
+      closestText(t, 'en-GB', netZero, { ...answer(false), reached: null, likelihood: null }),
+    ).toBe('The closest it gets: net CO₂ still above zero in 2100.');
   });
 
   it('gives the chance of staying below the goal apart, for the gauge', () => {

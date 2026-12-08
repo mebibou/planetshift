@@ -781,6 +781,7 @@
     "outOfReach": "Out of reach with the levers allowed: {goal}",
     "outOfReachChance": "Out of reach with the levers allowed: {goal}, at a {chance} chance",
     "closest": "The closest it gets: {reached}.",
+    "closestChance": "The closest it gets: a {chance} chance of staying below it. Median warming: {reached}.",
     "effortName": "Effort",
     "effortHint": "Effort adds up each lever's cost per tonne avoided. It rises faster than in a straight line as a lever gets closer to its plausible share. Low is up to a quarter of the effort of every lever at its plausible share. Moderate is up to 60% of that effort, and high up to all of it. Very high is above that, usually because a behaviour change goes past its plausible share.",
     "holdsKept": "{count} kept",
@@ -1078,5 +1079,214 @@
     "foodWaste": "About {kg} kg less food wasted a person a year.",
     "electricCars": "About {km} km a person a year driven electric instead of on petrol, in {year}.",
     "cleanHeating": "About {kwh} kWh of heat a person a year from heat pumps instead of boilers, in {year}."
+  },
+  "needs": {
+    "title": "What it takes",
+    "electricCars": "About {cars} electric cars on the road in {year}, holding {lithium} of lithium and {copper} more copper than petrol cars.",
+    "retired": "About {cars} petrol cars a year retired before the end of their life to get there.",
+    "renewableElectricity": "About {twh} TWh a year from wind and solar in {year}. Solar farms take {solar} of land and wind farms {wind}, of which {footprint} lies under the turbines and their roads. Their plants hold {copper} of copper.",
+    "cleanHeating": "About {pumps} heat pumps in {year}."
+  },
+  "consequences": {
+    "title": "Consequences",
+    "status": {
+      "counted": "Counted in the warming",
+      "sized": "Sized, not in the warming",
+      "named": "Not counted"
+    },
+    "notEstimated": "Costs, jobs and most rebound effects are not estimated.",
+    "shared": {
+      "landFreed": "Growing less food frees cropland and pasture.",
+      "regrowth": "Freed farmland can grow back into forest and take up CO₂, when regrowth is turned on.",
+      "lessClearing": "Less forest is cleared for farming, in the country and abroad.",
+      "cropsReplacing": "Other crops are grown instead, with their own emissions, land and clearing.",
+      "livelihoods": "Farmers' incomes change. Prices and trade are not modelled.",
+      "additiveSafety": "The additive's safety and acceptance vary between countries.",
+      "energyRecovered": "The methane captured can be burnt for energy, which is not counted.",
+      "ammonia": "Ammonia losses can rise and cancel part of the gain.",
+      "yields": "Yields can change, which is not counted.",
+      "waterSaved": "Less irrigation water is used.",
+      "nutrition": "What people eat changes, and so do the nutrients they get from it.",
+      "gridPower": "The electricity it uses comes from each year's grid, so a high-carbon grid cuts the gain.",
+      "airPollution": "Less fuel burnt means less air pollution. The cooling that some of it gave is lost.",
+      "fuelSupply": "Less fuel produced means less methane leaking from oil fields, gas networks and mines.",
+      "making": "Making the equipment adds CO₂ in factories.",
+      "minerals": "The equipment holds lithium and copper.",
+      "land": "It takes land.",
+      "contrails": "Planes' contrails warm the planet in the short term.",
+      "permanence": "The carbon stays stored for a century or more.",
+      "reversal": "The carbon goes back to the air if the practice stops or the soil is ploughed.",
+      "saturation": "The carbon stored stops rising after about 20 years.",
+      "yieldsAndN2o": "Effects on yields and on the soil's nitrous oxide are not counted.",
+      "albedo": "Trees take in more sunlight than open land. This small warming is not counted.",
+      "biodiversity": "Wild species keep or regain their habitat.",
+      "infrastructure": "The plants and networks have to be built, which is not counted.",
+      "ozone": "Less methane means less ozone near the ground, which harms health and crops.",
+      "co2FromMethane": "The methane that no longer escapes never turns into CO₂ in the air."
+    },
+    "levers": {
+      "shift": {
+        "landFreed": "Fewer animals need less pasture and feed, which frees farmland.",
+        "lessClearing": "Less beef and feed means less forest cleared, in the country and abroad.",
+        "cropsReplacing": "More plant foods are grown to keep protein the same, with their own emissions and land.",
+        "nutrition": "Protein stays the same and calories rise a little. Health effects are not checked.",
+        "livelihoods": "Livestock farmers and exporters lose income. Prices and trade are not modelled."
+      },
+      "feedAdditives": {
+        "needsIncentive": "It does not raise yields, so farmers need a subsidy or a price to adopt it.",
+        "effectFades": "The methane cut may fade over time, as some trials found."
+      },
+      "breedingAndFeed": {
+        "herdRebound": "If herds keep their size and produce more, total emissions do not fall.",
+        "moreFeedCrops": "More grain in the feed means more crops grown, with their own emissions.",
+        "animalWelfare": "Breeding for faster growth or more milk can harm the animals' welfare."
+      },
+      "manureManagement": {
+        "digesterLeaks": "Digesters leak some methane, which reduces the cut.",
+        "ammonia": "Covers cut ammonia, but spreading the digestate can lose more.",
+        "energyRecovered": "Digesters turn the methane into energy for the farm, which is not counted."
+      },
+      "riceWater": {
+        "n2oRise": "Drying the paddies raises nitrous oxide, which offsets part of the methane cut.",
+        "yields": "Drying the fields too far lowers rice yields.",
+        "waterSaved": "It uses less irrigation water than keeping the fields flooded."
+      },
+      "nitrogenEfficiency": {
+        "fertiliserMaking": "Less fertiliser bought means less CO₂ from making it.",
+        "ammonia": "Inhibitors can raise ammonia losses, cancelling part of their benefit.",
+        "additiveSafety": "Inhibitor residues found in New Zealand milk halted their use there.",
+        "waterQuality": "Less nitrogen lost means cleaner rivers and groundwater."
+      },
+      "farmEnergy": {
+        "gridPower": "Switching to electricity adds the grid's CO₂, which can exceed the saving.",
+        "heavyMachinery": "Heavy machinery is hard to electrify. Some of it would need biofuels instead.",
+        "airPollution": "Burning less diesel on farms cuts local air pollution, which is not counted."
+      },
+      "rice": {
+        "cropsReplacing": "Other cereals are grown instead, with their own emissions, land and clearing.",
+        "waterSaved": "Other cereals often need less irrigation water.",
+        "nutrition": "Millet, sorghum or maize can bring more iron and zinc than rice.",
+        "culture": "Rice is central to many cuisines. Tastes and prices are not modelled."
+      },
+      "palmOil": {
+        "lessClearing": "Less forest is cleared and less peat drained in Indonesia and Malaysia.",
+        "cropsReplacing": "Other oils yield less per hectare, so they take more land.",
+        "nonFood": "Palm oil in biodiesel, soaps and cosmetics is not replaced.",
+        "livelihoods": "Smallholders and workers who grow oil palm lose income."
+      },
+      "foodWaste": {
+        "rebound": "Money saved is spent on other things, which could offset 53–71% of the cut."
+      },
+      "supplyLosses": {
+        "landFreed": "Less food lost before it reaches the shops means less to grow, which frees farmland.",
+        "coldChain": "Cold storage and processing need energy and equipment, which are not counted.",
+        "livelihoods": "Farmers sell more of what they harvest."
+      },
+      "landfills": {
+        "legacyWaste": "Waste already buried keeps giving off methane for decades.",
+        "airQuality": "Less smell, fire and smoke near dumps."
+      },
+      "wastewater": {
+        "nitrousOxide": "Treating sewage with air cuts methane but can raise nitrous oxide. The model leaves nitrous oxide unchanged.",
+        "health": "Better sanitation and cleaner rivers improve health."
+      },
+      "deforestation": {
+        "forestSaved": "About 4.2 million ha of forest a year are no longer cleared for food.",
+        "albedo": "Forest takes in more sunlight than cleared land, a small effect left out.",
+        "livelihoods": "Smallholders who clear land to farm need other incomes.",
+        "leakage": "Clearing may move to other places."
+      },
+      "peatRewetting": {
+        "methane": "Wet peat gives off methane, which delays the gain.",
+        "lessFarming": "Farming stops on rewetted land or turns to crops that grow in wet soil.",
+        "biodiversity": "Wetland species can come back."
+      },
+      "coverCrops": {
+        "soilHealth": "Less erosion and healthier soil between harvests."
+      },
+      "agroforestry": {
+        "reversal": "Felling, fire or drought puts the stored carbon back in the air.",
+        "yields": "Trees shade the crops, which can change yields."
+      },
+      "biochar": {
+        "permanence": "About 80% of the char's carbon is still in the soil after a century.",
+        "feedstock": "Spare crop residues limit how much land it can cover.",
+        "making": "Making the char uses energy, which is not counted."
+      },
+      "enhancedWeathering": {
+        "permanence": "The carbon reaches the ocean and stays there for millennia.",
+        "mining": "Grinding and hauling the rock can offset up to 30% of the CO₂ it takes up.",
+        "rockSupply": "Supplying over 3 billion t of crushed rock a year limits it to a tenth of cropland.",
+        "unproven": "It has only been tested in small field trials.",
+        "yields": "The rock can improve soils and yields, which is not counted."
+      },
+      "electricCars": {
+        "making": "Making the cars and their batteries adds CO₂ in factories.",
+        "minerals": "The electric fleet holds lithium and more copper than petrol cars.",
+        "carsRetired": "Switching fast retires some petrol cars before the end of their life."
+      },
+      "electricTrucks": {
+        "making": "Making the trucks and their large batteries adds CO₂ in factories."
+      },
+      "flyLess": {
+        "contrails": "Fewer flights also mean fewer contrails, which cuts warming at once."
+      },
+      "cleanAviationFuel": {
+        "contrails": "Planes keep flying, so their contrails keep warming.",
+        "cleanerContrails": "Cleaner fuel may make weaker contrails, which is not counted."
+      },
+      "cleanShipping": {
+        "airPollution": "Ships stop emitting sulphur and soot, so some cooling is lost.",
+        "noxKept": "Engines burning ammonia or methanol still emit nitrogen oxides.",
+        "ammoniaSlip": "Ships burning ammonia may release some ammonia and nitrous oxide."
+      },
+      "renewableElectricity": {
+        "cleanerGrid": "A cleaner grid makes electric cars, heat pumps and electric factories save more.",
+        "airPollution": "Closing coal plants removes their sulphur, so some cooling is lost.",
+        "making": "Making wind turbines and solar panels adds a little CO₂ in factories.",
+        "land": "Solar farms and wind farms take land.",
+        "minerals": "Wind turbines and solar plants hold a lot of copper.",
+        "storageGrid": "Storage and new power lines are needed, but are not counted."
+      },
+      "efficientBuildings": {
+        "fewerHeatPumps": "With less heat needed, heat pumps draw less power."
+      },
+      "cleanHeating": {
+        "making": "Making heat pumps, and the refrigerant they leak, adds some CO₂e.",
+        "heatPumps": "Hundreds of millions of heat pumps have to be installed."
+      },
+      "cleanIndustry": {
+        "gridPower": "Making hydrogen takes so much power that, on a coal grid, the gain shrinks.",
+        "making": "Building electrolysers, electric furnaces and capture plants is not counted.",
+        "hydrogenLeak": "Hydrogen leaking from clean steelworks also warms the planet."
+      },
+      "otherIndustry": {
+        "gridPower": "Electric heat in factories on today's grid can emit more than the fuel it replaces.",
+        "land": "The land to grow its bioenergy is not counted.",
+        "making": "Making its heat pumps and new machines is not counted."
+      },
+      "acidN2o": {
+        "destructionFuel": "Burning off the waste gas uses some fuel, which is not counted."
+      },
+      "directAirCapture": {
+        "gridPower": "The plants use a lot of electricity, from each year's grid.",
+        "making": "Building the plants and their filters adds CO₂.",
+        "powerSupply": "At 100%, the plants need about 3,400 TWh more electricity a year in 2100.",
+        "storage": "The CO₂ must stay underground for good. Leaks are not counted."
+      },
+      "oilGasMethane": {
+        "flaring": "Ending routine flaring also cuts soot and the CO₂ of the gas burnt, which is not counted."
+      },
+      "coalMineMethane": {
+        "energyRecovered": "The methane drained can be burnt for heat or power, which is not counted.",
+        "mineSafety": "Draining the methane makes mine explosions less likely."
+      },
+      "hfcPhaseDown": {
+        "refrigerants": "Fridges and air conditioners switch to ammonia, CO₂, hydrocarbons or HFOs.",
+        "flammable": "Some new gases burn or are toxic and need safer equipment.",
+        "coolingPower": "New cooling equipment can use less electricity.",
+        "endOfLife": "Gases in old devices have to be collected and destroyed."
+      }
+    }
   }
 }

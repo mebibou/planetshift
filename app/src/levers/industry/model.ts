@@ -4,7 +4,7 @@ import type { Band } from '../../model/climate';
 import { dataValueAt, recordFrom, sum } from '../../model/util';
 import { coChange, NO_CO_CHANGE, type CoYear } from '../energy/coemissions';
 import type { CoEmissions, Sectors } from '../energy/data';
-import { gridAt, hasSectors, sectorCo2 } from '../energy/model';
+import { gridAt, hasSectors, makingOf, sectorCo2 } from '../energy/model';
 import { NO_LEAKS, withLeaks, type LeaksOf } from '../fossilMethane/model';
 import efficiency from './efficiency.json';
 import { INDUSTRY_PARTS, type BuildingsEfficiency, type Industry } from './data';
@@ -70,7 +70,7 @@ export type IndustrySource = 'buildings' | 'industry' | 'electricity';
  * efficiency cuts buildings' fuel and their share of the grid's CO₂, heat pumps replace the
  * boilers it leaves, and clean steel, cement and chemicals and the cleaner rest of industry save
  * their parts of industry's; heat pumps and the industry levers draw electricity on the grid left
- * after renewable electricity.
+ * after renewable electricity. Making the heat pumps is industry's, as a share of the CO₂ they avoid.
  */
 export const industryCo2BySource = (
   ctx: YearContext,
@@ -91,7 +91,9 @@ export const industryCo2BySource = (
   const other = cutBy(restParts(industry), band);
   return {
     buildings: -saved * buildings - heated,
-    industry: -(made * clean.share + rest * other.share),
+    industry:
+      heated * makingOf(industry.heatPumpMakingKgPerKgCo2, band) -
+      (made * clean.share + rest * other.share),
     electricity:
       (heated * towards(industry.heatPumpKwhPerKgCo2, band, false) +
         made * clean.kwh +

@@ -334,7 +334,7 @@ Sur le CO₂ de FaIR, cela donne un pH de 8,08 en 2000, contre 8,07 ± 0,02 chez
 
 La courbe observée du graphique est le pH moyen mondial en surface du service Copernicus Marine. C'est une reconstruction annuelle à partir des observations par le LSCE, de 1985 (8,108) à 2025 (8,040), avec une incertitude type d'environ 0,015. Le modèle est un peu en dessous, dans cette incertitude : il donne 8,082 contre 8,087 en 2000, et 8,034 contre 8,042 en 2024. La courbe observée est montrée telle que publiée, sans être décalée sur le modèle.
 
-Dans SSP2-4.5, tous les leviers en entier font passer le pH de 2100 de 7,94 à 8,06, près de celui de 2024 (8,03). Les voitures électriques seules le relèvent de 0,012, et l'électricité renouvelable de 0,034. Le changement d'alimentation complet le relève de 0,011, par la forêt qui n'est plus défrichée et le réchauffement qu'il évite. La fourchette du pH vient de celle du CO₂ sur les membres : chaque borne de la fourchette du pH vient de la borne opposée de celle du CO₂.
+Dans SSP2-4.5, tous les leviers en entier font passer le pH de 2100 de 7,94 à 8,06, près de celui de 2024 (8,03). Les voitures électriques seules le relèvent de 0,011, et l'électricité renouvelable de 0,033. Le changement d'alimentation complet le relève de 0,011, par la forêt qui n'est plus défrichée et le réchauffement qu'il évite. La fourchette du pH vient de celle du CO₂ sur les membres : chaque borne de la fourchette du pH vient de la borne opposée de celle du CO₂.
 
 ## Zéro net
 
@@ -366,8 +366,8 @@ Chaque écart est un interrupteur nommé de `planetshift.config.json`, le fichie
 Avec chaque interrupteur sur FaIR tel quel, sur SSP2-4.5 :
 
 - moins d'avion à fond évite 0,006 °C en 2050 et 0,043 °C en 2100, au lieu de 0,055 et 0,124, car l'essentiel de son effet vient des traînées, que FaIR ne compte pas ;
-- les voitures électriques évitent 0,023 et 0,086 °C au lieu de 0,038 et 0,100, et dans SSP3-7.0 ajoutent 0,034 °C d'ici 2100 au lieu d'en éviter 0,018 ;
-- les six leviers d'énergie ensemble évitent 0,154 et 0,538 °C au lieu de 0,246 et 0,666.
+- les voitures électriques évitent 0,021 et 0,076 °C au lieu de 0,035 et 0,089, et dans SSP3-7.0 ajoutent 0,040 °C d'ici 2100 au lieu d'en éviter 0,010 ;
+- les six leviers d'énergie ensemble évitent 0,148 et 0,509 °C au lieu de 0,237 et 0,634.
 
 Sans la règle sur le transport maritime, la référence est plus fraîche de 0,037 °C en 2024 et de 0,069 °C en 2100. Les leviers agricoles ne bougent pas.
 

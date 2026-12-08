@@ -69,7 +69,19 @@ Sur le réseau mondial actuel, qui émet 0,48 kg de CO₂ par kWh, une pompe à 
 
 Le CO₂ qu'économise le chauffage propre est le CO₂ des bâtiments × (1 − `heatPumpKwhPerKgCo2` × l'intensité du réseau).
 
-**Par personne.** Sous le curseur, le chauffage propre indique les kWh de chaleur qu'une personne reçoit de pompes à chaleur plutôt que de chaudières chaque année, l'année où le levier est complet. C'est sa part × (1 − la part des bâtiments efficaces × 42 %) × le CO₂ direct des bâtiments dans le SSP cette année-là × 4,46 kWh de chaleur par kg (une chaudière au gaz à 90 % : 0,90 / 0,202), divisé par la population mondiale. À 100 % en 2050 dans SSP2-4.5, c'est environ 1 100 kWh par personne et par an. C'est une moyenne mondiale sur tout le monde. Le CO₂ des bâtiments comprend la cuisson. Pour compter les pompes à chaleur, le modèle a besoin du nombre de logements et de leurs besoins de chaleur, qu'il n'a pas encore.
+### La fabrication des pompes à chaleur
+
+Fabriquer une pompe à chaleur émet plus que fabriquer une chaudière, et son fluide frigorigène fuit. Mitsubishi Electric donne ces émissions pour ses pompes à chaleur air-eau selon la méthode CIBSE TM65. Ses chiffres supposent une durée de vie de 15 ans, avec 2 % du fluide qui fuit chaque année. Elles sont de 1 362 kg CO₂e pour une pompe à chaleur de 8,5 kW au R32, 1 294 kg pour une de 5 kW au R32 et 808 kg pour une de 8 kW au propane (R290). Une pompe à chaleur fonctionne 2 000 heures à pleine puissance par an (Sevindik et al. 2021). Sur ses 15 ans de vie, elle fournit donc sa puissance × 2 000 × 15 kWh de chaleur.
+
+`heatPumpMakingKgPerKgCo2` divise ces émissions par le CO₂ qu'une chaudière aurait émis pour fournir la même chaleur :
+
+- Médiane : 0,024 kg par kg évité, pour la pompe à chaleur de 8,5 kW au R32 face à une chaudière au gaz à 90 %.
+- Bas de la fourchette : 0,011, pour la pompe à chaleur de 8 kW au propane face à une chaudière au fioul à 85 %.
+- Haut de la fourchette : 0,041, pour la pompe à chaleur de 5 kW au R32 face à une chaudière au gaz à condensation à 95 %.
+
+Le modèle compte ces émissions comme du CO₂ de l'industrie et les répartit également sur la durée de vie des pompes à chaleur, comme pour les véhicules électriques (voir [Énergie et transport](#method-sectors)). Ces émissions comptées, le chauffage propre évite quelques pour cent de réchauffement de moins. Les émissions de la fabrication de la chaudière qui n'est plus achetée ne sont pas retranchées. Le fluide frigorigène est compté en CO₂e, bien que le R32 reste bien moins longtemps dans l'air que le CO₂. Les pompes à chaleur des *Autres industries* ne sont pas comptées.
+
+**Par personne.** Sous le curseur, le chauffage propre indique les kWh de chaleur qu'une personne reçoit de pompes à chaleur plutôt que de chaudières chaque année, l'année où le levier est complet. C'est sa part × (1 − la part des bâtiments efficaces × 42 %) × le CO₂ direct des bâtiments dans le SSP cette année-là × 4,46 kWh de chaleur par kg (une chaudière au gaz à 90 % : 0,90 / 0,202), divisé par la population mondiale. À 100 % en 2050 dans SSP2-4.5, c'est environ 1 100 kWh par personne et par an. C'est une moyenne mondiale sur tout le monde. Le CO₂ des bâtiments comprend la cuisson. La page du levier compte les pompes à chaleur qui fournissent cette chaleur, à 17 000 kWh chacune par an (voir *Ce dont les leviers ont besoin* dans [Énergie et transport](#method-sectors)).
 
 ## Industrie propre
 
@@ -112,7 +124,7 @@ La médiane, 1,9 kWh/kg, pondère les deux voies à deux contre un, comme les 56
 
 Pour l'acier, le ciment et la chimie, `cut` est la part du CO₂ direct de chacun qui disparaît à adoption complète, et `kwhPerKgCo2` l'électricité consommée par kilogramme évité. Le CO₂ qu'économise l'industrie propre est le CO₂ de l'industrie × la somme, sur l'acier, le ciment et la chimie, de part × réduction × (1 − kWh par kg × l'intensité du réseau).
 
-Aucun levier de cette page ne compte le CO₂ de la fabrication des pompes à chaleur, des électrolyseurs, des chaudières électriques ou des installations de captage.
+Aucun levier de cette page ne compte le CO₂ de la fabrication des électrolyseurs, des chaudières électriques ou des installations de captage. Seul le chauffage propre compte le CO₂ de la fabrication de ses pompes à chaleur (voir *La fabrication des pompes à chaleur*).
 
 ## Autres industries
 
@@ -213,17 +225,17 @@ Le tableau donne le réchauffement évité en °C : la médiane, puis la fourche
 
 | Leviers | 2050 | 2100 |
 | --- | --- | --- |
-| Chauffage propre | 0,013 (0,001–0,035) ; CO₂ seul 0,008 | 0,060 (0,037–0,109) ; CO₂ seul 0,044 |
+| Chauffage propre | 0,012 (0,001–0,035) ; CO₂ seul 0,007 | 0,059 (0,036–0,109) ; CO₂ seul 0,042 |
 | Industrie propre | 0,016 (−0,005 à 0,070) ; CO₂ seul 0,028 | 0,105 (0,052–0,225) ; CO₂ seul 0,104 |
-| Électricité renouvelable seule | 0,096 (0,060–0,187) ; CO₂ seul 0,093 | 0,286 (0,180–0,464) ; CO₂ seul 0,236 |
-| Chauffage propre avec électricité renouvelable | 0,115 (0,070–0,225) ; CO₂ seul 0,108 | 0,367 (0,235–0,590) ; CO₂ seul 0,297 |
-| Industrie propre avec électricité renouvelable | 0,124 (0,074–0,260) ; CO₂ seul 0,133 | 0,421 (0,265–0,707) ; CO₂ seul 0,366 |
+| Électricité renouvelable seule | 0,093 (0,051–0,187) ; CO₂ seul 0,090 | 0,277 (0,163–0,460) ; CO₂ seul 0,228 |
+| Chauffage propre avec électricité renouvelable | 0,113 (0,062–0,224) ; CO₂ seul 0,104 | 0,356 (0,215–0,585) ; CO₂ seul 0,286 |
+| Industrie propre avec électricité renouvelable | 0,122 (0,066–0,260) ; CO₂ seul 0,130 | 0,412 (0,247–0,703) ; CO₂ seul 0,357 |
 | Bâtiments efficaces | 0,028 (0,017–0,054) ; CO₂ seul 0,025 | 0,092 (0,060–0,147) ; CO₂ seul 0,074 |
-| Bâtiments efficaces avec chauffage propre | 0,036 (0,020–0,072) ; CO₂ seul 0,030 | 0,128 (0,082–0,211) ; CO₂ seul 0,100 |
-| Bâtiments efficaces avec électricité renouvelable | 0,107 (0,066–0,207) ; CO₂ seul 0,102 | 0,322 (0,205–0,520) ; CO₂ seul 0,264 |
-| Bâtiments efficaces avec chauffage propre et électricité renouvelable | 0,118 (0,073–0,230) ; CO₂ seul 0,111 | 0,370 (0,236–0,594) ; CO₂ seul 0,299 |
+| Bâtiments efficaces avec chauffage propre | 0,036 (0,020–0,072) ; CO₂ seul 0,030 | 0,127 (0,081–0,210) ; CO₂ seul 0,099 |
+| Bâtiments efficaces avec électricité renouvelable | 0,104 (0,058–0,206) ; CO₂ seul 0,098 | 0,313 (0,187–0,516) ; CO₂ seul 0,255 |
+| Bâtiments efficaces avec chauffage propre et électricité renouvelable | 0,116 (0,064–0,229) ; CO₂ seul 0,107 | 0,359 (0,217–0,589) ; CO₂ seul 0,289 |
 | Autres industries | −0,001 (−0,010 à 0,032) ; CO₂ seul 0,005 | 0,035 (0,015–0,092) ; CO₂ seul 0,037 |
-| Autres industries avec électricité renouvelable | 0,110 (0,066–0,224) ; CO₂ seul 0,113 | 0,356 (0,221–0,591) ; CO₂ seul 0,304 |
+| Autres industries avec électricité renouvelable | 0,107 (0,058–0,224) ; CO₂ seul 0,110 | 0,347 (0,203–0,587) ; CO₂ seul 0,295 |
 
 Le chauffage propre gagne aux co-émissions dès le départ. Le gaz qu'il ne brûle plus aurait laissé fuir du méthane, et brûler du gaz émet peu de SO₂.
 
@@ -231,7 +243,7 @@ L'industrie propre perd plus d'un tiers de son effet de 2050 aux co-émissions. 
 
 Les autres industries réchauffent un peu, seules, au début. Électrifier la chaleur des usines sur un réseau qui brûle encore des combustibles fossiles ajoute le CO₂ et le méthane du réseau. Il retire aussi le SO₂ des usines, qui a un effet refroidissant. Sur SSP2-4.5, elles ajoutent 0,001 °C en 2050, alors qu'elles évitent 0,005 °C en ne comptant que le CO₂. En 2100, quand le réseau du scénario n'émet plus de CO₂, elles évitent 0,035 °C. Sur SSP1-2.6, elles évitent 0,001 °C en 2050 et 0,016 °C en 2100. Sur SSP3-7.0, dont le réseau reste au-dessus de 0,5 kg par kWh, elles ajoutent 0,006 °C en 2050 et 0,034 °C en 2100. Avec l'électricité renouvelable, le levier évite du réchauffement dès le départ.
 
-Avec l'électricité renouvelable en entier, le chauffage propre y ajoute 0,019 °C en 2050 et 0,081 °C en 2100. L'industrie propre y ajoute 0,028 et 0,135 °C, et les autres industries 0,014 et 0,070 °C (0,008 et 0,024 sur SSP1-2.6, 0,010 et 0,063 sur SSP3-7.0). Sur un réseau propre, chaque levier économise plus que lorsqu'il agit seul.
+Avec l'électricité renouvelable en entier, le chauffage propre y ajoute 0,019 °C en 2050 et 0,079 °C en 2100. L'industrie propre y ajoute 0,028 et 0,135 °C, et les autres industries 0,014 et 0,070 °C (0,008 et 0,023 sur SSP1-2.6, 0,010 et 0,062 sur SSP3-7.0). Sur un réseau propre, chaque levier économise plus que lorsqu'il agit seul.
 
 Les effets sont petits en 2050, pour deux raisons. Le CO₂ évité s'accumule lentement. Et sur le réseau actuel, l'électricité que consomment les procédés propres annule une grande partie de ce qu'ils économisent.
 
@@ -270,7 +282,7 @@ Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://
 - L'acier, le ciment et la chimie propres réduisent de 90 %, 90 % et 80 % leur CO₂ direct à adoption complète. Ils consomment 1,5, 0,20 et 1,9 kWh d'électricité par kg évité, sur le réseau qui reste après l'électricité renouvelable.
 - L'efficacité réduit de 42 % le combustible des bâtiments et leur électricité à adoption complète, chaque année et dans chaque scénario. Les bâtiments consomment la moitié de l'électricité, donc le CO₂ du réseau baisse de 21 %. L'étape d'efficacité du GIEC comprend peut-être déjà des pompes à chaleur. Le chauffage propre n'agit que sur le combustible qui reste après l'efficacité. Aucune tonne n'est donc comptée deux fois.
 - Le reste de l'industrie sans l'ammoniac représente 32,0 % du CO₂ direct de l'industrie, et la chaleur sous 200 °C 29,7 % de ce reste, chaque année et dans chaque scénario. « Autres industries » confie toute cette chaleur à des pompes à chaleur, qui consomment 1,49 kWh par kg évité. Le levier retire 90 % du reliquat avec le mélange de 2050 de l'AIE pour l'*Other industry*, moins ses pompes à chaleur : 62,0 % d'électricité à 3,92 kWh par kg évité, 2,7 % d'hydrogène électrolytique à 6,64 kWh par kg et 35,3 % de bioénergie et d'autres renouvelables. En moyenne, cela fait 2,61 kWh par kg.
-- La fabrication des équipements n'est pas comptée.
+- La fabrication des pompes à chaleur des bâtiments ajoute 0,024 kg de CO₂e de l'industrie par kg de CO₂ de chaudière évité, fuites de fluide frigorigène comprises. La fabrication des équipements de l'industrie propre et des autres industries n'est pas comptée.
 - Le N₂O des acides nitrique et adipique est celui de CEDS pour 2022. Après 2023, il suit le N₂O des combustibles fossiles et de l'industrie du scénario. À adoption complète, 95,5 % de celui de l'acide adipique et 72,2 % de celui de l'acide nitrique disparaissent, dans tous les pays, années et scénarios. Utiliser moins d'engrais dans les fermes ne réduit pas la quantité d'acide nitrique produite.
 - Ce qui accompagne le combustible des bâtiments et de l'industrie (le CO₂ de sa production, le méthane, le N₂O et la pollution de l'air) suit les rapports de CEDS en 2022 par kg de leur CO₂ fossile, CO₂ de procédé compris pour l'industrie ; les usines chimiques prennent les rapports de l'industrie, que CEDS tire des usines de fer, d'acier, de ciment et de chaux. Ces rapports évoluent avec les facteurs d'émission du scénario. L'électricité consommée ajoute les co-émissions du réseau (voir [Énergie et transport](#method-sectors)).
 
@@ -290,6 +302,8 @@ Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://
 - AIE (2025). Can low-temperature heat in factories be electrified competitively?, commentaire, [iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively](https://www.iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively). Licence : CC BY 4.0.
 - GIEC (2022). Climate Change 2022: Mitigation of Climate Change, groupe de travail III, chapitre 11 : Industry, section 11.4.1.4, [ipcc.ch/report/ar6/wg3/chapter/chapter-11](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-11/).
 - Madeddu, S., Ueckerdt, F., Pehl, M., Peterseim, J., Lord, M., Kumar, K. A., Krüger, C. et Luderer, G. (2020). The CO₂ reduction potential for the European industry via direct electrification of heat supply (power-to-heat). Environmental Research Letters 15, 124004, [doi:10.1088/1748-9326/abbd02](https://doi.org/10.1088/1748-9326/abbd02). Licence : CC BY 4.0.
+- Mitsubishi Electric (2024). Embodied Carbon in the Built Environment: An Overview, p. 33, pompes à chaleur résidentielles, calculs CIBSE TM65 de niveau intermédiaire, [les.mitsubishielectric.co.uk](https://les.mitsubishielectric.co.uk).
+- Sevindik, S., Spataru, C., Domenech Aparisi, T. et Bleischwitz, R. (2021). A comparative environmental assessment of heat pumps and gas boilers towards a circular economy in the UK. Energies 14, 3027, section 2.2.1, [doi:10.3390/en14113027](https://doi.org/10.3390/en14113027). Licence : CC BY 4.0.
 - AIE (2022). The Future of Heat Pumps, [iea.org/reports/the-future-of-heat-pumps](https://www.iea.org/reports/the-future-of-heat-pumps). Licence : CC BY 4.0.
 - AIE (2020). Iron and Steel Technology Roadmap, [iea.org/reports/iron-and-steel-technology-roadmap](https://www.iea.org/reports/iron-and-steel-technology-roadmap) : CO₂ direct par tonne des principales filières (tableau p. 42), scénario de développement durable (p. 54), réduction par fusion avec captage et réduction à l'hydrogène (p. 92–93).
 - GIEC (2006). Lignes directrices pour les inventaires nationaux de gaz à effet de serre, volume 2, chapitre 1, tableau 1.4 : facteurs d'émission de CO₂ par défaut pour la combustion, gaz naturel, gazole et fioul, et autre charbon bitumineux.

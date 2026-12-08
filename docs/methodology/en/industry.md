@@ -69,7 +69,19 @@ On today's world grid, which emits 0.48 kg of CO₂ per kWh, a heat pump saves a
 
 The CO₂ that clean heating saves is the buildings' CO₂ × (1 − `heatPumpKwhPerKgCo2` × the grid's intensity).
 
-**Per person.** Under the slider, clean heating shows the kWh of heat a person gets from heat pumps instead of boilers each year, in the year the lever is complete. That is its share × (1 − efficient buildings' share × 42%) × buildings' direct CO₂ under the SSP in that year × 4.46 kWh of heat per kg (a gas boiler at 90%: 0.90 / 0.202), divided by the world's population. At 100% by 2050 under SSP2-4.5 it is about 1,100 kWh a person a year. It is a world average over everyone. The buildings' CO₂ includes cooking. To count heat pumps, the model needs the number of dwellings and their heat demand, which it does not have yet.
+### Making the heat pumps
+
+Making a heat pump emits more than making a boiler, and its refrigerant leaks. Mitsubishi Electric gives these emissions for its air-to-water heat pumps using the CIBSE TM65 method. Their figures assume a 15-year life, with 2% of the refrigerant leaking each year. They come to 1,362 kg CO₂e for an 8.5 kW heat pump on R32, 1,294 kg for a 5 kW one on R32 and 808 kg for an 8 kW one on propane (R290). A heat pump runs 2,000 full-load hours a year (Sevindik et al. 2021). Over its 15-year life, it delivers its capacity × 2,000 × 15 kWh of heat.
+
+`heatPumpMakingKgPerKgCo2` divides these emissions by the CO₂ a boiler would have emitted to deliver the same heat:
+
+- Median: 0.024 kg per kg avoided, for the 8.5 kW heat pump on R32 against a gas boiler at 90%.
+- Low end: 0.011, for the 8 kW heat pump on propane against an oil boiler at 85%.
+- High end: 0.041, for the 5 kW heat pump on R32 against a condensing gas boiler at 95%.
+
+The model counts these emissions as industry's CO₂ and spreads them evenly over the heat pumps' life, as it does for electric vehicles (see [Energy and transport](#method-sectors)). With these emissions counted, clean heating avoids a few per cent less warming. The emissions of making the boiler that is no longer bought are not subtracted. The refrigerant counts as CO₂e, although R32 stays in the air for a much shorter time than CO₂. The heat pumps of *Other industry* are not counted.
+
+**Per person.** Under the slider, clean heating shows the kWh of heat a person gets from heat pumps instead of boilers each year, in the year the lever is complete. That is its share × (1 − efficient buildings' share × 42%) × buildings' direct CO₂ under the SSP in that year × 4.46 kWh of heat per kg (a gas boiler at 90%: 0.90 / 0.202), divided by the world's population. At 100% by 2050 under SSP2-4.5 it is about 1,100 kWh a person a year. It is a world average over everyone. The buildings' CO₂ includes cooking. The lever's page counts the heat pumps that deliver this heat, at 17,000 kWh each a year (see *What the levers need* in [Energy and transport](#method-sectors)).
 
 ## Clean industry
 
@@ -112,7 +124,7 @@ The median, 1.9 kWh/kg, weighs the two routes two to one, as the IEA's 56% and 2
 
 For steel, cement and chemicals, `cut` is the share of each one's direct CO₂ that goes at full adoption, and `kwhPerKgCo2` is the electricity drawn per kilogram avoided. The CO₂ that clean industry saves is industry's CO₂ × the sum over steel, cement and chemicals of share × cut × (1 − kWh per kg × the grid's intensity).
 
-No lever on this page counts the CO₂ of making the heat pumps, electrolysers, electric boilers or capture plants.
+No lever on this page counts the CO₂ of making the electrolysers, electric boilers or capture plants. Only clean heating counts the CO₂ of making its heat pumps (see *Making the heat pumps*).
 
 ## Other industry
 
@@ -213,17 +225,17 @@ The table gives the warming avoided in °C, as a median with the likely range in
 
 | Levers | 2050 | 2100 |
 | --- | --- | --- |
-| Clean heating | 0.013 (0.001–0.035); CO₂ alone 0.008 | 0.060 (0.037–0.109); CO₂ alone 0.044 |
+| Clean heating | 0.012 (0.001–0.035); CO₂ alone 0.007 | 0.059 (0.036–0.109); CO₂ alone 0.042 |
 | Clean industry | 0.016 (−0.005–0.070); CO₂ alone 0.028 | 0.105 (0.052–0.225); CO₂ alone 0.104 |
-| Renewable electricity alone | 0.096 (0.060–0.187); CO₂ alone 0.093 | 0.286 (0.180–0.464); CO₂ alone 0.236 |
-| Clean heating with renewable electricity | 0.115 (0.070–0.225); CO₂ alone 0.108 | 0.367 (0.235–0.590); CO₂ alone 0.297 |
-| Clean industry with renewable electricity | 0.124 (0.074–0.260); CO₂ alone 0.133 | 0.421 (0.265–0.707); CO₂ alone 0.366 |
+| Renewable electricity alone | 0.093 (0.051–0.187); CO₂ alone 0.090 | 0.277 (0.163–0.460); CO₂ alone 0.228 |
+| Clean heating with renewable electricity | 0.113 (0.062–0.224); CO₂ alone 0.104 | 0.356 (0.215–0.585); CO₂ alone 0.286 |
+| Clean industry with renewable electricity | 0.122 (0.066–0.260); CO₂ alone 0.130 | 0.412 (0.247–0.703); CO₂ alone 0.357 |
 | Efficient buildings | 0.028 (0.017–0.054); CO₂ alone 0.025 | 0.092 (0.060–0.147); CO₂ alone 0.074 |
-| Efficient buildings with clean heating | 0.036 (0.020–0.072); CO₂ alone 0.030 | 0.128 (0.082–0.211); CO₂ alone 0.100 |
-| Efficient buildings with renewable electricity | 0.107 (0.066–0.207); CO₂ alone 0.102 | 0.322 (0.205–0.520); CO₂ alone 0.264 |
-| Efficient buildings with clean heating and renewable electricity | 0.118 (0.073–0.230); CO₂ alone 0.111 | 0.370 (0.236–0.594); CO₂ alone 0.299 |
+| Efficient buildings with clean heating | 0.036 (0.020–0.072); CO₂ alone 0.030 | 0.127 (0.081–0.210); CO₂ alone 0.099 |
+| Efficient buildings with renewable electricity | 0.104 (0.058–0.206); CO₂ alone 0.098 | 0.313 (0.187–0.516); CO₂ alone 0.255 |
+| Efficient buildings with clean heating and renewable electricity | 0.116 (0.064–0.229); CO₂ alone 0.107 | 0.359 (0.217–0.589); CO₂ alone 0.289 |
 | Other industry | −0.001 (−0.010–0.032); CO₂ alone 0.005 | 0.035 (0.015–0.092); CO₂ alone 0.037 |
-| Other industry with renewable electricity | 0.110 (0.066–0.224); CO₂ alone 0.113 | 0.356 (0.221–0.591); CO₂ alone 0.304 |
+| Other industry with renewable electricity | 0.107 (0.058–0.224); CO₂ alone 0.110 | 0.347 (0.203–0.587); CO₂ alone 0.295 |
 
 Clean heating gains from the co-emissions from the start. The gas it no longer burns would have leaked methane, and burning gas emits little SO₂.
 
@@ -231,7 +243,7 @@ Clean industry loses over a third of its 2050 effect to the co-emissions. Their 
 
 Other industry alone warms a little at first. Electrifying factory heat on a grid that still burns fossil fuel adds the grid's CO₂ and methane. It also removes the factories' SO₂, which has a cooling effect. On SSP2-4.5 it adds 0.001 °C in 2050, although it avoids 0.005 °C counting CO₂ alone. By 2100, when the scenario's grid no longer emits CO₂, it avoids 0.035 °C. On SSP1-2.6 it avoids 0.001 °C in 2050 and 0.016 °C in 2100. On SSP3-7.0, whose grid stays above 0.5 kg per kWh, it adds 0.006 °C in 2050 and 0.034 °C in 2100. Renewable electricity reverses this: with it, the lever avoids warming from the start.
 
-With renewable electricity in full, clean heating adds 0.019 °C in 2050 and 0.081 °C in 2100 to it. Clean industry adds 0.028 and 0.135 °C, and other industry 0.014 and 0.070 °C (0.008 and 0.024 on SSP1-2.6, 0.010 and 0.063 on SSP3-7.0). On a clean grid, each lever saves more than it does alone.
+With renewable electricity in full, clean heating adds 0.019 °C in 2050 and 0.079 °C in 2100 to it. Clean industry adds 0.028 and 0.135 °C, and other industry 0.014 and 0.070 °C (0.008 and 0.023 on SSP1-2.6, 0.010 and 0.062 on SSP3-7.0). On a clean grid, each lever saves more than it does alone.
 
 The effects are small in 2050 for two reasons. The CO₂ avoided adds up slowly. On today's grid, the electricity that the clean routes draw also cancels much of what they save.
 
@@ -270,7 +282,7 @@ Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https:/
 - Clean steel, cement and chemicals cut 90%, 90% and 80% of their direct CO₂ at full adoption. They draw 1.5, 0.20 and 1.9 kWh of electricity per kg avoided, on the grid left after renewable electricity.
 - Efficiency cuts 42% of buildings' fuel and of their electricity at full adoption, in every year and scenario. Buildings use half of the electricity, so the grid's CO₂ falls by 21%. The IPCC's efficiency step may already include some heat pumps. Clean heating acts only on the fuel left after efficiency, so no tonne is counted twice.
 - The rest of industry without ammonia is 32.0% of industry's direct CO₂, and 29.7% of the rest is heat below 200 °C, in every year and scenario. Other industry puts all of that heat on heat pumps, which draw 1.49 kWh per kg avoided. It cuts 90% of the remainder with the IEA's 2050 mix for *Other industry*, less its heat pumps: 62.0% electricity at 3.92 kWh per kg avoided, 2.7% electrolytic hydrogen at 6.64 kWh per kg and 35.3% bioenergy and other renewables. On average that is 2.61 kWh per kg.
-- Making the equipment is not counted.
+- Making heat pumps for buildings adds 0.024 kg of industry's CO₂e per kg of boiler CO₂ avoided, including their refrigerant leaks. Making the equipment of clean industry and other industry is not counted.
 - The N₂O of nitric and adipic acid is CEDS's for 2022. After 2023, it follows the scenario's N₂O from fossil fuels and industry. At full adoption, 95.5% of adipic acid's and 72.2% of nitric acid's is removed, in every country, year and scenario. Using less fertiliser on farms does not reduce the nitric acid made.
 - What comes with the fuel of buildings and of industry (the CO₂ of producing it, methane, N₂O and air pollution) uses CEDS's 2022 ratios per kg of their fossil CO₂, process CO₂ included for industry; chemical plants take industry's ratios, which CEDS draws from iron, steel, cement and lime plants. These ratios change with the scenario's emission factors. The electricity drawn adds the grid's co-emissions (see [Energy and transport](#method-sectors)).
 
@@ -290,6 +302,8 @@ Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https:/
 - IEA (2025). Can low-temperature heat in factories be electrified competitively?, commentary, [iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively](https://www.iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively). Licence: CC BY 4.0.
 - IPCC (2022). Climate Change 2022: Mitigation of Climate Change, Working Group III, chapter 11: Industry, section 11.4.1.4, [ipcc.ch/report/ar6/wg3/chapter/chapter-11](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-11/).
 - Madeddu, S., Ueckerdt, F., Pehl, M., Peterseim, J., Lord, M., Kumar, K. A., Krüger, C. and Luderer, G. (2020). The CO₂ reduction potential for the European industry via direct electrification of heat supply (power-to-heat). Environmental Research Letters 15, 124004, [doi:10.1088/1748-9326/abbd02](https://doi.org/10.1088/1748-9326/abbd02). Licence: CC BY 4.0.
+- Mitsubishi Electric (2024). Embodied Carbon in the Built Environment: An Overview, p. 33, residential heat pumps, CIBSE TM65 mid-level calculations, [les.mitsubishielectric.co.uk](https://les.mitsubishielectric.co.uk).
+- Sevindik, S., Spataru, C., Domenech Aparisi, T. and Bleischwitz, R. (2021). A comparative environmental assessment of heat pumps and gas boilers towards a circular economy in the UK. Energies 14, 3027, section 2.2.1, [doi:10.3390/en14113027](https://doi.org/10.3390/en14113027). Licence: CC BY 4.0.
 - IEA (2022). The Future of Heat Pumps, [iea.org/reports/the-future-of-heat-pumps](https://www.iea.org/reports/the-future-of-heat-pumps). Licence: CC BY 4.0.
 - IEA (2020). Iron and Steel Technology Roadmap, [iea.org/reports/iron-and-steel-technology-roadmap](https://www.iea.org/reports/iron-and-steel-technology-roadmap): direct CO₂ intensity of the main routes (table, p. 42), the Sustainable Development Scenario (p. 54), smelting reduction with capture and hydrogen reduction (pp. 92–93).
 - IPCC (2006). Guidelines for National Greenhouse Gas Inventories, volume 2, chapter 1, table 1.4: default CO₂ emission factors for combustion, natural gas, gas/diesel oil and other bituminous coal.

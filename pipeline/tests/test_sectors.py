@@ -98,6 +98,35 @@ def test_a_petrol_car_drives_about_six_km_per_kg_of_co2():
     assert km["low"] < km["median"] < km["high"]
 
 
+def test_making_an_electric_vehicle_spans_icct_to_ademe():
+    lower_medium = sectors.car_making_g_per_km(45.0, 60.0, 1.382, 243_000)
+    assert lower_medium == pytest.approx((2.7 - 0.5 * 1.382) * 1e6 / 243_000)
+    # ADEME's compact: about 8.5 t more to make over 240,000 km, near the cars' high end.
+    assert sectors.CAR_G_PER_KM["high"] == pytest.approx(8.5e6 / 240_000, rel=0.05)
+    cars = sectors.EV_MAKING_KG_PER_KG["passenger"]
+    assert cars["median"] == pytest.approx(0.11, abs=0.005)
+    trucks = sectors.EV_MAKING_KG_PER_KG["freight"]
+    assert trucks["low"] == pytest.approx(2 * 300 * 58 / 856_000 / (0.2597 * 2.63))
+    for kind in (cars, trucks):
+        assert 0 < kind["low"] < kind["median"] < kind["high"] < 0.25
+
+
+def test_making_wind_and_solar_adds_a_few_percent_of_the_fossil_co2_they_avoid():
+    assert sectors.FOSSIL_KG_PER_KWH == pytest.approx(0.79, abs=0.01)
+    making = sectors.RENEWABLE_MAKING_KG_PER_KG
+    assert making["median"] == pytest.approx(29.5e-3 / sectors.FOSSIL_KG_PER_KWH)
+    assert 0 < making["low"] < making["median"] < making["high"] < 0.11
+
+
+def test_wind_and_solar_share_their_generation_and_run_at_ember_capacity_factors():
+    n = sectors.NEEDS
+    assert n["solarShare"] == pytest.approx(0.515, abs=0.001)
+    assert n["capacityFactor"]["wind"] == pytest.approx(0.255, abs=0.001)
+    assert n["capacityFactor"]["solar"] == pytest.approx(0.154, abs=0.001)
+    assert n["carCopperKg"] == pytest.approx(30.9)
+    assert sectors.rounded_tree({"a": {"b": 1 / 3}})["a"]["b"] == pytest.approx(1 / 3, rel=1e-3)
+
+
 def test_grid_intensity_is_co2_over_generation_and_data_centres_follow_it():
     years = np.arange(sectors.BASE_YEAR, 2101)
     rows = [

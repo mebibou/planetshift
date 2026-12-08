@@ -36,6 +36,8 @@ import { Bar } from '../ui/Bar';
 import { CARD } from '../ui/classes';
 import { HorizonSwitch } from '../ui/HorizonSwitch';
 import { AnyReading, GroupReading, ReadingsContext } from '../ui/Readings';
+import { LeverConsequences } from '../ui/Consequences';
+import { LeverNeeds } from '../ui/Needs';
 import { useViewWorth } from '../ui/Worth';
 
 interface Row {
@@ -152,13 +154,23 @@ const FullReading = ({ ctx, id, state }: { ctx: ViewContext; id: string; state: 
   return ANIMALS.includes(id) ? (
     <GroupReading t={ctx.t} locale={ctx.locale} scenario={scenario} group={id as AnimalGroup} />
   ) : (
-    <AnyReading
-      t={ctx.t}
-      locale={ctx.locale}
-      scenario={scenario}
-      ssp={state.options.ssp}
-      id={id === DIET_GROUP ? SHIFT_TIMING : id}
-    />
+    <>
+      <AnyReading
+        t={ctx.t}
+        locale={ctx.locale}
+        scenario={scenario}
+        ssp={state.options.ssp}
+        id={id === DIET_GROUP ? SHIFT_TIMING : id}
+      />
+      <LeverNeeds
+        t={ctx.t}
+        locale={ctx.locale}
+        scenario={scenario}
+        ssp={state.options.ssp}
+        now={ctx.currentYear}
+        id={id}
+      />
+    </>
   );
 };
 
@@ -167,11 +179,14 @@ const LeverRow = ({
   row,
   ranked,
   reading,
+  more,
 }: {
   f: Figures;
   row: Row;
   ranked?: boolean;
   reading?: ReactNode;
+  /** What follows the figure: the lever's consequences. */
+  more?: ReactNode;
 }) => (
   <li
     className={`lever-page-lever grid gap-y-1 py-2.5 ${ranked ? 'items-center gap-x-4 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]' : ''}`}
@@ -190,6 +205,7 @@ const LeverRow = ({
     )}
     {reading}
     <Figure f={f} row={row} />
+    {more}
   </li>
 );
 
@@ -418,6 +434,9 @@ const LeverPage = (props: LeverPageProps) => {
                   <p className="m-0 mb-1 text-[0.8rem] font-bold">{t('leverPages.groupTotal')}</p>
                   <Figure f={f} row={g} />
                 </div>
+                {g.id === DIET_GROUP && (
+                  <LeverConsequences t={t} locale={locale} id={SHIFT_TIMING} />
+                )}
                 <ul className="m-0 mt-2 list-none divide-y divide-rule p-0">
                   {g.rows.map((r) => (
                     <LeverRow
@@ -425,6 +444,7 @@ const LeverPage = (props: LeverPageProps) => {
                       f={f}
                       row={r}
                       reading={<FullReading ctx={ctx} id={r.id} state={state} />}
+                      more={<LeverConsequences t={t} locale={locale} id={r.id} />}
                     />
                   ))}
                 </ul>

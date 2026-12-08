@@ -32,6 +32,12 @@ export interface Sectors {
   evKwhPerKgCo2: { passenger: Range3; freight: Range3 };
   /** km a petrol car drives per kg of tailpipe CO₂; absent from older files. */
   evKmPerKgCo2?: Range3;
+  /** Making an EV beyond the vehicle it replaces, per kg of tailpipe CO₂; absent from older files. */
+  evMakingKgPerKgCo2?: { passenger: Range3; freight: Range3 };
+  /** Making wind turbines and solar panels, per kg of fossil power CO₂ avoided; absent from older files. */
+  renewableMakingKgPerKgCo2?: Range3;
+  /** What electric cars and wind and solar need, shown beside a scenario (sectors.md). */
+  needs?: SectorNeeds;
   dataCentresTwh: { years: number[]; median: number[]; low: number[]; high: number[] };
   aviationNonCo2: Range3;
   forcingResponse: { median: number[]; p05: number[]; p95: number[] };
@@ -130,6 +136,22 @@ export interface CoMethaneSplit {
   coCh4PerKg: Record<Ssp, RangeSeries>;
   coCh4PerKgCo2: Record<Ssp, Record<CoSector, RangeSeries>>;
   noxCh4PerKgCo2: Partial<CoEmissions['noxCh4PerKgCo2']>;
+}
+
+/** The factors that size what electric cars and wind and solar power need; absent from older files. */
+export interface SectorNeeds {
+  carKmPerYear: number;
+  carYears: number;
+  carLithiumKg: number;
+  /** Copper an electric car holds beyond a petrol one's, kg. */
+  carCopperKg: number;
+  fossilKgCo2PerKwh: number;
+  /** Solar's share of the kWh from wind and solar. */
+  solarShare: number;
+  capacityFactor: { wind: number; solar: number };
+  copperKgPerMw: { wind: number; solar: number };
+  /** Land per TWh a year, ha: wind with its spacing, under its turbines and roads, and solar. */
+  haPerTwh: { wind: number; windFootprint: number; solar: number };
 }
 
 export const EMPTY_COEMISSIONS = {} as CoEmissions;

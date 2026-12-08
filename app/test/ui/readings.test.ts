@@ -73,6 +73,7 @@ const R: Readings = {
   wasteKg: 0,
   carKm: { ssp245: { years: [2023, 2100], values: [1000, 3000] } },
   heatKwh: { ssp245: flat(800) },
+  needs: { carKm: {}, fossilKwh: {}, heatKwh: {}, factors: null, heatPumpKwhPerYear: null },
 };
 const t = translator('en');
 

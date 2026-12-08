@@ -37,7 +37,7 @@ The details and figures are in *Air pollution and NOx's methane in detail*, belo
 
 **Energy beyond a few sectors.** The energy levers cover road transport, aviation, shipping, electricity and data centres' extra demand. There are no levers for district heat, rail, or the making of vehicles, batteries, solar panels and chips. The levers change the scenario's methane and aerosols only through the fuel they cut. Electric vehicles do not get more efficient over time. Aviation's non-CO₂ forcing keeps its 2018 ratio to CO₂. The levers are adoption shares, not policies or costs.
 
-**Making the equipment.** The levers count the fuel and electricity used. They do not count the emissions of making vehicles and their batteries, wind turbines and solar panels, data centres and their chips, or farm machinery. For electric cars, this makes the saving too large. Life-cycle studies that count the battery find electric cars' lifetime emissions about half a petrol car's worldwide (IEA 2024). They are 66–69% lower in Europe but 19–34% lower in India (Bieker 2021). Wind and solar power's life-cycle emissions are a few per cent of coal's (Schlömer et al. 2014). See [Energy and transport](#method-sectors).
+**Making the equipment.** The levers count the fuel and electricity used. The emissions of making electric cars and trucks, their batteries, wind turbines, solar panels and heat pumps are counted. They are spread evenly over each one's life. When the fleet changes fast, these emissions happen earlier than the model counts them. The emissions of storage and the grid's extensions, data centres and their chips, clean industry's plants, or farm machinery are not counted. Wind and solar power's life-cycle emissions are a few per cent of coal's (Schlömer et al. 2014). See [Energy and transport](#method-sectors).
 
 **Farming levers.** Practices, waste, deforestation and carbon in farmland are shares adopted, and each effect comes from published studies. Whether a practice can be adopted in a country is a judgement. Soil carbon can be lost again. Wasting less frees money that is spent on something else. The model leaves out this rebound. See [Levers](#method-levers).
 
@@ -102,9 +102,9 @@ Each then follows FaIR's change with the scenario.
 
 | Electric cars and trucks, by 2100 | SSP3-7.0 | SSP2-4.5 |
 | --- | --- | --- |
-| Chemistry models (website default) | 0.018 and 0.011 °C avoided | 0.100 and 0.066 °C avoided |
-| FaIR's one coefficient | 0.035 and 0.025 °C added | 0.089 and 0.059 °C avoided |
-| FaIR's coefficient shared between land and sea by Hoor et al.'s ratio | 0.025 and 0.018 °C added | 0.095 and 0.063 °C avoided |
+| Chemistry models (website default) | 0.010 and 0.005 °C avoided | 0.089 and 0.057 °C avoided |
+| FaIR's one coefficient | 0.041 and 0.029 °C added | 0.079 and 0.050 °C avoided |
+| FaIR's coefficient shared between land and sea by Hoor et al.'s ratio | 0.032 and 0.023 °C added | 0.084 and 0.054 °C avoided |
 
 A fork can keep FaIR's one coefficient (`fair`) or the land and sea split of FaIR's total (`hoor`).
 

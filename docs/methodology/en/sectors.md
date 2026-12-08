@@ -81,7 +81,7 @@ Replacing a petrol car or a diesel truck with an electric one removes its tailpi
 
 tailpipe CO₂ × (1 − `evKwhPerKgCo2` × the grid's intensity)
 
-So electric vehicles and renewable electricity work together, and each makes the other worth more. Making the vehicles and their batteries is not counted (see *What making the equipment adds* below).
+So electric vehicles and renewable electricity work together, and each makes the other worth more. Making the vehicles and their batteries is counted, spread over their life (see *What making the equipment adds* below).
 
 The fuels' CO₂ is the UK government's 2023 factor for 100% mineral fuel: 2.33 kg per litre of petrol and 2.63 kg per litre of diesel.
 
@@ -112,7 +112,7 @@ Clean aviation fuel is made from waste, crops, or captured CO₂ and hydrogen. I
 
 ### Renewable electricity
 
-Renewable electricity takes a share of the electricity sector's CO₂ away. The grid's intensity falls by the same share. Electric vehicles and data centres then draw on that cleaner grid.
+Renewable electricity removes a share of the electricity sector's CO₂. The grid's intensity falls by the same share. Electric vehicles and data centres then use that cleaner grid. Making the turbines and panels is counted (see *What making the equipment adds* below).
 
 ### AI data centres
 
@@ -161,7 +161,7 @@ FaIR runs on the levers' CO₂ and methane, so their warming is not linearised, 
 
 ## Methane and air pollution that come with the fuel
 
-Burning coal, oil and gas emits more than CO₂. A lever that cuts fuel cuts all of these emissions along with the CO₂. Counting it raises the warming the energy levers avoid. All six in full avoid 0.246 °C in 2050 with it, against 0.204 °C counting CO₂ only. Of all the energy, heating and industry levers, only clean industry and other industry, on the [Buildings and industry](#method-industry) page, avoid less when it is counted (0.016 °C instead of 0.028 in 2050, and −0.001 instead of 0.005).
+Burning coal, oil and gas emits more than CO₂. A lever that cuts fuel cuts all of these emissions along with the CO₂. Counting it raises the warming the energy levers avoid. All six in full avoid 0.237 °C in 2050 with it, against 0.193 °C counting CO₂ only. Of all the energy, heating and industry levers, only clean industry and other industry, on the [Buildings and industry](#method-industry) page, avoid less when it is counted (0.016 °C instead of 0.028 in 2050, and −0.001 instead of 0.005).
 
 What comes with the fuel:
 
@@ -329,29 +329,29 @@ Warming avoided in °C, median (likely range). Each lever is at 100% from 2026 t
 
 | Levers | 2050, CO₂ only | 2050, with | 2100, CO₂ only | 2100, with |
 | --- | --- | --- | --- | --- |
-| Electric cars | 0.019 (0.010–0.034) | 0.038 (−0.015–0.113) | 0.068 (0.037–0.119) | 0.100 (0.022–0.205) |
-| Electric trucks | 0.013 (0.006–0.019) | 0.025 (−0.011–0.074) | 0.045 (0.023–0.074) | 0.066 (0.013–0.130) |
+| Electric cars | 0.016 (0.005–0.032) | 0.035 (−0.021–0.113) | 0.058 (0.023–0.112) | 0.089 (0.007–0.199) |
+| Electric trucks | 0.010 (0.002–0.018) | 0.023 (−0.015–0.074) | 0.037 (0.014–0.068) | 0.057 (0.002–0.125) |
 | Less flying | 0.050 (0.014–0.123) | 0.055 (0.018–0.132) | 0.105 (0.037–0.260) | 0.124 (0.049–0.290) |
 | Clean aviation fuel | 0.009 (0.007–0.012) | 0.014 (0.011–0.021) | 0.040 (0.027–0.062) | 0.059 (0.039–0.092) |
 | Clean shipping | 0.007 (0.005–0.009) | 0.009 (0.007–0.015) | 0.023 (0.015–0.035) | 0.033 (0.022–0.052) |
-| Renewable electricity | 0.093 (0.072–0.130) | 0.096 (0.060–0.187) | 0.236 (0.148–0.379) | 0.286 (0.180–0.464) |
-| All six | 0.204 (0.134–0.339) | 0.246 (0.094–0.533) | 0.524 (0.305–0.919) | 0.666 (0.344–1.199) |
-| All six with clean heating and clean industry | 0.259 (0.176–0.420) | 0.295 (0.121–0.646) | 0.718 (0.439–1.232) | 0.886 (0.498–1.574) |
+| Renewable electricity | 0.090 (0.065–0.129) | 0.093 (0.051–0.187) | 0.228 (0.132–0.375) | 0.277 (0.163–0.460) |
+| All six | 0.193 (0.114–0.333) | 0.237 (0.073–0.532) | 0.494 (0.261–0.901) | 0.634 (0.294–1.182) |
+| All six with clean heating and clean industry | 0.247 (0.156–0.414) | 0.287 (0.099–0.644) | 0.686 (0.391–1.212) | 0.853 (0.445–1.555) |
 
 With every energy, heating and industry lever in full, two effects roughly cancel at first. The fuel's supply and methane are no longer emitted, which is a gain. The cooling the pollution masked is lost. After that, the gains are larger (median, °C, SSP2-4.5):
 
 | Year | Warming avoided, CO₂ only | Supply CO₂, methane and N₂O gain | Air pollution loss | Warming avoided, with |
 | --- | --- | --- | --- | --- |
-| 2030 | 0.012 | +0.006 | −0.017 | 0.001 |
-| 2040 | 0.129 | +0.056 | −0.075 | 0.110 |
-| 2050 | 0.259 | +0.118 | −0.082 | 0.295 |
-| 2100 | 0.718 | +0.218 | −0.049 | 0.886 |
+| 2030 | 0.012 | +0.005 | −0.015 | 0.002 |
+| 2040 | 0.129 | +0.055 | −0.070 | 0.109 |
+| 2050 | 0.259 | +0.116 | −0.076 | 0.287 |
+| 2100 | 0.718 | +0.213 | −0.046 | 0.853 |
 
 **The supply's CO₂** makes the largest difference. It adds about a tenth to every oil lever's CO₂, in every year: 0.150 kg per kg for road, 0.153 for aviation and shipping. It adds 8% to the electricity a lever cuts or draws.
 
 **CO and VOCs** add a little warming avoided: their ozone and methane scale with the fuel. Ammonia's small cooling works against this.
 
-**Renewable electricity** loses the cooling of coal power's SO₂, the largest source of SO₂. But it gains its NOx's ozone and methane, and its fuel's supply. It avoids 0.096 °C instead of 0.093 in 2050, and 0.286 against 0.236 in 2100.
+**Renewable electricity** loses the cooling of coal power's SO₂, the largest source of SO₂. But it gains its NOx's ozone and methane, and its fuel's supply. It avoids 0.093 °C instead of 0.090 in 2050, and 0.277 against 0.228 in 2100.
 
 **Less flying, clean aviation fuel and clean heating** gain from the start: their fuel's supply outweighs the little SO₂ they cut.
 
@@ -359,16 +359,16 @@ With every energy, heating and industry lever in full, two effects roughly cance
 
 **Electric vehicles** gain. Their soot, their NOx's ozone and their fuel's supply stop straight away. The methane their NOx no longer destroys, about half of FaIR's on land, builds up slowly over decades. Electric cars avoid, in 2050 and 2100:
 
-- SSP1-2.6: 0.031 and 0.053 °C (CO₂ alone 0.015 and 0.038);
-- SSP2-4.5: 0.038 and 0.100 (CO₂ alone 0.019 and 0.068).
+- SSP1-2.6: 0.029 and 0.048 °C (CO₂ alone 0.013 and 0.033);
+- SSP2-4.5: 0.035 and 0.089 (CO₂ alone 0.016 and 0.058).
 
-In SSP3-7.0, the grid stays dirty and NOx and methane are high. That methane takes back part of the gain. Electric vehicles avoid more than their CO₂ alone in 2050, but less than it by 2100. Electric cars avoid 0.017 °C in 2050 and 0.018 °C in 2100 (CO₂ alone 0.011 and 0.030). Electric trucks avoid 0.011 and 0.011 (CO₂ alone 0.007 and 0.019). With FaIR's one coefficient for every source, they would add 0.035 and 0.025 °C by 2100. With that coefficient shared between land and sea, they would add 0.025 and 0.018 (see [Limitations](#method-limitations)).
+In SSP3-7.0, the grid stays dirty and NOx and methane are high. That methane takes back part of the gain. Electric vehicles avoid more than their CO₂ alone in 2050, but less than it by 2100. Electric cars avoid 0.015 °C in 2050 and 0.010 °C in 2100 (CO₂ alone 0.008 and 0.021). Electric trucks avoid 0.010 and 0.005 (CO₂ alone 0.004 and 0.011). With FaIR's one coefficient for every source, they would add 0.041 and 0.029 °C by 2100. With that coefficient shared between land and sea, they would add 0.032 and 0.023 (see [Limitations](#method-limitations)).
 
 ### Against published phase-outs
 
 Shindell and Smith (2019, *Nature* 573, 408–411) ran FaIR on the 42 pathways of the IPCC's 1.5 °C report. These cut fossil CO₂ and SO₂ by 75–85% by 2050. They find that "the temperature effects of CO₂, SO₂ and CH₄ reductions roughly balance one another through about 2040". After that, the CO₂ cooling dominates. With all fossil-related emissions counted, any brief climate penalty is "no more than 0.05 °C" (0.19 °C at the 95th percentile). With CO₂ and SO₂ alone it is 0.02–0.10 °C.
 
-Planetshift agrees. Its levers in full are a faster phase-out, complete by 2035 for the sectors they cover. They give no net warming in any year (+0.001 °C avoided in 2030). Around 2030, the methane and CO₂ gains are about equal to the cooling lost. After that, they are larger. The faster ramp brings the balance a decade earlier than in their pathways.
+Planetshift agrees. Its levers in full are a faster phase-out, complete by 2035 for the sectors they cover. They give no net warming in any year (+0.002 °C avoided in 2030). Around 2030, the methane and CO₂ gains are about equal to the cooling lost. After that, they are larger. The faster ramp brings the balance a decade earlier than in their pathways.
 
 Shindell and Smith count NOx's methane through FaIR's single coefficient. Planetshift takes the chemistry models' figures, about half of FaIR's on land and 85% at sea. This makes the co-emissions more favourable, most of all for the land sectors.
 
@@ -395,18 +395,44 @@ A forcing ten times larger gives the same response per W/m², to within 0.1% of 
 
 ## What making the equipment adds
 
-The energy levers count the fuel and electricity a sector stops or starts using. They do not count the emissions of making what replaces it.
+The energy levers count the fuel and electricity a sector stops or starts using. They also count the emissions of making what replaces it: electric cars and trucks, wind turbines and solar panels.
 
-**Electric cars.** Making an electric car emits more than making a petrol car, mostly for its battery. The difference is paid back over its first years of driving. Life-cycle studies that count it still find a large saving:
+**Electric cars and trucks.** Making an electric vehicle emits more than making a petrol or diesel one. Most of the extra comes from its battery. The model counts the difference as industry's CO₂, spread over the vehicle's life. Each kg of tailpipe CO₂ the electric cars lever avoids adds 0.11 kg (0.047–0.22). Each kg the electric trucks lever avoids adds 0.13 kg (0.060–0.23). Counting these emissions, electric cars avoid about 7% less warming by 2050, and electric trucks about 8% less.
+
+**Where the figures come from.** Making a battery emits 58 to 68 kg CO₂e per kWh of capacity in ICCT's studies (Bieker 2021, table 2.4; O'Connell et al. 2023, table 4). Most of the literature finds about 100 kg. ADEME finds 140 kg for a pack made in China in 2025, and explains the gap by new data on making synthetic graphite (Mir and El Jebbari 2026, section 4.1). The model takes 100 kg as the median, ICCT's figures as the low end and ADEME's as the high end.
+
+- **Cars.** Bieker (2021) gives eight segments in Europe, the United States and China, each with its battery size (37 to 92 kWh), its mass and its lifetime km (198,000 to 337,000). Making an electric car's body and powertrain emits 0.5 t CO₂e less per tonne than making a petrol car's (table A.1). The extra emissions of making the car then come to 18 g CO₂e per km for the median segment at 100 kg per kWh, 7.7 g for the lowest at ICCT's factor and 35 g for the highest at ADEME's. At 6.13 km per kg of petrol CO₂, 18 g per km is 0.11 kg per kg avoided. The high end matches ADEME's example: making a compact car with a 60 kWh battery emits about 8.5 t CO₂e more than making a hybrid, and the car makes up for it after about 70,000 of its 240,000 km (ADEME 2026).
+- **Trucks.** O'Connell et al. (2023, tables 2 to 5) give a 40-tonne tractor-trailer with a 900 kWh battery, replaced once, over 1,243,000 km against 33 litres of diesel per 100 km. Their 12-tonne truck has a 300 kWh battery, over 856,000 km against 26 litres of diesel per 100 km. The median is the two trucks' mean at 100 kg per kWh. The low end is the 12-tonne truck at 58 kg per kWh, and the high end the tractor-trailer at 140.
+
+**What this leaves out.** The extra emissions of making the vehicles are spread evenly over their life, so they are counted as the vehicles drive, not when they are built. When the fleet changes fast, these emissions happen earlier than the model counts them. The factor stays the same in every year. Batteries made on cleaner grids, larger batteries and recycling are not modelled. Like industry's own CO₂, these emissions are counted with the methane and air pollution of its fuel.
+
+Life-cycle studies still find a large saving:
 
 - For medium-size cars registered in 2021, Bieker (2021) finds a battery electric car's lifetime emissions 66–69% below a petrol car's in Europe, 60–68% in the United States, 37–45% in China and 19–34% in India. The gap depends on each region's grid.
 - The IEA's *Global EV Outlook 2024* finds that a battery electric car sold in 2023 emits about half as much as a comparable petrol car over its life.
+- ADEME finds that an electric car charged in France emits less than half as much as a petrol or hybrid car over its life (ADEME 2026).
 
-The electric car lever's saving is about 41% of tailpipe CO₂ on today's world grid. It leaves out the making of the car and its battery, and is to that extent too large. The comparison with these figures is rough, as they also count the production of the fuel and regional grids. A battery truck carries a larger battery than a car, and its saving is overstated in the same way.
+On today's world grid, the electric car lever saves about 41% of tailpipe CO₂ without counting the making of the car, and about 30% counting it (0.41 − 0.11). The comparison with these studies is rough, as they also count producing the fuel and use regional grids.
 
-**Wind and solar power** also have life-cycle emissions, from making the turbines and panels. They are small beside the fossil power they replace. The IPCC's medians are 11 g CO₂e per kWh for onshore wind and 48 for utility-scale solar, against 490 for gas combined cycle and 820 for coal (Schlömer et al. 2014).
+**Wind and solar power.** Making the turbines and panels emits far less than the fossil power they replace. Over their life, onshore wind emits 7.8–16 g CO₂e per kWh and solar PV 8.0–83, against 403–513 for gas combined cycle and 751–1,095 for coal (UNECE 2022). The IPCC's medians are 11 for onshore wind and 48 for utility-scale solar (Schlömer et al. 2014). The model takes 29.5 g per kWh, the midpoint of the IPCC's medians. Its range runs from UNECE's lowest figure for wind to its highest for solar.
+
+A renewable kWh replaces a fossil one. In 2023, coal, gas and other fossil power emitted 14,153 Mt of CO₂ over 17,854 TWh, or 0.79 kg per kWh (Ember 2024). So for each kg of CO₂ the renewable electricity lever avoids, making the equipment adds 0.037 kg (0.010–0.10) of industry's CO₂. The CO₂ avoided includes the power sector's own and that of the electricity electric vehicles and data centres would have drawn. Counting these emissions, renewable electricity avoids about 3% less warming by 2050.
+
+**Storage and grid** are not counted. Adding four hours of batteries to a solar plant raises its life-cycle emissions from 27 to 31–39 g per kWh, or from 62 to 71–90 where the sun is weaker (Raugei and Leccisi, in UNECE 2022). How much of the power goes through storage depends on the grid. The grid's extensions mostly affect land use (UNECE 2022).
 
 **Also left out:** building data centres and making their chips (above), and making new machinery for the clean farm energy lever. That lever cuts only the fuel and electricity farms use (see [Farm practices](#method-practices)).
+
+## What the levers need
+
+Three levers show what they need in the year each lever is complete, as world totals. The figures are on each lever's page under its reading, and in each Goals card under *What it takes*. They are not converted into warming.
+
+**Electric cars.** The number of electric cars is road passengers' km in that year, as under *Per person* above, divided by 13,500 km a year. A lower-medium car in Europe drives this far each year, over a life of 18 years (Bieker 2021, section 3.1). Buses and two-wheelers count as cars, so the number is an upper bound. An electric car with a 75 kWh battery holds 8.9 kg of lithium and 53.2 kg of copper. A petrol car holds 22.3 kg of copper (IEA 2021). The lever shows the lithium in the fleet and the copper beyond what petrol cars hold. When the fleet becomes electric faster than petrol cars reach the end of their life, some are retired early. Each year, that is the fleet divided by the years the lever takes, less the fleet divided by 18. At 100% by 2035 under SSP2-4.5, there are about 2.1 billion electric cars, with 18 Mt of lithium and 64 Mt more copper. Each year, 120 million petrol cars are retired early.
+
+**Wind and solar.** Renewable electricity replaces its share of the fossil power left in that year: the electricity sector's CO₂ divided by 0.79 kg per kWh (see *What making the equipment adds*). Wind and solar split this power as they split their 2025 generation: 2,704 TWh from wind and 2,874 TWh from solar (Ember). Divided by their mean capacity in 2024 and 2025, this generation gives capacity factors of 25.5% for wind and 15.4% for solar. Ground-mounted solar takes 2,000 ha per TWh a year. Wind farms take 12,000 ha, including the spacing between turbines. Of that area, 130 ha lies under the turbines and their roads (Lovering et al. 2022, table 1). The land between the turbines can still be farmed. A MW of onshore wind holds 2,900 kg of copper and a MW of solar PV 2,822 kg (IEA 2021). At 100% by 2035 under SSP2-4.5, that is about 17,000 TWh a year. Solar farms take 18 Mha and wind farms 100 Mha, 1.1 Mha of it under the turbines. Their plants hold 29 Mt of copper. The power that electric vehicles and data centres draw is not included, nor are storage, the grid and offshore wind. Rooftop solar would take no land.
+
+**Heat pumps.** The number of heat pumps is the heat they deliver in that year (see [Buildings and industry](#method-industry)) divided by 17,000 kWh a year. That is an 8.5 kW heat pump running 2,000 full-load hours (Sevindik et al. 2021). At 100% by 2035 under SSP2-4.5 there are about 560 million.
+
+Their cost, the jobs they create or remove, and rebound effects, such as driving more when it costs less, are not estimated. The factors are in `sectors.json` (`needs`) and `industry.json` (`heatPumpHeatKwhPerYear`). `app/src/controls/needs.ts` computes the totals.
 
 ## Data and code
 
@@ -434,7 +460,7 @@ Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https:/
 - Shipping, international and domestic, follows the scenario's international shipping.
 - Electricity is generation only. Heat from power stations is left out. Its CO₂ and the grid's intensity stop at zero where the scenario's bioenergy with carbon capture would make them negative.
 - The scenario models are those CMIP6 used for each pathway: IMAGE for SSP1-2.6, MESSAGE-GLOBIOM for SSP2-4.5, AIM/CGE for SSP3-7.0. So electricity follows the same story as the emissions FaIR runs on.
-- An electric vehicle needs 1.23 (car) or 1.27 (truck) kWh per kg of tailpipe CO₂ avoided, in every year. Vehicles do not get more efficient over time, and making them is not counted.
+- An electric vehicle needs 1.23 (car) or 1.27 (truck) kWh per kg of tailpipe CO₂ avoided, in every year. Vehicles do not get more efficient over time. Making them adds 0.11 (car) or 0.13 (truck) kg of CO₂ per kg avoided, in every year.
 - Aviation's non-CO₂ forcing is proportional to its CO₂ in the same year, at the 2018 ratio. Clean fuel does not change it.
 - Data centres add their electricity beyond 2024's 415 TWh, following the IEA's cases to 2035 and held flat after. Building them is not counted.
 - The response to forcing is FaIR's response to solar forcing (efficacy 1) on SSP2-4.5 in 2035, used for every year and scenario.
@@ -452,12 +478,20 @@ Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https:/
 - IEA (2023–2024). Tracking Clean Energy Progress: cars and vans, trucks and buses, aviation, international shipping, [iea.org/energy-system/transport](https://www.iea.org/energy-system/transport); and Global EV Outlook. Licence: CC BY 4.0.
 - Ritchie, H. (2020). Cars, planes, trains: where do CO₂ emissions from transport come from? Our World in Data, chart of global transport CO₂ in 2018 from the IEA's data (road passengers 45.1%, road freight 29.4%), [ourworldindata.org/co2-emissions-from-transport](https://ourworldindata.org/co2-emissions-from-transport). Licence: CC BY 4.0.
 - IMO (2020). Fourth IMO Greenhouse Gas Study: international shipping 740 Mt CO₂ in 2018 (voyage-based), all shipping 1,056 Mt including domestic and fishing.
+- IEA (2021). The Role of Critical Minerals in Clean Energy Transitions: chart data, *Minerals used in electric cars compared to conventional cars* and *Minerals used in clean energy technologies compared to other power generation sources*, [iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions). Licence: CC BY 4.0.
+- Ember. Yearly electricity data, world wind and solar generation and capacity in 2024 and 2025, [ember-energy.org](https://ember-energy.org/data/yearly-electricity-data/). Licence: CC BY 4.0.
+- Lovering, J., Swain, M., Blomqvist, L. and Hernandez, R. R. (2022). Land-use intensity of electricity production and tomorrow's energy landscape. PLOS ONE 17, e0270155, table 1, [doi:10.1371/journal.pone.0270155](https://doi.org/10.1371/journal.pone.0270155). Licence: CC BY 4.0.
+- Sevindik, S., Spataru, C., Domenech Aparisi, T. and Bleischwitz, R. (2021). A comparative environmental assessment of heat pumps and gas boilers towards a circular economy in the UK. Energies 14, 3027, section 2.2.1, [doi:10.3390/en14113027](https://doi.org/10.3390/en14113027). Licence: CC BY 4.0.
 - IEA (2025). Energy and AI, [iea.org/reports/energy-and-ai](https://www.iea.org/reports/energy-and-ai). Licence: CC BY 4.0.
 - Lee, D. S. et al. (2021). The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018. Atmospheric Environment 244, 117834, [doi:10.1016/j.atmosenv.2020.117834](https://doi.org/10.1016/j.atmosenv.2020.117834). Licence: CC BY 4.0.
 - ICCT (2023). A total cost of ownership comparison of truck decarbonization pathways in Europe, for the energy use of battery-electric and diesel trucks.
 - Le Corguillé, J., Hacker, F., Dolinga, T. (2025). Real-world data analysis of battery electric trucks operating in Germany. Oeko-Institut, EVS38: 1.06 kWh/km for the eActros 600 tractor and 1.15 for a 38 t Scania, [oeko.de](https://www.oeko.de/fileadmin/oekodoc/Real-world-data-analysis-of-battery-electric-trucks-operating-in-Germany.pdf).
-- Bieker, G. (2021). A global comparison of the life-cycle greenhouse gas emissions of combustion engine and electric passenger cars. ICCT white paper; real-world electricity use of battery cars registered in 2019, charging losses included, in tables A.2 (Europe), A.4 (United States), A.6 (China) and A.8 (India), [theicct.org](https://theicct.org/publication/a-global-comparison-of-the-life-cycle-greenhouse-gas-emissions-of-combustion-engine-and-electric-passenger-cars/).
+- Bieker, G. (2021). A global comparison of the life-cycle greenhouse gas emissions of combustion engine and electric passenger cars. ICCT white paper; real-world electricity use of battery cars registered in 2019, charging losses included, in tables A.2 (Europe), A.4 (United States), A.6 (China) and A.8 (India); battery sizes and their emissions in table 2.4, glider emissions and car masses in table A.1, lifetime km in the appendix, [theicct.org](https://theicct.org/publication/a-global-comparison-of-the-life-cycle-greenhouse-gas-emissions-of-combustion-engine-and-electric-passenger-cars/).
+- O'Connell, A., Pavlenko, N., Bieker, G., Searle, S. (2023). A comparison of the life-cycle greenhouse gas emissions of European heavy-duty vehicles and fuels. ICCT white paper; energy use, battery sizes, making emissions and lifetime km in tables 2 to 5, [theicct.org](https://theicct.org/publication/lca-ghg-emissions-hdv-fuels-europe-feb23).
+- ADEME (2026). Les avis de l'ADEME : la voiture électrique et sa recharge, October 2026; making an electric car and its battery, and a compact car's carbon footprint over the km, pages 5 to 7, [librairie.ademe.fr](https://librairie.ademe.fr/mobilite-et-transports/9581-11491-avis-de-l-ademe-sur-la-voiture-electrique-et-sa-recharge.html).
+- Mir, C., El Jebbari, H. (2026). Carbon footprint of electric vehicle batteries: assessment, impact analysis and methodological considerations related to Regulation (EU) 2023/1542. ADEME, June 2026; a 50 kWh pack made in China, section 4.1, [librairie.ademe.fr](https://librairie.ademe.fr/mobilite-et-transports/9583-11489-empreinte-carbone-des-batteries-de-vehicules-electriques.html).
 - IEA (2024). Global EV Outlook 2024, [iea.org/reports/global-ev-outlook-2024](https://www.iea.org/reports/global-ev-outlook-2024). Licence: CC BY 4.0.
+- UNECE (2022). Carbon neutrality in the UNECE region: integrated life-cycle assessment of electricity sources. United Nations Economic Commission for Europe, Geneva; life-cycle emissions by technology in the executive summary, and storage and grid in section 3.4.3, [unece.org](https://unece.org).
 - Schlömer, S. et al. (2014). Annex III: Technology-specific cost and performance parameters. In Climate Change 2014: Mitigation of Climate Change, contribution of Working Group III to the IPCC's Fifth Assessment Report, Cambridge University Press, table A.III.2.
 - UK Department for Energy Security and Net Zero (2023). Greenhouse gas reporting: conversion factors 2023, CO₂ per litre of 100% mineral petrol (2.331 kg; 2.345 kg CO₂e) and diesel (2.626 kg; 2.659 kg CO₂e). Licence: Open Government Licence v3.
 - Community Emissions Data System (CEDS), v_2024_07_08 release, global emissions by sector and fuel: [doi:10.5281/zenodo.12803197](https://doi.org/10.5281/zenodo.12803197); method in Hoesly et al. (2018), Geoscientific Model Development 11, 369–408, and McDuffie et al. (2020), Earth System Science Data 12, 3413–3442. Licence: CC BY 4.0.

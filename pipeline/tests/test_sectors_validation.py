@@ -47,6 +47,10 @@ def test_document_matches_the_contract(built):
         "co2",
         "gridIntensity",
         "evKwhPerKgCo2",
+        "evKmPerKgCo2",
+        "evMakingKgPerKgCo2",
+        "renewableMakingKgPerKgCo2",
+        "needs",
         "dataCentresTwh",
         "aviationNonCo2",
         "forcingResponse",
@@ -57,7 +61,14 @@ def test_document_matches_the_contract(built):
         for series in [*document["co2"][ssp].values(), document["gridIntensity"][ssp]]:
             assert series["years"][0] == sectors.BASE_YEAR and series["years"][-1] == 2100
             assert len(series["values"]) == len(series["years"])
-    assert set(document["evKwhPerKgCo2"]) == {"passenger", "freight"}
+    assert (
+        set(document["evKwhPerKgCo2"])
+        == set(document["evMakingKgPerKgCo2"])
+        == {
+            "passenger",
+            "freight",
+        }
+    )
     centres = document["dataCentresTwh"]
     assert len(centres["median"]) == len(centres["low"]) == len(centres["years"])
     assert set(document["aviationNonCo2"]) == {"median", "low", "high"}

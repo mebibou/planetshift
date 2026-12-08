@@ -102,7 +102,7 @@ Aucun levier de Planetshift ne vise la pollution de l'air. Les leviers d'énergi
 
 Quand ces leviers agissent, le refroidissement de la bande de la pollution de l'air diminue donc après aujourd'hui. Cette baisse est le réchauffement que la pollution de l'air ne masque plus. Les leviers réduisent aussi le CO₂ émis et le méthane qui fuit pendant la production du combustible, ce qui fait diminuer la bande des combustibles fossiles.
 
-Avec tous les leviers d'énergie, de chauffage et d'industrie en entier sur SSP2-4.5, le refroidissement perdu égale à peu près les gains vers 2030. Ensuite, les gains sont plus grands. En 2050, −0,08 °C de refroidissement est perdu. En face, l'approvisionnement en combustible, le méthane et le N₂O donnent +0,12 °C, et le CO₂ des leviers eux-mêmes +0,26 °C (voir [Énergie et transport](#method-sectors)). Dans la répartition sous le graphique, ces leviers apparaissent sous *pollution de l'air* avec le réchauffement qu'ils y ajoutent.
+Avec tous les leviers d'énergie, de chauffage et d'industrie en entier sur SSP2-4.5, le refroidissement perdu égale à peu près les gains vers 2030. Ensuite, les gains sont plus grands. En 2050, −0,08 °C de refroidissement est perdu. En face, l'approvisionnement en combustible, le méthane et le N₂O donnent +0,12 °C, et le CO₂ des leviers eux-mêmes +0,25 °C (voir [Énergie et transport](#method-sectors)). Dans la répartition sous le graphique, ces leviers apparaissent sous *pollution de l'air* avec le réchauffement qu'ils y ajoutent.
 
 ## Comment chaque cause est calculée
 

@@ -37,7 +37,7 @@ Le détail et les chiffres sont dans *La pollution de l'air et le méthane des N
 
 **L'énergie au-delà de quelques secteurs.** Les leviers d'énergie couvrent le transport routier, l'aviation, le transport maritime, l'électricité et la demande supplémentaire des centres de données. Il n'y a pas de levier pour les réseaux de chaleur, le rail, ni la fabrication des véhicules, des batteries, des panneaux solaires et des puces. Les leviers ne changent le méthane et les aérosols du scénario que par le combustible qu'ils retirent. Les véhicules électriques ne deviennent pas plus efficaces avec le temps. Le forçage de l'aviation hors CO₂ garde son rapport de 2018 au CO₂. Les leviers sont des parts d'adoption, pas des politiques ni des coûts.
 
-**La fabrication des équipements.** Les leviers comptent le combustible et l'électricité utilisés. Ils ne comptent pas les émissions de la fabrication des véhicules et de leurs batteries, des éoliennes et des panneaux solaires, des centres de données et de leurs puces, ni des machines agricoles. Pour les voitures électriques, le gain en est trop grand. Les analyses de cycle de vie qui comptent la batterie trouvent qu'une voiture électrique émet environ moitié moins qu'une voiture à essence sur sa durée de vie, dans le monde (AIE 2024). Elle émet 66 à 69 % de moins en Europe, mais 19 à 34 % de moins en Inde (Bieker 2021). Les émissions de cycle de vie de l'éolien et du solaire sont de quelques pour cent de celles du charbon (Schlömer et al. 2014). Voir [Énergie et transport](#method-sectors).
+**La fabrication des équipements.** Les leviers comptent le combustible et l'électricité utilisés. Les émissions de la fabrication des voitures et camions électriques, de leurs batteries, des éoliennes, des panneaux solaires et des pompes à chaleur sont comptées. Elles sont réparties également sur la durée de vie de chacun. Quand le parc se renouvelle vite, ces émissions ont lieu plus tôt que le modèle ne les compte. Les émissions du stockage et des extensions du réseau, des centres de données et de leurs puces, des installations de l'industrie propre, ou des machines agricoles ne sont pas comptées. Les émissions de cycle de vie de l'éolien et du solaire sont de quelques pour cent de celles du charbon (Schlömer et al. 2014). Voir [Énergie et transport](#method-sectors).
 
 **Les leviers agricoles.** Les pratiques, le gaspillage, la déforestation et le carbone dans les terres agricoles sont des parts adoptées, et chaque effet vient d'études publiées. La possibilité d'adopter une pratique dans un pays relève d'un jugement. Le carbone du sol peut être reperdu. Moins gaspiller libère de l'argent dépensé pour autre chose. Le modèle laisse de côté cet effet rebond. Voir [Leviers](#method-levers).
 
@@ -102,9 +102,9 @@ Chacun suit ensuite l'évolution de FaIR avec le scénario.
 
 | Voitures et camions électriques, d'ici 2100 | SSP3-7.0 | SSP2-4.5 |
 | --- | --- | --- |
-| Modèles de chimie (réglage du site) | 0,018 et 0,011 °C évités | 0,100 et 0,066 °C évités |
-| Coefficient unique de FaIR | 0,035 et 0,025 °C ajoutés | 0,089 et 0,059 °C évités |
-| Coefficient de FaIR partagé entre terre et mer selon le rapport de Hoor et al. | 0,025 et 0,018 °C ajoutés | 0,095 et 0,063 °C évités |
+| Modèles de chimie (réglage du site) | 0,010 et 0,005 °C évités | 0,089 et 0,057 °C évités |
+| Coefficient unique de FaIR | 0,041 et 0,029 °C ajoutés | 0,079 et 0,050 °C évités |
+| Coefficient de FaIR partagé entre terre et mer selon le rapport de Hoor et al. | 0,032 et 0,023 °C ajoutés | 0,084 et 0,054 °C évités |
 
 Une copie de Planetshift peut garder le coefficient unique de FaIR (`fair`) ou le partage entre terre et mer du total de FaIR (`hoor`).
 
