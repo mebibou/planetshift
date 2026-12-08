@@ -73,6 +73,10 @@ HEAT_PUMP_UNITS = {
     "high": {"kw": 5.0, "kg": 1294},
 }
 HEAT_PUMP_HOURS = 2000
+
+# The world's buildings' floor area, for the efficient buildings lever's reading: 273 billion m² in
+# 2024 (UNEP, Global Status Report for Buildings and Construction 2025–2026, p. 28).
+FLOOR_AREA = {"year": 2024, "m2": 273e9}
 HEAT_PUMP_YEARS = 15
 
 # Share of each part's direct CO₂ gone at full adoption, and electricity per kg avoided; the
@@ -362,6 +366,7 @@ def document(rcmip_df: pd.DataFrame, cement: pd.DataFrame, buildings: float) -> 
         "heatPumpMakingKgPerKgCo2": range3(
             {k: heat_pump_making(HEAT_PUMP_UNITS[k], c) for k, c in HEAT_PUMP.items()}
         ),
+        "floorArea": FLOOR_AREA,
         "industryParts": parts(process),
         "industryRest": rest(shares(process)),
         "cementProcessCo2": {"year": BASE_YEAR, "kg": rounded([process])[0]},

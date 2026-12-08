@@ -1968,6 +1968,12 @@ test('the fossil fuels page says what electric cars, wind and solar and heat pum
   await expect(needs('renewableElectricity')).toContainText(/TWh a year from wind and solar/);
   await expect(needs('cleanHeating')).toContainText(/heat pumps in/);
   await expect(needs('flyLess')).toHaveCount(0);
+  const reading = (id: string) =>
+    page.locator(`.lever-page-group [data-lever="${id}"] [data-reading]`);
+  await expect(reading('flyLess')).toContainText(
+    /fewer return flights a year for each person who flies/,
+  );
+  await expect(reading('efficientBuildings')).toContainText(/m² per person of today's buildings/);
 });
 
 test('a lever page lists what each lever changes besides its emissions', async ({ page }) => {

@@ -127,6 +127,10 @@ def test_wind_and_solar_share_their_generation_and_run_at_ember_capacity_factors
     assert sectors.rounded_tree({"a": {"b": 1 / 3}})["a"]["b"] == pytest.approx(1 / 3, rel=1e-3)
 
 
+def test_a_person_who_flies_makes_about_two_return_trips_a_year():
+    assert sectors.RETURN_TRIPS_PER_FLIER == pytest.approx(2.28, abs=0.01)
+
+
 def test_grid_intensity_is_co2_over_generation_and_data_centres_follow_it():
     years = np.arange(sectors.BASE_YEAR, 2101)
     rows = [

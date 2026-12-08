@@ -51,6 +51,8 @@ L'essentiel de l'économie porte sur l'électricité. En 2035 sous SSP2-4.5, l'a
 
 Le chauffage propre agit ensuite sur le combustible qui reste après l'efficacité. Ses pompes à chaleur remplacent des chaudières qui brûlent 42 % de moins, donc elles consomment aussi 42 % d'électricité de moins. Aucune tonne n'est réduite deux fois.
 
+**Par personne.** Sous le curseur, l'efficacité des bâtiments indique combien de m² de bâtiments actuels par personne sont rénovés pour consommer 42 % d'énergie en moins. Les bâtiments du monde avaient 273 milliards de m² de surface de plancher en 2024 (PNUE 2026, p. 28). Les données du modèle comptent 8,09 milliards de personnes cette année-là, soit 34 m² par personne. La lecture est la part du levier multipliée par 34 m². Elle utilise la surface d'aujourd'hui, pas celle du SSP. C'est une moyenne mondiale sur tout le monde.
+
 Les chiffres sont dans `app/src/levers/industry/efficiency.json`.
 
 ## Chauffage propre
@@ -294,6 +296,7 @@ Sources du tableau : [GIEC AR6 GT3, chapitre 12, tableaux 12.3 et 12.6](https://
 - AIE (2023). Tracking Clean Energy Progress 2023 : bâtiments, industrie, sidérurgie, ciment, chimie, [iea.org/reports/tracking-clean-energy-progress-2023](https://www.iea.org/reports/tracking-clean-energy-progress-2023). Licence : CC BY 4.0.
 - AIE (2023). Net Zero Roadmap : Primary chemicals, [iea.org/reports/primary-chemicals](https://www.iea.org/reports/primary-chemicals). Licence : CC BY 4.0.
 - Kätelhön, A., Meys, R., Deutz, S., Suh, S. et Bardow, A. (2019). Climate change mitigation potential of carbon capture and utilization in the chemical industry. PNAS 116, 11187–11194, [doi:10.1073/pnas.1821029116](https://doi.org/10.1073/pnas.1821029116).
+- PNUE (2026). Global Status Report for Buildings and Construction 2025–2026, Paris, ISBN 978-92-807-4283-1 : 273 milliards de m² de surface de plancher en 2024 (p. 28).
 - Apparel Impact Institute (2025). Taking Stock of Progress Against the Roadmap to Net Zero.
 - JRC (2026). Fiche Aluminium (JRC144120), [publications.jrc.ec.europa.eu](https://publications.jrc.ec.europa.eu/repository/handle/JRC144120).
 - GIEC (2022). Climate Change 2022: Mitigation of Climate Change, groupe de travail III, chapitre 9, Buildings, section 9.6.2 et figure 9.16, [ipcc.ch/report/ar6/wg3/chapter/chapter-9](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/).

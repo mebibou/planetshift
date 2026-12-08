@@ -143,6 +143,7 @@ def test_the_built_document_meets_the_recent_totals():
         "heatKwhPerKgCo2",
         "heatPumpMakingKgPerKgCo2",
         "heatPumpHeatKwhPerYear",
+        "floorArea",
         "industryParts",
         "industryRest",
         "cementProcessCo2",

@@ -51,6 +51,8 @@ Most of the saving is electricity. In 2035 on SSP2-4.5, full adoption saves 0.9 
 
 Clean heating then acts on the fuel left after efficiency. Its heat pumps replace boilers that burn 42% less, so they also draw 42% less electricity. No tonne is cut twice.
 
+**Per person.** Under the slider, efficient buildings shows how many m² per person of today's buildings are renovated to use 42% less energy. The world's buildings had 273 billion m² of floor area in 2024 (UNEP 2026, p. 28). The model's data has 8.09 billion people that year, so that is 34 m² a person. The reading is the lever's share multiplied by 34 m². It uses today's floor area, not the SSP's. It is a world average over everyone.
+
 The figures are in `app/src/levers/industry/efficiency.json`.
 
 ## Clean heating
@@ -294,6 +296,7 @@ Sources for the table: [IPCC AR6 WGIII Chapter 12, Tables 12.3 and 12.6](https:/
 - IEA (2023). Tracking Clean Energy Progress 2023: buildings, industry, iron and steel, cement, chemicals, [iea.org/reports/tracking-clean-energy-progress-2023](https://www.iea.org/reports/tracking-clean-energy-progress-2023). Licence: CC BY 4.0.
 - IEA (2023). Net Zero Roadmap: Primary chemicals, [iea.org/reports/primary-chemicals](https://www.iea.org/reports/primary-chemicals). Licence: CC BY 4.0.
 - Kätelhön, A., Meys, R., Deutz, S., Suh, S. and Bardow, A. (2019). Climate change mitigation potential of carbon capture and utilization in the chemical industry. PNAS 116, 11187–11194, [doi:10.1073/pnas.1821029116](https://doi.org/10.1073/pnas.1821029116).
+- UNEP (2026). Global Status Report for Buildings and Construction 2025–2026, Paris, ISBN 978-92-807-4283-1: 273 billion m² of floor area in 2024 (p. 28).
 - Apparel Impact Institute (2025). Taking Stock of Progress Against the Roadmap to Net Zero.
 - JRC (2026). Aluminium factsheet (JRC144120), [publications.jrc.ec.europa.eu](https://publications.jrc.ec.europa.eu/repository/handle/JRC144120).
 - IPCC (2022). Climate Change 2022: Mitigation of Climate Change, Working Group III, chapter 9, Buildings, section 9.6.2 and figure 9.16, [ipcc.ch/report/ar6/wg3/chapter/chapter-9](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/).

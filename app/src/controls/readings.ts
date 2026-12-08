@@ -27,6 +27,10 @@ export interface Readings {
   wasteKg: number;
   carKm: Partial<Record<Ssp, Series>>;
   heatKwh: Partial<Record<Ssp, Series>>;
+  /** Return trips a year per person who flies today. */
+  tripsPerFlier: number | null;
+  /** The floor area of today's buildings per person, m². */
+  floorM2: number | null;
   needs: NeedsReadings;
 }
 
@@ -108,6 +112,12 @@ const heatKwhOf = (data: ModelData): Partial<Record<Ssp, Series>> =>
     data.industry?.heatKwhPerKgCo2?.median,
   );
 
+const floorM2Of = (data: ModelData): number | null => {
+  const floor = data.industry?.floorArea;
+  const n = floor ? worldPeople(data.countries, floor.year) : 0;
+  return floor && n > 0 ? floor.m2 / n : null;
+};
+
 export const readingsOf = (data: ModelData): Readings => {
   const countries = data.countries.filter((c) => data.supply.byCountry[c.iso3]);
   const rich = countries.filter((c) => c.highIncome);
@@ -119,6 +129,8 @@ export const readingsOf = (data: ModelData): Readings => {
     wasteKg: wasteKgPerPerson(data, countries),
     carKm: carKmOf(data),
     heatKwh: heatKwhOf(data),
+    tripsPerFlier: data.sectors?.returnTripsPerFlier ?? null,
+    floorM2: floorM2Of(data),
     needs: needsReadingsOf(data),
   };
 };
@@ -150,3 +162,11 @@ export const heatKwhFromPumps = (r: Readings, s: Scenario, ssp: Ssp): number =>
   (s.levers.cleanHeating ?? 0) *
   (1 - (s.levers.efficientBuildings ?? 0) * EFFICIENCY.potential) *
   at(r.heatKwh[ssp], fullYearOf(s, 'cleanHeating'));
+
+/** Return flights fewer a year for each person who flies today, at less flying's adoption. */
+export const returnTripsFewer = (r: Readings, s: Scenario): number =>
+  (s.levers.flyLess ?? 0) * (r.tripsPerFlier ?? 0);
+
+/** M² a person of today's buildings brought to use less energy, at efficient buildings' adoption. */
+export const floorM2Improved = (r: Readings, s: Scenario): number =>
+  (s.levers.efficientBuildings ?? 0) * (r.floorM2 ?? 0);

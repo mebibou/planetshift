@@ -51,6 +51,7 @@ def test_document_matches_the_contract(built):
         "evMakingKgPerKgCo2",
         "renewableMakingKgPerKgCo2",
         "needs",
+        "returnTripsPerFlier",
         "dataCentresTwh",
         "aviationNonCo2",
         "forcingResponse",

@@ -1082,7 +1082,10 @@
     "group": "Environ {kg} kg en moins par personne et par an.",
     "foodWaste": "Environ {kg} kg de nourriture gaspillée en moins par personne et par an.",
     "electricCars": "Environ {km} km par personne et par an parcourus à l'électricité plutôt qu'à l'essence, en {year}.",
-    "cleanHeating": "Environ {kwh} kWh de chaleur par personne et par an venant de pompes à chaleur plutôt que de chaudières, en {year}."
+    "cleanHeating": "Environ {kwh} kWh de chaleur par personne et par an venant de pompes à chaleur plutôt que de chaudières, en {year}.",
+    "flyLess": "Environ {trips} allers-retours en avion de moins par an pour chaque personne qui prend l'avion aujourd'hui.",
+    "flyLessYears": "Un aller-retour en avion de moins tous les {years} ans pour chaque personne qui prend l'avion aujourd'hui.",
+    "efficientBuildings": "Environ {m2} m² par personne de bâtiments actuels rénovés pour consommer {share} d'énergie en moins."
   },
   "needs": {
     "title": "Ce qu'il faut",
