@@ -59,6 +59,11 @@ test.describe('offline', () => {
     await page.goto('/fr/methodology/');
     await expect(page.locator('.method-section').first()).toBeVisible();
     await expect(page.locator('main[data-ready]')).toBeAttached({ timeout: 60_000 });
+    if (await page.locator('.toc-toggle').isVisible()) {
+      await page.locator('.toc-toggle').click();
+    }
+    await page.getByRole('searchbox').fill('pergélisol');
+    await expect(page.locator('#method-search-results a').first()).toBeVisible();
     await page.goto('/methodology/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('.method-section').first()).toBeVisible();
