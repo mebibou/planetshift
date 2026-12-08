@@ -350,7 +350,7 @@ Certaines options changent le réchauffement de la référence sans changer ces 
 
 Tout ce qui est sur cette page et sur celles des leviers est le calcul de FaIR avec son ensemble calibré, sauf en quelques endroits. Là, Planetshift ajoute ce que FaIR laisse de côté, ou remplace l'un de ses coefficients par celui de la littérature.
 
-Chaque écart est un interrupteur nommé de `planetshift.config.json`, le fichier que règle une copie (fork) de Planetshift (voir `docs/app.md`). Le site utilise les valeurs ci-dessous, et une copie peut remettre chacun à FaIR tel quel. Les visiteurs ne voient pas ces interrupteurs.
+Chaque écart est un interrupteur nommé de `planetshift.config.json`, le fichier que règle une copie (fork) de Planetshift (voir `docs/app.md`). Le site utilise les valeurs ci-dessous, et une copie peut remettre chacun à FaIR tel quel (les interrupteurs ne sont pas visibles sur le site).
 
 | Écart | Sur ce site | FaIR tel quel | Expliqué dans |
 | --- | --- | --- | --- |

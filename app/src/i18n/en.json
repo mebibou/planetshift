@@ -700,9 +700,42 @@
     "peakRising": "With the levers, warming is still rising in {year}: {value}."
   },
   "goals": {
-    "intro": "Set how much warming to stay below, at the year chosen under Results up to, and the search builds three scenarios that reach it. Each lever rises no faster than its sources find plausible. Each scenario aims at the median warming, so it has about an even chance of meeting the goal. Choosing one sets the levers.",
-    "level": "Warming in {year} below",
-    "levelHint": "The 20-year mean around {year}, median warming above 1850–1900, as under What the warming means.",
+    "intro": "Set a goal and the search builds three scenarios that reach it. Each lever rises no faster than its sources find plausible. A goal on the warming is aimed at the likelihood you choose, two in three at first. Choosing a scenario sets the levers.",
+    "kindLegend": "Goal",
+    "aim": "Likelihood",
+    "aimHint": "The chance of staying below the goal that each scenario aims at, from the climate range. A higher chance asks more of the levers. Net zero has none: it is a goal on emissions, which the model does not take as uncertain.",
+    "kinds": {
+      "level": {
+        "name": "In {year}",
+        "slider": "Warming in {year} below",
+        "hint": "The 20-year mean around {year}, median warming above 1850–1900, as under What the warming means. Set the year under Results up to.",
+        "goal": "below {level} in {year}",
+        "reached": "{value} in {year}"
+      },
+      "peak": {
+        "name": "Peak",
+        "slider": "Peak warming below",
+        "hint": "The highest median warming above 1850–1900 in any year to 2100. The peak must also be over by 2090: warming in 2100 no higher than at its highest by then.",
+        "goal": "peaking below {level}, over by 2090",
+        "reached": "Peaks at {value} in {year}"
+      },
+      "rate": {
+        "name": "Pace",
+        "slider": "Pace from 2040",
+        "hint": "The most warming may rise in a decade: the fastest median warming over any 20 years from 2040–2059 to 2081–2100, the slope of a straight line through each year's warming. Warming now rises by about a quarter of a degree a decade.",
+        "goal": "at most {level} from 2040",
+        "reached": "At most {value}, around {year}"
+      },
+      "netZero": {
+        "name": "Net zero",
+        "slider": "World net CO₂ at zero by",
+        "hint": "The year from which the world's net CO₂ emissions, fossil and land use, stay at or below zero to 2100, as under Emissions. Other greenhouse gases are left out: with every lever at its plausible share and pace, all of them together don't reach net zero by 2100. It has no likelihood: the model takes the emissions the levers cut as certain, and the climate range is about the warming they cause.",
+        "goal": "net zero CO₂ by {year}",
+        "reached": "Net zero CO₂ in {value}",
+        "notReached": "Net CO₂ still above zero in 2100"
+      }
+    },
+    "perDecade": "{value} a decade",
     "holds": "Levers used",
     "holdsHint": "Keep a lever where you set it in the Levers tab, or stop the search from using it.",
     "holdsAll": "All levers",
@@ -728,7 +761,6 @@
         "hint": "Personal choices at 20% at most; firms and governments do the rest."
       }
     },
-    "reached": "{value} in {year}",
     "effort": "Effort: {value}",
     "pastCap": "Past what the sources find plausible: {count}",
     "people": "What people choose",
@@ -736,7 +768,8 @@
     "none": "None",
     "use": "Use this scenario",
     "inUse": "In use",
-    "outOfReach": "Out of reach: below {level} in {year} with the levers allowed",
+    "outOfReach": "Out of reach with the levers allowed: {goal}",
+    "outOfReachChance": "Out of reach with the levers allowed: {goal}, at a {chance} chance",
     "closest": "The closest it gets: {reached}.",
     "effortName": "Effort",
     "effortHint": "Effort adds up each lever's cost per tonne avoided. It rises faster than in a straight line as a lever gets closer to its plausible share. Low is up to a quarter of the effort of every lever at its plausible share. Moderate is up to 60% of that effort, and high up to all of it. Very high is above that, usually because a behaviour change goes past its plausible share.",
@@ -753,7 +786,7 @@
     "pastCapName": "Past what the sources find plausible",
     "pastCapHint": "These behaviour changes go further than the sources find plausible: {names}.",
     "split": "Levers: {people} by people, {firms} by firms and governments",
-    "chosen": "From Goals: {title}, below {level} in {year}",
+    "chosen": "From Goals: {title}, {goal}",
     "backToGoals": "Back to Goals",
     "chosenChanged": "Levers on a Goals scenario's own years",
     "clear": "Clear the scenario",

@@ -164,7 +164,7 @@ describe('the model client', () => {
     const client = modelClient(inProcessPort());
     client.setData(data);
     const found = await client.goals(
-      { year: 2100, level: 2.5 },
+      { kind: 'level', year: 2100, level: 2.5 },
       { flyLess: 'exclude' },
       BASE_SCENARIO,
       DEFAULT_OPTIONS,
@@ -176,7 +176,7 @@ describe('the model client', () => {
       respond(null, {
         kind: 'goals',
         id: 1,
-        goal: { year: 2050, level: 2 },
+        goal: { kind: 'level', year: 2050, level: 2 },
         holds: {},
         scenario: BASE_SCENARIO,
         options: DEFAULT_OPTIONS,

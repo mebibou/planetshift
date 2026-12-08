@@ -2400,3 +2400,27 @@ test('the Goals view finds three scenarios at the horizon, and one of them sets 
   await expect(page).not.toHaveURL(/gused/);
   await expect(page.locator('[data-own-year]')).toHaveCount(0);
 });
+
+test('the Goals view switches to a peak, a pace and net zero, each in the URL', async ({
+  page,
+}) => {
+  await open(page, `${START}&panel=goals`);
+  const answers = page.locator('.goal-answer');
+  await expect(answers).toHaveCount(3);
+  await page.locator('label[for="goal-kind-peak"]').click();
+  await expect(page).toHaveURL(/gkind=peak/);
+  await expect(page.locator('#goal-level')).toHaveAttribute('aria-valuetext', /1\.80/);
+  await expect(answers.first()).toContainText(/peaks at/i);
+  await page.locator('label[for="goal-aim-90"]').click();
+  await expect(page).toHaveURL(/gaim=90/);
+  await expect(answers.first()).toContainText(/peaks at|90% chance/i);
+  await page.locator('label[for="goal-kind-rate"]').click();
+  await expect(page).toHaveURL(/gkind=rate/);
+  await expect(page.locator('[data-control="goal-aim"]')).toBeVisible();
+  await expect(answers.first()).toContainText(/a decade/);
+  await page.locator('label[for="goal-kind-netZero"]').click();
+  await expect(page).toHaveURL(/gkind=netZero/);
+  await expect(page.locator('[data-control="goal-aim"]')).toBeHidden();
+  await expect(answers.first()).toContainText(/net zero CO₂/i);
+  await expect(answers.first().locator('[data-chance]')).toHaveCount(0);
+});

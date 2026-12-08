@@ -704,9 +704,42 @@
     "peakRising": "Avec les leviers, le réchauffement monte encore en {year} : {value}."
   },
   "goals": {
-    "intro": "Fixez le réchauffement à ne pas dépasser, à l'année choisie sous Résultats jusqu'en : la recherche construit trois scénarios qui y parviennent. Chaque levier monte au plus au rythme que ses sources jugent plausible. Chaque scénario vise le réchauffement médian, et a donc environ une chance sur deux d'atteindre l'objectif. En choisir un règle les leviers.",
-    "level": "Réchauffement en {year} sous",
-    "levelHint": "La moyenne sur 20 ans autour de {year}, réchauffement médian par rapport à 1850–1900, comme sous Ce que signifie le réchauffement.",
+    "intro": "Fixez un objectif : la recherche construit trois scénarios qui l'atteignent. Chaque levier monte au plus au rythme que ses sources jugent plausible. Un objectif sur le réchauffement vise la probabilité que vous choisissez, deux chances sur trois au départ. Choisir un scénario règle les leviers.",
+    "kindLegend": "Objectif",
+    "aim": "Probabilité",
+    "aimHint": "La chance de rester sous l'objectif que vise chaque scénario, d'après la fourchette climatique. Une chance plus haute demande plus aux leviers. Le zéro net n'en a pas : c'est un objectif sur les émissions, que le modèle ne prend pas comme incertaines.",
+    "kinds": {
+      "level": {
+        "name": "En {year}",
+        "slider": "Réchauffement en {year} sous",
+        "hint": "La moyenne sur 20 ans autour de {year}, réchauffement médian par rapport à 1850–1900, comme sous Ce que signifie le réchauffement. Choisissez l'année sous Résultats jusqu'en.",
+        "goal": "sous {level} en {year}",
+        "reached": "{value} en {year}"
+      },
+      "peak": {
+        "name": "Pic",
+        "slider": "Pic de réchauffement sous",
+        "hint": "Le réchauffement médian le plus haut par rapport à 1850–1900, sur une année jusqu'en 2100. Le pic doit aussi être passé en 2090 : le réchauffement de 2100 pas plus haut que son maximum jusque-là.",
+        "goal": "avec un pic sous {level}, passé en 2090",
+        "reached": "Pic à {value} en {year}"
+      },
+      "rate": {
+        "name": "Rythme",
+        "slider": "Rythme dès 2040",
+        "hint": "Le plus que le réchauffement peut monter en une décennie : le réchauffement médian le plus rapide sur 20 ans, de 2040–2059 à 2081–2100 : la pente d'une droite passant par le réchauffement de chaque année. Il augmente aujourd'hui d'environ un quart de degré par décennie.",
+        "goal": "au plus {level} dès 2040",
+        "reached": "Au plus {value}, vers {year}"
+      },
+      "netZero": {
+        "name": "Zéro net",
+        "slider": "CO₂ net mondial à zéro en",
+        "hint": "L'année à partir de laquelle les émissions nettes mondiales de CO₂, fossiles et usage des terres, restent à zéro ou en dessous jusqu'en 2100, comme sous Émissions. Les autres gaz à effet de serre sont laissés de côté : avec chaque levier à sa part et à son rythme plausibles, l'ensemble n'atteint pas le zéro net d'ici 2100. Il n'a pas de probabilité : le modèle prend comme certaines les émissions que les leviers retirent, et la fourchette climatique porte sur le réchauffement qu'elles causent.",
+        "goal": "zéro net de CO₂ en {year}",
+        "reached": "Zéro net de CO₂ en {value}",
+        "notReached": "Le CO₂ net encore au-dessus de zéro en 2100"
+      }
+    },
+    "perDecade": "{value} par décennie",
     "holds": "Leviers utilisés",
     "holdsHint": "Gardez un levier là où vous l'avez réglé dans l'onglet Leviers, ou empêchez la recherche de l'utiliser.",
     "holdsAll": "Tous les leviers",
@@ -732,15 +765,15 @@
         "hint": "Les choix personnels à 20 % au plus ; les entreprises et les États font le reste."
       }
     },
-    "reached": "{value} en {year}",
     "effort": "Effort : {value}",
-    "pastCap": "Au-delà de ce que les sources jugent plausible : {count}",
+    "pastCap": "Au-delà du plausible : {count}",
     "people": "Ce que les gens choisissent",
     "firms": "Ce que les entreprises et les États rendent possible",
     "none": "Aucun",
     "use": "Utiliser ce scénario",
     "inUse": "En place",
-    "outOfReach": "Hors d'atteinte : sous {level} en {year} avec les leviers permis",
+    "outOfReach": "Hors d'atteinte avec les leviers permis : {goal}",
+    "outOfReachChance": "Hors d'atteinte avec les leviers permis : {goal}, avec {chance} de chances",
     "closest": "Le plus proche : {reached}.",
     "effortName": "Effort",
     "effortHint": "L'effort additionne le coût par tonne évitée de chaque levier. Il monte plus vite qu'en ligne droite à mesure qu'un levier approche de sa part plausible. Faible va jusqu'au quart de l'effort de tous les leviers à leur part plausible. Modéré va jusqu'à 60 % de cet effort, et élevé jusqu'à sa totalité. Très élevé le dépasse, le plus souvent parce qu'un changement de comportement dépasse sa part plausible.",
@@ -754,10 +787,10 @@
       "veryHigh": "très élevé"
     },
     "chance": "{value} de chances de rester sous l'objectif",
-    "pastCapName": "Au-delà de ce que les sources jugent plausible",
+    "pastCapName": "Au-delà du plausible",
     "pastCapHint": "Ces changements de comportement vont plus loin que ce que les sources jugent plausible : {names}.",
     "split": "Leviers : {people} des gens, {firms} des entreprises et des États",
-    "chosen": "Depuis Objectifs : {title}, sous {level} en {year}",
+    "chosen": "Depuis Objectifs : {title}, {goal}",
     "backToGoals": "Retour aux objectifs",
     "chosenChanged": "Leviers sur les années propres d'un scénario des objectifs",
     "clear": "Effacer le scénario",

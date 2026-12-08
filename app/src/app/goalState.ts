@@ -1,7 +1,16 @@
 import { FEASIBILITY } from '../levers/feasibility';
 import { LEVERS } from '../levers/registry';
 import { SHIFT_TIMING, type Scenario } from '../model/api';
-import { GOAL_LEVEL, type Goal } from '../model/goals';
+import {
+  AIM,
+  AIMS,
+  GOAL_KINDS,
+  GOAL_RANGE,
+  PEAK_BY,
+  RATE_FROM,
+  type Goal,
+  type GoalKind,
+} from '../model/goals';
 import { ANSWERS, type AnswerKind, type Hold, type Holds } from '../model/goalSearch';
 
 /** The levers a goal can hold, the diet shift first, each under its key in the URL. */
@@ -13,9 +22,15 @@ export const GOAL_LEVERS: readonly { id: string; key: string }[] = [
 const keyOf = new Map(GOAL_LEVERS.map((l) => [l.id, l.key]));
 const idOf = new Map(GOAL_LEVERS.map((l) => [l.key, l.id]));
 
-/** What the goal part of the URL holds: its level ('' for the horizon's first) and the holds. */
+/**
+ * What the goal part of the URL holds: its kind, its slider's value ('' for the kind's first at the
+ * horizon) and the holds.
+ */
 export interface GoalUi {
+  goalKind: GoalKind;
   goalLevel: string;
+  /** The chance aimed at, in whole percent ('' for `AIM`). */
+  goalAim: string;
   /** The keys of the levers locked at their adoption, and of those left out, comma-separated. */
   locked: string;
   without: string;
@@ -23,11 +38,27 @@ export interface GoalUi {
   chosen: string;
 }
 
-/** A level within the slider's range, as written in the URL, else ''. */
+/** A chance a visitor can aim at, in whole percent as in the URL, else ''. */
+export const readAim = (raw: string | null): string =>
+  AIMS.map((a) => String(Math.round(a * 100))).find((a) => a === raw) ?? '';
+
+/** The chance aimed at, 0..1. */
+export const aimOf = (ui: GoalUi): number => (ui.goalAim === '' ? AIM : Number(ui.goalAim) / 100);
+
+export const readGoalKind = (raw: string | null): GoalKind =>
+  GOAL_KINDS.find((k) => k === raw) ?? 'level';
+
+/** A number as written in the URL, else ''; `goalOf` checks it against the kind's range. */
 export const readLevel = (raw: string | null): string => {
-  const { min, max } = GOAL_LEVEL;
   const n = raw === null || raw.trim() === '' ? NaN : Number(raw);
-  return Number.isFinite(n) && n >= min && n <= max ? String(n) : '';
+  return Number.isFinite(n) ? String(n) : '';
+};
+
+/** The slider's value: the URL's within the kind's range, else the kind's first at the horizon. */
+export const goalValueOf = (ui: GoalUi, horizon: number): number => {
+  const { initial, min, max } = GOAL_RANGE[ui.goalKind];
+  const n = ui.goalLevel === '' ? NaN : Number(ui.goalLevel);
+  return n >= min && n <= max ? n : (initial[horizon] ?? min);
 };
 
 /** The known lever keys of a comma-separated list, once each, in the panel's order. */
@@ -38,11 +69,23 @@ export const readKeys = (raw: string | null): string => {
     .join(',');
 };
 
-/** Warming below the level at the horizon, the page's "Results up to" year. */
-export const goalOf = (ui: GoalUi, year: number): Goal => ({
-  year,
-  level: ui.goalLevel === '' ? (GOAL_LEVEL.initial[year] ?? 2) : Number(ui.goalLevel),
-});
+/**
+ * The goal the URL sets: warming below the level at the horizon, the page's "Results up to" year;
+ * a peak below it by `PEAK_BY`; a rate no faster from `RATE_FROM`; or net zero by the year set.
+ */
+export const goalOf = (ui: GoalUi, horizon: number): Goal => {
+  const value = goalValueOf(ui, horizon);
+  switch (ui.goalKind) {
+    case 'level':
+      return { kind: 'level', year: horizon, level: value, aim: aimOf(ui) };
+    case 'peak':
+      return { kind: 'peak', year: PEAK_BY, level: value, aim: aimOf(ui) };
+    case 'rate':
+      return { kind: 'rate', year: RATE_FROM, level: value };
+    case 'netZero':
+      return { kind: 'netZero', year: value, level: 0 };
+  }
+};
 
 const idsIn = (keys: string): string[] =>
   keys === '' ? [] : keys.split(',').flatMap((k) => idOf.get(k) ?? []);
@@ -95,7 +138,7 @@ export const printOf = (s: Scenario): string => {
 
 /** What the URL keeps of a used card: its kind, its goal and its scenario's print. */
 export const chosenKey = (kind: AnswerKind, goal: Goal, s: Scenario): string =>
-  [kind, goal.level, goal.year, printOf(s)].join('~');
+  [kind, goal.kind, goal.level, goal.year, printOf(s)].join('~');
 
 export interface Chosen {
   kind: AnswerKind;
@@ -103,13 +146,23 @@ export interface Chosen {
   print: string;
 }
 
+/** A used card's parts; one written before goals had kinds is on a level. */
+const partsOf = (raw: string): string[] => {
+  const parts = raw.split('~');
+  return parts.length === 4 ? [parts[0] ?? '', 'level', ...parts.slice(1)] : parts;
+};
+
+const goalIn = (kind: string | undefined, level: string | undefined, year: string | undefined) => {
+  const known = GOAL_KINDS.find((k) => k === kind);
+  const goal = known && { kind: known, level: Number(level), year: Number(year) };
+  return goal && Number.isFinite(goal.level) && Number.isFinite(goal.year) ? goal : null;
+};
+
 const parseChosen = (raw: string): Chosen | null => {
-  const [kind, level, year, print] = raw.split('~');
-  const goal = { level: Number(level), year: Number(year) };
+  const [kind, goalKind, level, year, print] = partsOf(raw);
   const known = ANSWERS.find((k) => k === kind);
-  return known && Number.isFinite(goal.level) && Number.isFinite(goal.year) && print
-    ? { kind: known, goal, print }
-    : null;
+  const goal = goalIn(goalKind, level, year);
+  return known && goal && print ? { kind: known, goal, print } : null;
 };
 
 /** A used card as written in the URL, if it reads as one, else ''. */

@@ -58,8 +58,10 @@ const CompactBody = <V extends string>(p: SegmentedProps<V>) => (
   <>
     <legend className="sr-only">{p.legend}</legend>
     <div className="flex items-center justify-between gap-2">
-      <span className={`${LABEL} shrink-0 whitespace-nowrap`}>
-        <span aria-hidden="true">{p.legend}</span>
+      <span className={`${LABEL} shrink-0`}>
+        <span aria-hidden="true" className="whitespace-nowrap">
+          {p.legend}
+        </span>
         {p.info}
       </span>
       <Options {...p} />
