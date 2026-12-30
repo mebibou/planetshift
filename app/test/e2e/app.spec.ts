@@ -2523,3 +2523,17 @@ test('the Goals view switches to a peak, a pace and net zero, each in the URL', 
   await expect(answers.first()).toContainText(/net zero CO₂/i);
   await expect(answers.first().locator('[data-chance]')).toHaveCount(0);
 });
+
+const boxOf = async (page: Page, selector: string) =>
+  (await page.locator(selector).first().boundingBox())!;
+
+test('the navigation stays at the top of the window as the page scrolls', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await expect(page.locator('.site-nav')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.theme-toggle')).toBeInViewport({ ratio: 1 });
+  const header = await boxOf(page, '.site-header');
+  expect(header.y + header.height).toBeLessThan(80);
+  await page.locator('.wordmark').focus();
+  await noHorizontalScroll(page);
+});
