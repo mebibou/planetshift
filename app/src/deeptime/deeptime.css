@@ -1,4 +1,8 @@
 /* The deep-time chart's drawing: its series, keys, markers and end labels. */
+:where(.deeptime-plot) {
+  min-height: 320px;
+  touch-action: pan-y;
+}
 .deeptime-plot :is(.axis-x .domain-line, .axis-x line) {
   stroke: var(--rule);
 }

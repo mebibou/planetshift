@@ -1,6 +1,14 @@
 import { area, axisLeft, easeCubicInOut, line, scaleLinear, timer, type Timer } from 'd3';
 import { h } from '../app/dom';
-import { frame, isTight, onResize, tightened, type Frame, type Margin } from '../chart/frame';
+import {
+  frame,
+  isTight,
+  onResize,
+  pointerX,
+  tightened,
+  type Frame,
+  type Margin,
+} from '../chart/frame';
 import { EVENTS, PARIS_LEVELS } from './events';
 import {
   between,
@@ -181,13 +189,8 @@ const drawEnd = (
   });
 };
 
-/** The fraction across the plot of a pointer's clientX. */
-const fractionAt = (f: Frame, clientX: number): number => {
-  const box = f.svg.node()!.getBoundingClientRect();
-  const scale = box.width > 0 ? box.width / f.width : 1;
-  const fraction = ((clientX - box.left) / scale - f.margin.left) / f.innerWidth;
-  return Math.min(1, Math.max(0, fraction));
-};
+/** The fraction across the plot of a point `px` from its left edge. */
+const fractionAt = (f: Frame, px: number): number => Math.min(1, Math.max(0, px / f.innerWidth));
 
 /** The hover's tooltip: the year, then each series that covers it with its value. */
 const tipContent = (texts: ChartTexts, lines: Line[], year: number, span: number) => [
@@ -267,9 +270,9 @@ export const deepTimeChart = (
     f?.plot.select('.crosshair').remove();
   };
   /** The values under the pointer: a crosshair, and the tooltip beside it, kept inside the chart. */
-  const hover = (clientX: number) => {
+  const hover = (px: number) => {
     const frameNow = f!;
-    const fraction = fractionAt(frameNow, clientX);
+    const fraction = fractionAt(frameNow, px);
     const year = yearAt(view, fraction);
     const cx = fraction * frameNow.innerWidth;
     frameNow.plot.select('.crosshair').remove();
@@ -282,9 +285,8 @@ export const deepTimeChart = (
       .attr('y2', frameNow.innerHeight);
     tip.replaceChildren(...tipContent(texts, lines, year, view.end - view.start));
     tip.hidden = false;
-    const box = el.getBoundingClientRect();
-    const left = clientX - box.left + 14;
-    tip.style.left = `${Math.max(0, Math.min(left, box.width - tip.offsetWidth))}px`;
+    const left = px + frameNow.margin.left + 14;
+    tip.style.left = `${Math.max(0, Math.min(left, el.clientWidth - tip.offsetWidth))}px`;
     tip.style.top = `${frameNow.margin.top}px`;
   };
   const schedule = () => {
@@ -343,11 +345,11 @@ export const deepTimeChart = (
     e.preventDefault();
     stop();
     const delta = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
-    set(zoomAt(view, yearAt(view, fractionAt(f, e.clientX)), Math.exp(delta * 0.002)));
+    set(zoomAt(view, yearAt(view, fractionAt(f, pointerX(f, e))), Math.exp(delta * 0.002)));
   };
   const begin = () => {
     const xs = [...pointers.values()];
-    const fractions = xs.map((cx) => fractionAt(f!, cx));
+    const fractions = xs.map((px) => fractionAt(f!, px));
     const fraction = fractions.reduce((a, b) => a + b, 0) / fractions.length;
     gesture = {
       view,
@@ -359,7 +361,7 @@ export const deepTimeChart = (
   const move = () => {
     const xs = [...pointers.values()];
     const g = gesture!;
-    const fraction = xs.map((cx) => fractionAt(f!, cx)).reduce((a, b) => a + b, 0) / xs.length;
+    const fraction = xs.map((px) => fractionAt(f!, px)).reduce((a, b) => a + b, 0) / xs.length;
     const factor =
       xs.length > 1 && g.distance > 0 ? g.distance / Math.max(1, Math.abs(xs[0]! - xs[1]!)) : 1;
     const zoomed = zoomAt(g.view, g.year, factor);
@@ -373,16 +375,16 @@ export const deepTimeChart = (
     }
     stop();
     el.setPointerCapture?.(e.pointerId);
-    pointers.set(e.pointerId, e.clientX);
+    pointers.set(e.pointerId, pointerX(f, e));
     begin();
   };
   el.onpointermove = (e) => {
     if (pointers.has(e.pointerId) && f) {
-      pointers.set(e.pointerId, e.clientX);
+      pointers.set(e.pointerId, pointerX(f, e));
       hide();
       move();
     } else if (f && e.pointerType === 'mouse') {
-      hover(e.clientX);
+      hover(pointerX(f, e));
     }
   };
   el.onpointerleave = hide;

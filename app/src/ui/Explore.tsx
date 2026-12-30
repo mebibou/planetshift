@@ -33,6 +33,7 @@ import { Impacts } from './Impacts';
 import { Summary } from './Summary';
 import { CARD, LINK_BUTTON, MAP_CARD } from './classes';
 import { ChartLoading } from './ChartLoading';
+import { ChartZoom } from './ChartZoom';
 import { Info } from './Info';
 import { Segmented } from './Segmented';
 import { ScrollTabs } from './ScrollTabs';
@@ -192,7 +193,7 @@ const useCharts = ({ ctx, state, result, data }: ExploreProps) => {
 const causeGasOf = (ui: AppState['ui'], gases: readonly CauseGas[]): CauseGas =>
   gases.includes(ui.causeGas) ? ui.causeGas : 'all';
 
-/** The switches above the charts, together on one row with the download button. */
+/** The switches above the charts, together on one row with the full-screen and download buttons. */
 const ChartSwitches = (props: {
   ctx: ViewContext;
   ui: AppState['ui'];
@@ -202,7 +203,7 @@ const ChartSwitches = (props: {
   const { ctx, ui, gases } = props;
   const { t } = ctx;
   return (
-    <div className="chart-switches mt-3 mb-2 flex flex-wrap items-end gap-x-5 gap-y-3 [&>.download-menu]:ml-auto">
+    <div className="chart-switches mt-3 mb-2 flex flex-wrap items-end gap-x-5 gap-y-3">
       <Segmented<Range>
         name="range"
         legend={t('chart.range')}
@@ -261,10 +262,14 @@ const ChartSwitches = (props: {
         }
         onChange={(g) => ctx.setUi((u) => ({ ...u, causeGas: g }))}
       />
-      {props.children}
+      <div className="ml-auto flex items-center gap-2">{props.children}</div>
     </div>
   );
 };
+
+/** The chart drawn in a tab's panel. */
+const chartIn = (tab: ChartTab): HTMLElement | null =>
+  document.querySelector<HTMLElement>(`#chart-panel-${tab} .drawn > figure`);
 
 const RUN_ERROR = 'run-error m-0 mt-2 font-bold text-danger';
 
@@ -292,6 +297,7 @@ const ChartCard = (props: ExploreProps) => {
     >
       <ChartTabs ctx={ctx} chart={chart} />
       <ChartSwitches ctx={ctx} ui={state.ui} gases={gases}>
+        <ChartZoom t={t} title={t(`charts.tabs.${chart}`)} chart={() => chartIn(chart)} />
         {download.button}
       </ChartSwitches>
       {download.status}

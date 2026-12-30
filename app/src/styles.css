@@ -580,6 +580,69 @@
     font-size: 0.9rem;
   }
 }
+/* A chart opened full screen (ChartZoom), turned a quarter while the phone is held upright. */
+.chart-zoom {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  @media (orientation: portrait) {
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: 0 0;
+    transform: translateX(100dvw) rotate(90deg);
+  }
+  & .chart-zoom-slot {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  & :is(.chart, .deeptime-figure) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  & :is(.chart-plot, .deeptime-plot) {
+    flex: 1 1 0;
+    min-height: 180px;
+    touch-action: none;
+  }
+  & .chart-legend {
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+  }
+  & .chart-tooltip {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    & dl {
+      gap: 0 12px;
+      margin-top: 2px;
+    }
+  }
+  & :is(figcaption, .chart-slot) {
+    display: none;
+  }
+  /* Its bars keep their height, so it scrolls. */
+  & .waste-chart .chart-plot {
+    flex: none;
+    touch-action: auto;
+  }
+}
 /* The causes chart's legend is drawn with its data: about its height until then. */
 .legend-slot:empty {
   min-height: 52px;

@@ -660,7 +660,9 @@
       "ocean": "pH de l'océan",
       "waste": "Déchets"
     },
-    "seeCauses": "Voir ce qui cause le réchauffement"
+    "seeCauses": "Voir ce qui cause le réchauffement",
+    "zoom": "Ouvrir le graphique en plein écran",
+    "closeZoom": "Fermer le graphique en plein écran"
   },
   "scrollTabs": {
     "back": "Afficher les onglets précédents",
