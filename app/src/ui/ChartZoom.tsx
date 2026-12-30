@@ -6,12 +6,20 @@ import { MENU_TOGGLE } from './MenuHead';
 export interface ChartZoomProps {
   t: T;
   title: string;
+  /** What it opens, for the buttons' names. */
+  what?: 'charts' | 'map';
   /** The chart to show, read when the button is pressed: the only child of its parent. */
   chart: () => HTMLElement | null;
 }
 
 /** Holds the chart itself while open, so it stays live, and puts it back where it was. */
-const ZoomDialog = ({ t, title, chart, onClose }: ChartZoomProps & { onClose: () => void }) => {
+const ZoomDialog = ({
+  t,
+  title,
+  chart,
+  what = 'charts',
+  onClose,
+}: ChartZoomProps & { onClose: () => void }) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const [el] = useState(chart);
@@ -38,8 +46,8 @@ const ZoomDialog = ({ t, title, chart, onClose }: ChartZoomProps & { onClose: ()
           type="button"
           className={MENU_TOGGLE}
           data-action="close-zoom"
-          aria-label={t('charts.closeZoom')}
-          title={t('charts.closeZoom')}
+          aria-label={t(`${what}.closeZoom`)}
+          title={t(`${what}.closeZoom`)}
           onClick={() => dialog.current?.close()}
         >
           <Icon name="close" />
@@ -50,10 +58,10 @@ const ZoomDialog = ({ t, title, chart, onClose }: ChartZoomProps & { onClose: ()
   );
 };
 
-/** On a small screen, a button that opens the chart full screen in landscape. */
+/** On a small screen, a button that opens a chart or the map full screen in landscape. */
 export const ChartZoom = (props: ChartZoomProps) => {
   const [open, setOpen] = useState(false);
-  const label = props.t('charts.zoom');
+  const label = props.t(`${props.what ?? 'charts'}.zoom`);
   return (
     <>
       <button

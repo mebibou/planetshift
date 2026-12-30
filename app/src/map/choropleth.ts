@@ -2,6 +2,7 @@ import { geoEqualEarth, geoGraticule10, geoPath } from 'd3';
 import type { Topology } from 'topojson-specification';
 import { h, svg, uid } from '../app/dom';
 import { placeTooltip } from '../app/place';
+import { shareIn } from '../app/zoom';
 import { countryFeatures, iso3Of } from './geo';
 import type { TooltipModel } from './tooltip';
 
@@ -108,12 +109,13 @@ export const choropleth = (world: Topology, label: string): Choropleth => {
     }
     tooltip.replaceChildren(...tooltipContent(model));
     tooltip.hidden = false;
-    const box = el.getBoundingClientRect();
+    const at = shareIn(el, e);
+    const frame = { width: el.clientWidth, height: el.clientHeight };
     const { left, top } = placeTooltip(
-      e.clientX - box.left,
-      e.clientY - box.top,
+      at.x * frame.width,
+      at.y * frame.height,
       { width: tooltip.offsetWidth, height: tooltip.offsetHeight },
-      { width: box.width, height: box.height },
+      frame,
       14,
     );
     tooltip.style.left = `${left}px`;
