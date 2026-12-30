@@ -270,7 +270,7 @@ export const App = ({ initial, loaded: first, currentYear }: AppProps) => {
     <>
       <a
         href="#main"
-        className="skip-link absolute top-2 -left-[999px] z-10 bg-surface px-3 py-2 focus:left-2"
+        className="skip-link absolute top-2 -left-[999px] z-30 bg-surface px-3 py-2 focus:left-2"
       >
         {t('header.skip')}
       </a>

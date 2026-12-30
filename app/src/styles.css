@@ -1,6 +1,7 @@
 /* Tokens: every colour of the interface and its charts, light first, then dark. */
 :root {
   --header-h: 0px;
+  --header-top: 0px;
   color-scheme: light;
   --bg: #f2f4f1;
   --surface: #ffffff;
