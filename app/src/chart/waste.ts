@@ -161,7 +161,7 @@ export const wasteChart = (t: T, locale: string): WasteChart => {
     legendSlot.replaceChildren(legendOf(t, prefix, bars));
     const margin = tightened(MARGIN, isTight(plotEl));
     const height = margin.top + margin.bottom + Math.max(1, bars.length) * ROW;
-    const f = frame(plotEl, height, margin, t(`wasteChart.label.${view}`));
+    const f = frame(plotEl, height, margin, t(`wasteChart.label.${view}`), false);
     const x = scaleLinear()
       .domain([0, Math.max(1, ...bars.map(barTotal))])
       .nice()

@@ -656,7 +656,9 @@
       "ocean": "Ocean pH",
       "waste": "Waste"
     },
-    "seeCauses": "See what causes the warming"
+    "seeCauses": "See what causes the warming",
+    "zoom": "Open the chart in full screen",
+    "closeZoom": "Close the full-screen chart"
   },
   "scrollTabs": {
     "back": "Show the earlier tabs",

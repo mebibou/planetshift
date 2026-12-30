@@ -1,4 +1,4 @@
-import { axisBottom, axisLeft, pointer, select, type ScaleLinear, type Selection } from 'd3';
+import { axisBottom, axisLeft, select, type ScaleLinear, type Selection } from 'd3';
 import { h } from '../app/dom';
 import { placeTooltip } from '../app/place';
 import { SUMMARY } from '../ui/classes';
@@ -30,14 +30,44 @@ export const isTight = (container: HTMLElement): boolean =>
 export const tightened = (margin: Margin, tight: boolean): Margin =>
   tight ? { ...margin, left: margin.left - 12, right: margin.right - 4 } : margin;
 
-/** Replaces the container's svg with a fresh one sized to the container. */
+/** The full-screen dialog a chart can be moved to; its CSS turns it on an upright phone. */
+const zoomOf = (el: Element): Element | null => el.closest('.chart-zoom');
+
+const isTurned = (el: Element): boolean =>
+  zoomOf(el) !== null && matchMedia('(orientation: portrait)').matches;
+
+/** How far along a box a pointer is, from 0 to 1; a box turned clockwise runs down the screen. */
+export const alongBox = (
+  at: { clientX: number; clientY: number },
+  box: { left: number; top: number; width: number; height: number },
+  turned: boolean,
+): number =>
+  turned ? (at.clientY - box.top) / (box.height || 1) : (at.clientX - box.left) / (box.width || 1);
+
+/** A pointer's distance from the plot's left edge, in the svg's units. */
+export const pointerX = (f: Frame, at: { clientX: number; clientY: number }): number => {
+  const svg = f.svg.node() as SVGSVGElement;
+  return alongBox(at, svg.getBoundingClientRect(), isTurned(svg)) * f.width - f.margin.left;
+};
+
+/** The height a chart is drawn at: the room it has full screen, else its own. */
+const heightIn = (container: HTMLElement, normal: number): number =>
+  zoomOf(container) ? container.clientHeight || normal : normal;
+
+/** The top of a tooltip: moved up full screen, where the screen would cut its last rows off. */
+const tipTop = (container: HTMLElement, top: number, height: number): number =>
+  zoomOf(container) ? Math.min(top, container.clientHeight - height) : top;
+
+/** Replaces the container's svg with a fresh one sized to the container; full screen, it fills it. */
 export const frame = (
   container: HTMLElement,
-  height: number,
+  normal: number,
   margin: Margin,
   label: string,
+  fills = true,
 ): Frame => {
   container.querySelector('svg')?.remove();
+  const height = fills ? heightIn(container, normal) : normal;
   const width = Math.max(280, container.clientWidth || 640);
   const svg = select(container)
     .insert('svg', ':first-child')
@@ -228,18 +258,17 @@ export const addHover = (
       ),
     );
     tip.hidden = false;
-    const box = container.getBoundingClientRect();
-    const svgBox = f.svg.node()?.getBoundingClientRect();
-    const scale = svgBox && svgBox.width > 0 ? svgBox.width / f.width : 1;
-    const offset = svgBox ? svgBox.left - box.left : 0;
+    // Sizes before any transform, as the tooltip turns with a full-screen chart.
+    const { clientWidth: width, clientHeight: height } = container;
+    const scale = width > 0 ? Math.min(1, width / f.width) : 1;
     const { left } = placeTooltip(
-      offset + (cx + margin.left) * scale,
+      (cx + margin.left) * scale,
       0,
       { width: tip.offsetWidth, height: tip.offsetHeight },
-      { width: box.width, height: box.height },
+      { width, height },
     );
     tip.style.left = `${left}px`;
-    tip.style.top = `${margin.top * scale}px`;
+    tip.style.top = `${tipTop(container, margin.top * scale, tip.offsetHeight)}px`;
   };
   const point = (year: number) => {
     showYear(year);
@@ -257,8 +286,7 @@ export const addHover = (
     .attr('width', f.innerWidth)
     .attr('height', f.innerHeight)
     .on('pointermove pointerdown', (event: PointerEvent) => {
-      const [px] = pointer(event);
-      point(clamp(Math.round(x.invert(px))));
+      point(clamp(Math.round(x.invert(pointerX(f, event)))));
     })
     .on('pointerleave', (event: PointerEvent) => {
       if (event.pointerType === 'touch') {
@@ -299,13 +327,17 @@ export const addHover = (
   }
 };
 
-/** Re-renders when the container's width changes. */
+/** What a chart is drawn to: its width, and its height too once full screen. */
+const drawnTo = (el: HTMLElement): string =>
+  `${el.clientWidth}${zoomOf(el) ? `x${el.clientHeight}` : ''}`;
+
+/** Re-renders when the size the chart is drawn to changes. */
 export const onResize = (el: HTMLElement, render: () => void): void => {
-  let width = el.clientWidth;
+  let size = drawnTo(el);
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
-      if (el.clientWidth !== width) {
-        width = el.clientWidth;
+      if (drawnTo(el) !== size) {
+        size = drawnTo(el);
         render();
       }
     }).observe(el);

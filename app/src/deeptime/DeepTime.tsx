@@ -29,6 +29,7 @@ import {
 import { withPageTexts } from './texts';
 import './deeptime.css';
 import { CARD } from '../ui/classes';
+import { ChartZoom } from '../ui/ChartZoom';
 import { Steady } from '../ui/Steady';
 import { columns } from '../ui/columns';
 import { MenuHead } from '../ui/MenuHead';
@@ -474,7 +475,7 @@ export interface DeepTimeProps {
   result: RunResult | null | undefined;
 }
 
-/** What follows the chart: its window read out, its legend and caption, and its table. */
+/** What follows the chart: its window read out, its caption and its table. */
 const UnderChart = ({
   ctx,
   view,
@@ -488,7 +489,6 @@ const UnderChart = ({
     <p className="visually-hidden" aria-live="polite">
       {view && chartTexts(ctx).label(view)}
     </p>
-    <Legend ctx={ctx} />
     <p className="chart-caption">{ctx.t('deeptime.caption')}</p>
     {lines && view && <DataTable ctx={ctx} lines={lines} view={view} />}
   </>
@@ -514,6 +514,7 @@ const DeepTime = ({ ctx: app, result }: DeepTimeProps) => {
   const { file, loaded, recent, lines, end } = useSeries(result, ctx.currentYear);
   const [view, setView] = useState<View | null>(null);
   const { host, chart } = useChart(ctx, lines, end, setView);
+  const figure = useRef<HTMLDivElement>(null);
   const light = useActiveMarker(host, view);
   const { t } = ctx;
   const [markersOpen, setMarkersOpen] = useMenu('markers', false);
@@ -540,13 +541,21 @@ const DeepTime = ({ ctx: app, result }: DeepTimeProps) => {
         <p className="deeptime-context">{t('deeptime.context')}</p>
         <div className="deeptime-tools mt-3 mb-2 flex flex-wrap justify-between gap-x-4 gap-y-2">
           <Presets ctx={ctx} view={view} go={(p) => chart.current?.go(PRESET_VIEWS[p])} />
-          <Steps ctx={ctx} chart={chart.current} />
+          <div className="flex gap-2">
+            <Steps ctx={ctx} chart={chart.current} />
+            <ChartZoom t={t} title={t('deeptime.title')} chart={() => figure.current} />
+          </div>
         </div>
         <Status ctx={ctx} file={file} />
-        <div
-          ref={host}
-          className="deeptime-plot relative min-h-[320px] cursor-grab touch-pan-y select-none focus-visible:rounded focus-visible:outline-offset-4 active:cursor-grabbing"
-        />
+        <div className="drawn">
+          <div ref={figure} className="deeptime-figure">
+            <div
+              ref={host}
+              className="deeptime-plot relative cursor-grab select-none focus-visible:rounded focus-visible:outline-offset-4 active:cursor-grabbing"
+            />
+            <Legend ctx={ctx} />
+          </div>
+        </div>
         <UnderChart ctx={ctx} view={view} lines={lines} />
       </section>
       <Markers

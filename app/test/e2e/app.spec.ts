@@ -2537,3 +2537,56 @@ test('the navigation stays at the top of the window as the page scrolls', async 
   await page.locator('.wordmark').focus();
   await noHorizontalScroll(page);
 });
+
+test('a chart opens full screen in landscape on a phone, follows a touch and closes', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page);
+  const button = page.locator('.chart-card [data-action="zoom-chart"]');
+  if (!isMobile) {
+    await expect(button).toBeHidden();
+    return;
+  }
+  const { width, height } = page.viewportSize()!;
+  await button.click();
+  const dialog = page.locator('.chart-zoom');
+  await expect(dialog).toBeVisible();
+  const box = await boxOf(page, '.chart-zoom');
+  expect(Math.round(box.width)).toBe(width);
+  expect(Math.round(box.height)).toBe(height);
+  const plot = dialog.locator('.chart-plot');
+  await expect
+    .poll(() => plot.locator('svg').evaluate((s) => s.getAttribute('width')))
+    .toBe(String(await plot.evaluate((p) => p.clientWidth)));
+
+  const target = await boxOf(page, '.chart-zoom .hover-target');
+  expect(target.height).toBeGreaterThan(target.width);
+  const x = target.x + target.width / 2;
+  await page.touchscreen.tap(x, target.y + target.height * 0.25);
+  const early = Number(await plot.getAttribute('data-year'));
+  await page.touchscreen.tap(x, target.y + target.height * 0.75);
+  const late = Number(await plot.getAttribute('data-year'));
+  expect(early).toBe(1900);
+  expect(late).toBe(2000);
+
+  await dialog.locator('[data-action="close-zoom"]').click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('#chart-panel-temperature .drawn > figure')).toBeVisible();
+  await expect(button).toBeFocused();
+});
+
+test('a full-screen chart is not turned on a phone held sideways', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.setViewportSize({ width: 800, height: 380 });
+  await open(page);
+  await page.locator('.chart-card [data-action="zoom-chart"]').click();
+  await expect
+    .poll(async () => {
+      const target = await page.locator('.chart-zoom .hover-target').boundingBox();
+      return target ? target.width / target.height : 0;
+    })
+    .toBeGreaterThan(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.chart-zoom')).toHaveCount(0);
+});
