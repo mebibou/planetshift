@@ -1,6 +1,7 @@
 import { axisBottom, axisLeft, select, type ScaleLinear, type Selection } from 'd3';
 import { h } from '../app/dom';
 import { placeTooltip } from '../app/place';
+import { shareIn, zoomOf, type ScreenPoint } from '../app/zoom';
 import { SUMMARY } from '../ui/classes';
 
 export interface Margin {
@@ -30,24 +31,10 @@ export const isTight = (container: HTMLElement): boolean =>
 export const tightened = (margin: Margin, tight: boolean): Margin =>
   tight ? { ...margin, left: margin.left - 12, right: margin.right - 4 } : margin;
 
-/** The full-screen dialog a chart can be moved to; its CSS turns it on an upright phone. */
-const zoomOf = (el: Element): Element | null => el.closest('.chart-zoom');
-
-const isTurned = (el: Element): boolean =>
-  zoomOf(el) !== null && matchMedia('(orientation: portrait)').matches;
-
-/** How far along a box a pointer is, from 0 to 1; a box turned clockwise runs down the screen. */
-export const alongBox = (
-  at: { clientX: number; clientY: number },
-  box: { left: number; top: number; width: number; height: number },
-  turned: boolean,
-): number =>
-  turned ? (at.clientY - box.top) / (box.height || 1) : (at.clientX - box.left) / (box.width || 1);
-
 /** A pointer's distance from the plot's left edge, in the svg's units. */
-export const pointerX = (f: Frame, at: { clientX: number; clientY: number }): number => {
+export const pointerX = (f: Frame, at: ScreenPoint): number => {
   const svg = f.svg.node() as SVGSVGElement;
-  return alongBox(at, svg.getBoundingClientRect(), isTurned(svg)) * f.width - f.margin.left;
+  return shareIn(svg, at).x * f.width - f.margin.left;
 };
 
 /** The height a chart is drawn at: the room it has full screen, else its own. */

@@ -2590,3 +2590,37 @@ test('a full-screen chart is not turned on a phone held sideways', async ({ page
   await page.keyboard.press('Escape');
   await expect(page.locator('.chart-zoom')).toHaveCount(0);
 });
+
+test('the map opens full screen on a phone, with its tooltip on the country touched', async ({
+  page,
+  isMobile,
+}) => {
+  await open(page);
+  const button = page.locator('.map-card [data-action="zoom-chart"]');
+  if (!isMobile) {
+    await expect(button).toBeHidden();
+    return;
+  }
+  await button.click();
+  const dialog = page.locator('.chart-zoom');
+  await expect(dialog.locator('.legend li').first()).toBeVisible();
+  const country = dialog.locator('path.country.has-data[data-iso3="BRA"]');
+  await country.tap();
+  const tooltip = dialog.locator('.tooltip');
+  await expect(tooltip).toContainText('Brazil');
+  const [tip, frame, at] = [
+    await boxOf(page, '.chart-zoom .tooltip'),
+    await boxOf(page, '.chart-zoom .map-frame'),
+    (await country.boundingBox())!,
+  ];
+  expect(tip.y).toBeGreaterThanOrEqual(frame.y - 1);
+  expect(tip.y + tip.height).toBeLessThanOrEqual(frame.y + frame.height + 1);
+  const gap = tip.y - (at.y + at.height / 2);
+  expect(gap).toBeGreaterThan(0);
+  expect(gap).toBeLessThan(40);
+  await dialog.locator('[data-action="close-zoom"]').click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('#map-panel-map .map-frame')).toBeVisible();
+  await page.locator('#map-tab-table').click();
+  await expect(button).toHaveCount(0);
+});

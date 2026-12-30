@@ -54,6 +54,7 @@ import { TIERS, worstSource } from '../map/sources';
 import { tableRows, type TableRow } from '../map/table';
 import { formatMeasure, tooltipModel } from '../map/tooltip';
 import type { ScenarioResult } from '../model/api';
+import { ChartZoom } from './ChartZoom';
 import { DownloadButton, DownloadPanel, type DownloadSources } from './Download';
 import { FIELD, FIELD_LABEL, MAP_CARD } from './classes';
 import { IconTabs } from './IconTabs';
@@ -419,6 +420,7 @@ const MapCardView = (props: MapCardProps) => {
   );
   const [downloading, setDownloading] = useState(false);
   const card = useRef<HTMLElement>(null);
+  const figure = useRef<HTMLDivElement>(null);
   const landUse = useMemo(() => landUseCo2(props.landUse), [props.landUse]);
   const rowsOf = useRows(props, landUse);
   const { mapRef, palette } = usePaint(props, names, landUse);
@@ -431,6 +433,9 @@ const MapCardView = (props: MapCardProps) => {
       <div className="map-head mb-2 flex flex-col items-stretch gap-y-3">
         <div className="card-tools ml-auto flex flex-none items-center justify-end gap-2">
           <ViewTabs t={t} ui={ui} setUi={setUi} />
+          {ui.mapView === 'map' && (
+            <ChartZoom t={t} what="map" title={legendTitle} chart={() => figure.current} />
+          )}
           <DownloadButton
             label={t('download.button')}
             className="download-toggle aria-expanded:border-accent aria-expanded:bg-accent-soft"
@@ -463,10 +468,12 @@ const MapCardView = (props: MapCardProps) => {
           aria-labelledby="map-tab-map"
           hidden={ui.mapView !== 'map'}
         >
-          <div className="drawn" ref={mapRef} />
-          <div className="legend-row mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p className="legend-title m-0 text-[0.85rem] font-bold">{legendTitle}</p>
-            <Legend t={t} locale={locale} ui={ui} palette={palette} />
+          <div ref={figure} className="map-figure">
+            <div className="drawn" ref={mapRef} />
+            <div className="legend-row mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p className="legend-title m-0 text-[0.85rem] font-bold">{legendTitle}</p>
+              <Legend t={t} locale={locale} ui={ui} palette={palette} />
+            </div>
           </div>
         </div>
         <div

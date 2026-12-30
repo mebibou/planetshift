@@ -190,6 +190,8 @@
     "6": "World median of the group"
   },
   "map": {
+    "zoom": "Open the map in full screen",
+    "closeZoom": "Close the full-screen map",
     "title": "Food and farming map",
     "label": "World map by country",
     "layer": "Show",

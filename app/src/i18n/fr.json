@@ -190,6 +190,8 @@
     "6": "Médiane mondiale du groupe"
   },
   "map": {
+    "zoom": "Ouvrir la carte en plein écran",
+    "closeZoom": "Fermer la carte en plein écran",
     "title": "Carte de l'alimentation et de l'agriculture",
     "label": "Carte du monde par pays",
     "layer": "Afficher",
